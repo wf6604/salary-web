@@ -3325,7 +3325,12 @@
     try {
       const tag = info.sha256.slice(0, 12);
       const urls = info.apkUrls.map((u2) => u2 + (u2.indexOf("?") >= 0 ? "&" : "?") + "v=" + tag);
-      const res = await p.downloadAndInstall({ urls, sha256: info.sha256 });
+      const res = await p.downloadAndInstall({
+        urls,
+        sha256: info.sha256,
+        versionCode: info.versionCode,
+        versionName: info.versionName
+      });
       if (res && res.ok) {
         setStatus("\u5DF2\u6253\u5F00\u7CFB\u7EDF\u5B89\u88C5\u5668\uFF0C\u6309\u63D0\u793A\u5B8C\u6210\u66F4\u65B0");
         const now = $2("updNow");
@@ -3349,6 +3354,9 @@
       if (stage === "hash-mismatch") {
         setProgress(-1);
         setStatus("\u6240\u6709\u4E0B\u8F7D\u6E90\u90FD\u6821\u9A8C\u5931\u8D25\uFF08\u53EF\u80FD\u88AB\u7BE1\u6539\u6216\u4E0B\u8F7D\u4E0D\u5B8C\u6574\uFF09\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5", true);
+      } else if (stage === "version-mismatch") {
+        setProgress(-1);
+        setStatus("\u5B89\u88C5\u5305\u7248\u672C\u4E0E\u66F4\u65B0\u6E05\u5355\u4E0D\u4E00\u81F4\uFF0C\u5DF2\u62E6\u622A\uFF1B\u8BF7\u7A0D\u540E\u91CD\u8BD5\uFF0C\u6216\u5230\u53D1\u5E03\u9875\u624B\u52A8\u4E0B\u8F7D\u65B0\u7248", true);
       } else if (stage === "download-failed") {
         setProgress(-1);
         setStatus("\u4E0B\u8F7D\u5931\u8D25\uFF08\u5DF2\u5C1D\u8BD5\u5168\u90E8\u4E0B\u8F7D\u6E90\uFF09\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5", true);
