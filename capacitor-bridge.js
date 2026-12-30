@@ -1385,6 +1385,7 @@
     SOCIAL_PARAMS_KEY: () => SOCIAL_PARAMS_KEY,
     STORAGE_CURRENT: () => STORAGE_CURRENT,
     STORAGE_PREFIX: () => STORAGE_PREFIX,
+    TAX_CALIB_KEY: () => TAX_CALIB_KEY,
     UI_PREFS_KEY: () => UI_PREFS_KEY,
     UPDATE_LAST_CHECK_KEY: () => UPDATE_LAST_CHECK_KEY,
     UPDATE_SKIP_KEY: () => UPDATE_SKIP_KEY,
@@ -1404,6 +1405,7 @@
   var EMPLOYMENT_KEY = "salary_calc_sz_employment_v1";
   var EXTRA_DEDUCT_KEY = "salary_calc_sz_extra_deduct_v1";
   var FUND_COMPANY_KEY = "salary_calc_sz_fund_company_v1";
+  var TAX_CALIB_KEY = "salary_calc_tax_calib_v1";
   var WEATHER_CACHE_KEY = "salary_calc_sz_weather_v2";
   var LAST_BACKUP_KEY = "salary_calc_last_backup_v1";
   var BACKUP_REMIND_KEY = "salary_calc_backup_remind_v1";
@@ -2205,13 +2207,15 @@
       if (extra) backup.extraDeduct = extra;
       const fundCompany = readObject(FUND_COMPANY_KEY);
       if (fundCompany) backup.fundCompany = fundCompany;
+      const taxCalib = readObject(TAX_CALIB_KEY);
+      if (taxCalib) backup.taxCalib = taxCalib;
     } catch (e) {
     }
     const json = JSON.stringify(backup, null, 2);
     const monthCount = Object.keys(backup.months).length;
     const otCount = Object.keys(backup.otData).length;
     const wsCount = Object.keys(backup.workStatus).length;
-    const settingsCount = (backup.socialParams ? 1 : 0) + (backup.employment ? 1 : 0) + (backup.extraDeduct ? 1 : 0) + (backup.fundCompany ? 1 : 0);
+    const settingsCount = (backup.socialParams ? 1 : 0) + (backup.employment ? 1 : 0) + (backup.extraDeduct ? 1 : 0) + (backup.fundCompany ? 1 : 0) + (backup.taxCalib ? 1 : 0);
     const filename = "salary-backup-" + (current || "data") + ".json";
     return { json, monthCount, otCount, wsCount, settingsCount, filename };
   }
@@ -2314,7 +2318,8 @@
       [SOCIAL_PARAMS_KEY, backup.socialParams],
       [EMPLOYMENT_KEY, backup.employment],
       [EXTRA_DEDUCT_KEY, backup.extraDeduct],
-      [FUND_COMPANY_KEY, backup.fundCompany]
+      [FUND_COMPANY_KEY, backup.fundCompany],
+      [TAX_CALIB_KEY, backup.taxCalib]
     ];
     for (let i = 0; i < settings.length; i++) {
       const [key, value] = settings[i];
@@ -3140,12 +3145,46 @@
   }
   var currentInfo = null;
   var busy = false;
+  var dlLastAt = 0;
+  var dlLastBytes = 0;
+  var dlSpeed = 0;
+  var currentSource = 0;
+  var totalSources = 0;
+  function resetSpeed() {
+    dlLastAt = 0;
+    dlLastBytes = 0;
+    dlSpeed = 0;
+  }
+  function formatSpeed(bytesPerSec) {
+    if (!bytesPerSec || !isFinite(bytesPerSec) || bytesPerSec <= 0) return "";
+    if (bytesPerSec >= 1024 * 1024) return (bytesPerSec / 1024 / 1024).toFixed(2) + " MB/s";
+    if (bytesPerSec >= 1024) return Math.round(bytesPerSec / 1024) + " KB/s";
+    return Math.round(bytesPerSec) + " B/s";
+  }
+  function updateSwitchButton() {
+    const sw = $2("updSwitch");
+    if (!sw) return;
+    if (!busy || !currentInfo || totalSources <= 1) {
+      sw.style.display = "none";
+      return;
+    }
+    const cur = currentSource > 0 ? currentSource : 1;
+    const next = cur >= totalSources ? 1 : cur + 1;
+    sw.style.display = "";
+    sw.textContent = "\u6362\u6E90 \u2192 \u6E90" + next;
+    sw.disabled = false;
+  }
+  function hideSwitchButton() {
+    const sw = $2("updSwitch");
+    if (sw) sw.style.display = "none";
+  }
   function setBusy(on) {
     busy = on;
     const now = $2("updNow");
     const later = $2("updLater");
     if (now) now.disabled = on;
     if (later) later.disabled = on;
+    updateSwitchButton();
   }
   function setStatus(text, warn) {
     const st = $2("updStatus");
@@ -3170,26 +3209,49 @@
     const stage = d.stage || "";
     const src = Number(d.source) || 0;
     const total = Number(d.sources) || 0;
+    if (src > 0) currentSource = src;
+    if (total > 0) totalSources = total;
     const srcText = src && total ? "\uFF08\u6E90 " + src + "/" + total + "\uFF09" : "";
     if (stage === "trying") {
+      resetSpeed();
+      updateSwitchButton();
       setStatus("\u6B63\u5728\u8FDE\u63A5\u4E0B\u8F7D\u6E90" + srcText + "\u2026");
       setProgress(0);
     } else if (stage === "downloading") {
       const received = Number(d.received) || 0;
       const all = Number(d.total) || 0;
       const pct = Number(d.percent);
+      const now = Date.now();
+      if (dlLastAt > 0 && received >= dlLastBytes) {
+        const dt = (now - dlLastAt) / 1e3;
+        if (dt >= 0.05) {
+          const inst = (received - dlLastBytes) / dt;
+          dlSpeed = dlSpeed > 0 ? dlSpeed * 0.65 + inst * 0.35 : inst;
+          dlLastAt = now;
+          dlLastBytes = received;
+        }
+      } else {
+        dlLastAt = now;
+        dlLastBytes = received;
+      }
+      const speedText = formatSpeed(dlSpeed);
+      updateSwitchButton();
       if (pct >= 0 && isFinite(pct)) {
         setProgress(pct);
         setStatus(
-          "\u6B63\u5728\u4E0B\u8F7D" + srcText + " " + Math.round(pct) + "%" + (all > 0 ? "\uFF08" + formatSize(received) + " / " + formatSize(all) + "\uFF09" : "")
+          "\u6B63\u5728\u4E0B\u8F7D" + srcText + " " + Math.round(pct) + "%" + (speedText ? " \xB7 " + speedText : "") + (all > 0 ? "\uFF08" + formatSize(received) + " / " + formatSize(all) + "\uFF09" : "")
         );
       } else {
-        setStatus("\u6B63\u5728\u4E0B\u8F7D" + srcText + " " + formatSize(received) + "\u2026");
+        setStatus("\u6B63\u5728\u4E0B\u8F7D" + srcText + " " + formatSize(received) + (speedText ? " \xB7 " + speedText : "") + "\u2026");
       }
     } else if (stage === "retry") {
+      resetSpeed();
+      updateSwitchButton();
       setStatus("\u6E90 " + src + "/" + total + " \u4E0B\u8F7D\u6216\u6821\u9A8C\u5931\u8D25\uFF0C\u81EA\u52A8\u6362\u4E0B\u4E00\u4E2A\u6E90\u91CD\u8BD5\u2026");
       setProgress(0);
     } else if (stage === "ready") {
+      resetSpeed();
+      hideSwitchButton();
       setProgress(100);
       setStatus("\u4E0B\u8F7D\u5B8C\u6210\uFF0C\u6B63\u5728\u6821\u9A8C\u5B89\u88C5\u5305\u2026");
     }
@@ -3197,7 +3259,11 @@
   function closeDialog() {
     const m = $2("updModal");
     if (m) m.classList.remove("show");
+    resetSpeed();
+    currentSource = 0;
+    totalSources = 0;
     setBusy(false);
+    hideSwitchButton();
     setStatus("");
     setProgress(-1);
   }
@@ -3211,6 +3277,10 @@
     if (badge) badge.textContent = "\u5F53\u524D v" + local.versionName;
     renderNotes(info.notes || "\u5E38\u89C4\u66F4\u65B0");
     const size = formatSize(info.size);
+    resetSpeed();
+    currentSource = 0;
+    totalSources = info.apkUrls.length;
+    hideSwitchButton();
     setStatus(size ? "\u5B89\u88C5\u5305 " + size + "\uFF0C\u70B9\u51FB\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4E0B\u8F7D\u5E76\u5B89\u88C5" : "\u70B9\u51FB\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4E0B\u8F7D\u5E76\u5B89\u88C5");
     const now = $2("updNow");
     if (now) now.textContent = "\u7ACB\u5373\u66F4\u65B0";
@@ -3245,7 +3315,11 @@
       return;
     }
     const info = currentInfo;
+    resetSpeed();
+    currentSource = 1;
+    totalSources = info.apkUrls.length;
     setBusy(true);
+    updateSwitchButton();
     setProgress(0);
     setStatus("\u6B63\u5728\u4E0B\u8F7D " + (formatSize(info.size) || "\u5B89\u88C5\u5305") + "\u2026");
     try {
@@ -3354,6 +3428,26 @@
         now.addEventListener("click", () => {
           if (busy) return;
           void startInstall();
+        });
+      }
+      const sw = $2("updSwitch");
+      if (sw) {
+        sw.addEventListener("click", () => {
+          if (!busy || !currentInfo) return;
+          const p2 = getPlugin();
+          if (!p2 || typeof p2.switchSource !== "function") {
+            toast("\u5F53\u524D\u7248\u672C\u4E0D\u652F\u6301\u624B\u52A8\u6362\u6E90\uFF0C\u8BF7\u5B89\u88C5\u6700\u65B0\u7248\u540E\u518D\u8BD5", "warn");
+            return;
+          }
+          const cur = currentSource > 0 ? currentSource : 1;
+          const next = totalSources > 1 && cur >= totalSources ? 1 : cur + 1;
+          resetSpeed();
+          setStatus("\u6B63\u5728\u5207\u6362\u5230\u6E90 " + next + "\u2026");
+          try {
+            p2.switchSource().catch(() => {
+            });
+          } catch (e) {
+          }
         });
       }
       try {
@@ -3605,7 +3699,7 @@
     gapMonths: 0,
     resetWithholding: true
   };
-  function computeYear(year, months, profile = DEFAULT_PROFILE, extraDeduct = 0, socialParams, pensionMinFor) {
+  function computeYear(year, months, profile = DEFAULT_PROFILE, extraDeduct = 0, socialParams, pensionMinFor, taxAdjust) {
     const out = [];
     let cumIncome = 0;
     let cumInsurance = 0;
@@ -3653,6 +3747,10 @@
         }
         const due = cumulativeTax(taxable);
         salaryTax = Math.max(0, due - cumWithheld);
+        const adj = taxAdjust ? Number(taxAdjust[m] || 0) : 0;
+        if (isFinite(adj) && adj !== 0) {
+          salaryTax = Math.max(0, salaryTax + adj);
+        }
         cumWithheld += salaryTax;
         cumTax = due;
       }

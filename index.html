@@ -101,10 +101,10 @@ header p{color:var(--muted);font-size:12.5px;margin-top:3px;}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0;}
 .field.full{grid-column:1 / -1;}
 .field label{font-size:12.5px;color:var(--muted);font-weight:500;display:flex;align-items:center;flex-wrap:wrap;gap:2px;}
-.field input[type=number],.field select{width:100%;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-weight:600;color:var(--text);background:var(--soft);outline:none;transition:.15s;font-family:inherit;-webkit-appearance:none;appearance:none;-moz-appearance:textfield;min-width:0;}
+.field input[type=number],.field input[type=text],.field select{width:100%;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-weight:600;color:var(--text);background:var(--soft);outline:none;transition:.15s;font-family:inherit;-webkit-appearance:none;appearance:none;-moz-appearance:textfield;min-width:0;}
 .field select{font-size:13px;font-weight:500;padding:0 10px;}
 .field input[type=number]::-webkit-outer-spin-button,.field input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
-.field input[type=number]:focus,.field select:focus{border-color:var(--primary);background:var(--card);box-shadow:0 0 0 3px rgba(47,111,237,.12);}
+.field input[type=number]:focus,.field input[type=text]:focus,.field select:focus{border-color:var(--primary);background:var(--card);box-shadow:0 0 0 3px rgba(47,111,237,.12);}
 .field input[type=number]:disabled{background:var(--soft2);color:#a2aabd;cursor:not-allowed;}
 .field input[type=number].bonus-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,160,23,.15);}
 .field input[type=number].bonus-input.has-value{background:#fffbee;border-color:var(--gold);color:#8a6a0a;}
@@ -668,6 +668,7 @@ footer{font-size:12px;}
 .upd-actions button{flex:1;height:42px;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);}
 .upd-actions .upd-primary{background:var(--primary);border-color:var(--primary);color:#fff;}
 .upd-actions button:disabled{opacity:.55;cursor:default;}
+.upd-actions .upd-switch{flex:0 0 auto;padding:0 12px;font-size:12.5px;color:var(--primary);border-color:var(--primary);}
 
 /* ===== 深色模式（data-theme=dark 时由 15-appearance.js 切换） ===== */
 html[data-theme="dark"]{--bg:#0f1218;--card:#171b24;--line:#2b3342;--text:#e6e9f0;--muted:#98a2b8;--primary:#5b8cff;--primary-dark:#3f6fe0;--green:#3ddc84;--red:#ff6b6b;--orange:#ffa94d;--purple:#b197fc;--gold:#ffd43b;--soft:#1e2430;--soft2:#252c3a;--chip:#22304d;color-scheme:dark;}
@@ -700,6 +701,12 @@ html[data-theme="dark"] .rc-verdict.rc-bad{background:#331d1d;color:#ff9b9b;}
 .rc-table .rc-bad{color:var(--red);font-weight:600;}
 .rc-hints{margin:6px 0 0 16px;font-size:11.5px;line-height:1.7;color:var(--muted);}
 .rc-hints li{margin-bottom:4px;}
+.rc-calib{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;}
+.rc-calib>summary{font-size:12.5px;color:var(--muted);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding:4px 0;user-select:none;}
+.rc-calib>summary::-webkit-details-marker{display:none;}
+.rc-calib>summary::before{content:'▸';font-size:10px;transition:transform .15s;display:inline-block;}
+.rc-calib[open]>summary::before{transform:rotate(90deg);}
+.rc-calib input{font-size:13px;}
 
 /* ===== 功能许愿弹窗（App 与网页版共用） ===== */
 .wish-tip{font-size:12.5px;color:var(--muted);margin:0 0 8px;line-height:1.6;}
@@ -767,7 +774,7 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
 <div class="wrap">
 <header>
   <h1>薪资计算器</h1>
-  <p>深圳 · 一档社保 · 累计个税 · 年终奖 · 按月独立记录</p>
+  <p>深圳 · 社保 · 累计个税 · 年终奖 · 按月独立记录</p>
 </header>
 
 <div class="sim-banner" id="simBanner"><span class="ic">🧪</span><span>模拟模式已开启，修改不会保存。点击顶部「模拟」按钮退出。</span></div>
@@ -925,7 +932,7 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
 </div>
 
 <div class="card" id="insuranceCard">
-  <h2><span class="dot" style="background:var(--orange)"></span><span id="insuranceTitle">五险一金（深圳一档 · 个人）</span><span class="switch-state" id="insuranceState">已缴</span>
+  <h2><span class="dot" style="background:var(--orange)"></span><span id="insuranceTitle">五险一金（深圳 · 个人）</span><span class="switch-state" id="insuranceState">已缴</span>
     <label class="switch" title="切换本月是否缴纳五险一金"><input type="checkbox" id="insuranceEnabled" checked><span class="track"></span></label>
   </h2>
   <div class="grid" id="insuranceGrid">
@@ -942,7 +949,7 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
   <details class="social-params" id="socialParamsBox">
     <summary>⚙️ 社保参数设置<span class="hint" style="margin-left:auto;">费率 / 上下限改了会自动保存</span></summary>
     <div class="grid" id="socialParamsGrid">
-      <div class="field full span2"><label>城市预设</label><select id="spCity"><option value="深圳">深圳（一档）</option><option value="上海">上海</option><option value="北京">北京</option><option value="自定义">自定义</option></select><span class="hint" id="spCityNote" style="line-height:1.6;"></span></div>
+      <div class="field full span2"><label>城市预设</label><select id="spCity"><optgroup label="热门城市"><option value="深圳">深圳</option><option value="上海">上海</option><option value="北京">北京</option><option value="广州">广州</option><option value="杭州">杭州</option><option value="成都">成都</option><option value="南京">南京</option><option value="苏州">苏州</option><option value="武汉">武汉</option><option value="重庆">重庆</option><option value="西安">西安</option><option value="天津">天津</option></optgroup><option value="自定义">自定义</option></select><input type="text" id="spCityCustom" maxlength="12" placeholder="自定义名称（如 广州）" style="display:none;margin-top:8px;" autocomplete="off"><span class="hint" id="spCityNote" style="line-height:1.6;"></span></div>
       <div class="field"><label>养老个人费率（%）</label><input type="number" id="spPension" min="0" max="30" step="0.1" inputmode="decimal"></div>
       <div class="field"><label>医疗个人费率（%）</label><input type="number" id="spMedical" min="0" max="30" step="0.1" inputmode="decimal"></div>
       <div class="field"><label>失业个人费率（%）</label><input type="number" id="spUnemploy" min="0" max="5" step="0.1" inputmode="decimal"></div>
@@ -1012,6 +1019,24 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
       <button type="button" class="mini-btn" id="rcClear">清空</button>
     </div>
     <div id="rcResult" style="margin-top:10px;"></div>
+    <details class="rc-calib" id="rcCalibBox">
+      <summary>🔧 按工资条校准<span class="hint" style="margin-left:auto;">让本月和以后每月算得更准</span></summary>
+      <div class="grid" style="margin-top:8px;">
+        <div class="field full span2"><label>每月专项附加扣除（工资条按月抵扣的金额）</label><input type="number" id="rcExtra" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="房租 1500、子女教育 2000 等；没有就留空"><span class="hint">会加进本年度每个月的累计预扣，当月和以后每月自动生效</span></div>
+      </div>
+      <div class="tier-head-row" style="margin-top:10px;"><span>五险一金明细（照工资条填个人部分，用来反推缴费基数；不知道可留空）</span></div>
+      <div class="grid">
+        <div class="field"><label>养老（个人）</label><input type="number" id="rcPension" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+        <div class="field"><label>医疗（个人）</label><input type="number" id="rcMedical" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+        <div class="field"><label>失业（个人）</label><input type="number" id="rcUnemploy" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+        <div class="field"><label>公积金（个人）</label><input type="number" id="rcFund" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+      </div>
+      <div class="row-btns" style="margin-top:10px;">
+        <button type="button" class="mini-btn" id="rcCalib">按工资条校准</button>
+        <button type="button" class="mini-btn" id="rcAdjClear">清除本月一次性校正</button>
+      </div>
+      <div class="hint" id="rcCalibStatus" style="margin-top:8px;line-height:1.6;"></div>
+    </details>
     <div class="hint" style="margin-top:8px;">只填了部分项目也能对账；数据保存在本机，切月后仍保留上次输入。</div>
   </details>
   <details class="social-params" id="backupBox">
@@ -1067,7 +1092,7 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
   <div class="compare-row" id="compareRow" style="display:none;"><span class="lbl" id="compareLabel">较上月</span><span class="val" id="compareVal">¥0</span></div>
 </div>
 
-<footer>五险一金按所选城市参数档计算（默认深圳一档）。个税按累计预扣法估算；年终奖 2028 年起并入综合所得。<br>数据仅保存在本机浏览器，可通过「备份 / 导入」或设置里的「复制备份文本 / 粘贴恢复」导出或恢复。</footer>
+<footer>五险一金按所选城市参数档计算（默认深圳）。个税按累计预扣法估算；年终奖 2028 年起并入综合所得。<br>数据仅保存在本机浏览器，可通过「备份 / 导入」或设置里的「复制备份文本 / 粘贴恢复」导出或恢复。</footer>
 </div>
 
 <div class="mobile-net"><span class="lbl" id="mobileNetMonth">可支配</span><span class="num" id="mobileNet">¥0.00</span></div>
@@ -1116,6 +1141,7 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
     <div class="upd-bar-wrap" id="updBarWrap" style="display:none;"><div class="upd-bar-fill" id="updBar"></div></div>
     <div class="upd-status" id="updStatus"></div>
     <div class="upd-actions">
+      <button type="button" id="updSwitch" class="upd-switch" style="display:none;">换源</button>
       <button type="button" id="updLater">稍后</button>
       <button type="button" id="updNow" class="upd-primary">立即更新</button>
     </div>
@@ -1269,13 +1295,47 @@ var SOCIAL_DEFAULT={city:'深圳',pension:0.08,medical:0.02,unemploy:0.002,
    北京医保个人另有每月 3 元大额医疗，本模型只按比例算，不含这 3 元。 */
 var CITY_PRESETS={
   '深圳':{pension:0.08,medical:0.02,unemploy:0.002,tiers:SOCIAL_TIERS_DEFAULT,
-    note:'深圳一档：养老 8% / 医疗 2% / 失业 0.2%；基数档含 2026-09 失业下限、2026-10 养老下限调整。'},
+    note:'深圳：养老 8% / 医疗 2% / 失业 0.2%；基数档含 2026-09 失业下限、2026-10 养老下限调整。'},
   '上海':{pension:0.08,medical:0.02,unemploy:0.005,
     tiers:[{from:'2026-07',pensionMin:7546,pensionMax:37731,medicalMin:7546,medicalMax:37731,unemployMin:7546,unemployMax:37731}],
     note:'上海：养老 8% / 医疗 2% / 失业 0.5%；2026-07 起基数 7546–37731（2026 社保年度）。'},
   '北京':{pension:0.08,medical:0.02,unemploy:0.005,
     tiers:[{from:'2026-07',pensionMin:7270,pensionMax:36348,medicalMin:7270,medicalMax:36348,unemployMin:7270,unemployMax:36348}],
-    note:'北京：养老 8% / 医疗 2% / 失业 0.5%；2026-07 起基数 7270–36348。医保个人另有每月 3 元大额，本模型未含。'}
+    note:'北京：养老 8% / 医疗 2% / 失业 0.5%；2026-07 起基数 7270–36348。医保个人另有每月 3 元大额，本模型未含。'},
+  '广州':{pension:0.08,medical:0.02,unemploy:0.002,
+    tiers:[
+      {from:'2000-01',pensionMin:5510,pensionMax:27603,medicalMin:6234,medicalMax:31170,unemployMin:2500,unemployMax:41112},
+      {from:'2026-07',pensionMin:5521,pensionMax:27603},
+      {from:'2026-09',unemployMin:2680,unemployMax:42933}
+    ],
+    note:'广州：养老 8% / 医疗 2% / 失业 0.2%；2026-07 起养老 5521–27603，医疗 6234–31170，2026-09 起失业 2680–42933。'},
+  '杭州':{pension:0.08,medical:0.02,unemploy:0.005,
+    tiers:[{from:'2026-01',pensionMin:5122,pensionMax:25611,medicalMin:5122,medicalMax:25611,unemployMin:5122,unemployMax:25611}],
+    note:'杭州：养老 8% / 医疗 2% / 失业 0.5%；2026 年度基数 5122–25611。'},
+  '成都':{pension:0.08,medical:0.02,unemploy:0.004,
+    tiers:[{from:'2026-10',pensionMin:4699,pensionMax:23493,medicalMin:4699,medicalMax:23493,unemployMin:4699,unemployMax:23493}],
+    note:'成都：养老 8% / 医疗 2% / 失业 0.4%；2026-10 起基数 4699–23493。'},
+  '南京':{pension:0.08,medical:0.02,unemploy:0.005,
+    tiers:[{from:'2026-01',pensionMin:5025,pensionMax:25127,medicalMin:5025,medicalMax:25127,unemployMin:5025,unemployMax:25127}],
+    note:'南京：养老 8% / 医疗 2% / 失业 0.5%；2026 年度基数 5025–25127。'},
+  '苏州':{pension:0.08,medical:0.02,unemploy:0.005,
+    tiers:[{from:'2026-01',pensionMin:5025,pensionMax:25127,medicalMin:5025,medicalMax:25127,unemployMin:5025,unemployMax:25127}],
+    note:'苏州：养老 8% / 医疗 2% / 失业 0.5%；2026 年度基数 5025–25127。医保个人另有 5 元/月大额共济，本模型未含。'},
+  '武汉':{pension:0.08,medical:0.02,unemploy:0.003,
+    tiers:[{from:'2026-10',pensionMin:4552,pensionMax:22761,medicalMin:4552,medicalMax:22761,unemployMin:4552,unemployMax:22761}],
+    note:'武汉：养老 8% / 医疗 2% / 失业 0.3%；2026 社保年度基数 4552–22761。医保个人另有 7 元/月大额医疗，本模型未含。'},
+  '重庆':{pension:0.08,medical:0.02,unemploy:0.005,
+    tiers:[{from:'2026-01',pensionMin:4553,pensionMax:22765,medicalMin:4553,medicalMax:22765,unemployMin:4553,unemployMax:22765}],
+    note:'重庆：养老 8% / 医疗 2% / 失业 0.5%；2026 年度基数 4553–22765。医保个人另有 5 元/月大额、长护险 0.15%，本模型未含。'},
+  '西安':{pension:0.08,medical:0.02,unemploy:0.003,
+    tiers:[
+      {from:'2026-01',pensionMin:4737,pensionMax:23685,unemployMin:4737,unemployMax:23685},
+      {from:'2026-08',medicalMin:5132,medicalMax:25660}
+    ],
+    note:'西安：养老 8% / 医疗 2% / 失业 0.3%；养老/失业基数 4737–23685，医保单独基数 5132–25660（2026-08 起）。'},
+  '天津':{pension:0.08,medical:0.02,unemploy:0.005,
+    tiers:[{from:'2026-09',pensionMin:5180,pensionMax:25902,medicalMin:5180,medicalMax:25902,unemployMin:5180,unemployMax:25902}],
+    note:'天津：养老 8% / 医疗 2% / 失业 0.5%；2026-09 起基数 5180–25902。大额医疗救助费本模型未含。'}
 };
 function cloneTiers(arr){
   var out=[],i,t;
@@ -1475,16 +1535,19 @@ function syncSocialParamsUI(){
   put('spPension',(SOCIAL_PARAMS.pension*100).toFixed(2).replace(/\.?0+$/,''));
   put('spMedical',(SOCIAL_PARAMS.medical*100).toFixed(2).replace(/\.?0+$/,''));
   put('spUnemploy',(SOCIAL_PARAMS.unemploy*100).toFixed(2).replace(/\.?0+$/,''));
+  var cname=SOCIAL_PARAMS.city||'深圳';
+  var isPreset=!!CITY_PRESETS[cname];
   var sc=$('spCity');
-  if(sc){
-    var city=SOCIAL_PARAMS.city||'深圳';
-    if(CITY_PRESETS[city]){if(document.activeElement!==sc)sc.value=city;}
-    else {if(document.activeElement!==sc)sc.value='自定义';}
+  if(sc&&document.activeElement!==sc)sc.value=isPreset?cname:'自定义';
+  var cc=$('spCityCustom');
+  if(cc){
+    cc.style.display=isPreset?'none':'';
+    if(!isPreset&&document.activeElement!==cc)cc.value=(cname==='自定义')?'':cname;
   }
   var it=$('insuranceTitle');
-  if(it){var cname=SOCIAL_PARAMS.city||'深圳';it.textContent='五险一金（'+cname+(cname==='深圳'?'一档':'')+' · 个人）';}
+  if(it){it.textContent='五险一金（'+cname+' · 个人）';}
   var note=$('spCityNote');
-  if(note){var p=CITY_PRESETS[SOCIAL_PARAMS.city];note.textContent=p?p.note:'自定义参数：直接改下面的费率和参数档，历史月份按各档生效月自动套用。';}
+  if(note){var p=CITY_PRESETS[cname];note.textContent=p?p.note:'自定义参数：可填写自定义名称，并修改下方费率与参数档，历史月份按各档生效月自动套用。';}
   renderSocialTiers();
 }
 var SOCIAL_MAP=[['spPension','pension',0.01],['spMedical','medical',0.01],['spUnemploy','unemploy',0.01]];
@@ -1536,12 +1599,27 @@ function bindSocialParams(){
   if(sc){
     sc.addEventListener('change',function(){
       var city=this.value;
-      if(city==='自定义'){applyCityPreset('自定义',true);syncSocialParamsUI();showToast('已切换为自定义参数，可直接修改下方参数档');return;}
+      if(city==='自定义'){applyCityPreset('自定义',true);syncSocialParamsUI();showToast('已切换为自定义，可填写名称并修改下方费率 / 参数档');return;}
       if(CITY_PRESETS[city]){
         applyCityPreset(city,true);
         try{calc();saveCurrentMonth();}catch(e){logErr('切换城市参数',e,false);}
         showToast('已套用「'+city+'」社保参数（参考值，请按当地最新公布核对）','gold');
       }
+    });
+  }
+  /* 自定义名称：选「自定义」后出现，可直接改名 */
+  var cc=$('spCityCustom');
+  if(cc){
+    cc.addEventListener('input',function(){
+      var v=String(cc.value||'').trim().slice(0,12);
+      SOCIAL_PARAMS.city=v||'自定义';
+      try{if(typeof AppStore!=='undefined'&&AppStore)AppStore.set(SOCIAL_KEY,JSON.stringify(SOCIAL_PARAMS));}catch(e){logErr('保存社保参数',e,true);}
+      var it2=$('insuranceTitle');
+      if(it2)it2.textContent='五险一金（'+SOCIAL_PARAMS.city+' · 个人）';
+    });
+    cc.addEventListener('blur',function(){
+      if(CITY_PRESETS[SOCIAL_PARAMS.city]){SOCIAL_PARAMS.city='自定义';try{if(typeof AppStore!=='undefined'&&AppStore)AppStore.set(SOCIAL_KEY,JSON.stringify(SOCIAL_PARAMS));}catch(e){}}
+      syncSocialParamsUI();
     });
   }
   /* 参数档：委托处理输入 / 删除 */
@@ -1566,7 +1644,7 @@ function bindSocialParams(){
         else{var n=parseFloat(raw);if(!isFinite(n)||n<=0){renderSocialTiers();return;}tiers[idx][f]=n;}
       }
       var o={};for(var k in SOCIAL_PARAMS){o[k]=SOCIAL_PARAMS[k];}
-      o.tiers=tiers;o.city='自定义';
+      o.tiers=tiers;o.city=CITY_PRESETS[o.city]?'自定义':(o.city||'自定义');
       applySocialParams(o);
       syncSocialParamsUI();
       try{calc();saveCurrentMonth();}catch(e){logErr('重算社保参数',e,false);}
@@ -1579,7 +1657,7 @@ function bindSocialParams(){
       if(tiers.length<=1){showToast('至少保留一档参数','warn');return;}
       tiers.splice(idx,1);
       var o={};for(var k in SOCIAL_PARAMS){o[k]=SOCIAL_PARAMS[k];}
-      o.tiers=tiers;o.city='自定义';
+      o.tiers=tiers;o.city=CITY_PRESETS[o.city]?'自定义':(o.city||'自定义');
       applySocialParams(o);
       syncSocialParamsUI();
       try{calc();saveCurrentMonth();}catch(e){logErr('重算社保参数',e,false);}
@@ -1596,7 +1674,7 @@ function bindSocialParams(){
       var next=(from<=(y+'-07'))?((y+1)+'-07'):(y+'-07');
       tiers.push({from:next});
       var o={};for(var k in SOCIAL_PARAMS){o[k]=SOCIAL_PARAMS[k];}
-      o.tiers=tiers;o.city='自定义';
+      o.tiers=tiers;o.city=CITY_PRESETS[o.city]?'自定义':(o.city||'自定义');
       applySocialParams(o);
       syncSocialParamsUI();
       showToast('已新增 '+next+' 参数档，填上调整后的上下限即可（留空=沿用上一档）','gold');
@@ -2186,6 +2264,72 @@ return true;
 }
 
 // ===== 修改点：传入当前循环的月份 cym =====
+/* ===== 个税校准（工资条对账 → 按工资条校准）=====
+ * 存两类东西：
+ *   extra    每月专项附加扣除（工资条上按月抵扣的金额），进预扣的累计扣除；
+ *   adjust   { 'YYYY-MM': 差额 } 某个月的一次性个税校正（让当月 = 工资条）。
+ * 两者都只影响「预扣」口径；年度汇算仍由年报表按专项附加扣除总额算。
+ * 一次性校正只挂在指定月份上、不沿用到下个月：公司下个月按正确的累计已缴继续
+ * 预扣，App 的累计预扣也会自然回到同一基线上（见 README-build 里工资条对账说明）。 */
+var TAX_CALIB_KEY='salary_calc_tax_calib_v1';
+var TAX_CALIB_CACHE=null;
+function getTaxCalib(){
+  if(TAX_CALIB_CACHE)return TAX_CALIB_CACHE;
+  var o={extra:0,adjust:{}};
+  try{
+    var raw=(typeof AppStore!=='undefined'&&AppStore)?AppStore.getSync(TAX_CALIB_KEY):null;
+    if(raw){
+      var p=JSON.parse(raw);
+      if(p&&typeof p==='object'){
+        var ex=parseFloat(p.extra);
+        if(isFinite(ex)&&ex>0)o.extra=Math.min(ex,100000);
+        if(p.adjust&&typeof p.adjust==='object'){
+          for(var k in p.adjust){
+            if(!Object.prototype.hasOwnProperty.call(p.adjust,k))continue;
+            if(!/^\d{4}-\d{2}$/.test(k))continue;
+            var v=parseFloat(p.adjust[k]);
+            if(isFinite(v)&&Math.abs(v)<1000000)o.adjust[k]=v;
+          }
+        }
+      }
+    }
+  }catch(e){logErr('读取个税校准',e,false);}
+  TAX_CALIB_CACHE=o;return o;
+}
+function saveTaxCalib(o){
+  var clean={extra:0,adjust:{}},k;
+  var ex=o&&parseFloat(o.extra);
+  if(isFinite(ex)&&ex>0)clean.extra=Math.min(ex,100000);
+  if(o&&o.adjust){
+    for(k in o.adjust){
+      if(!Object.prototype.hasOwnProperty.call(o.adjust,k))continue;
+      var v=parseFloat(o.adjust[k]);
+      if(isFinite(v)&&Math.abs(v)>=0.005)clean.adjust[k]=Math.round(v*100)/100;
+    }
+  }
+  TAX_CALIB_CACHE=clean;
+  try{if(typeof AppStore!=='undefined'&&AppStore)AppStore.set(TAX_CALIB_KEY,JSON.stringify(clean));}catch(e){logErr('保存个税校准',e,true);}
+}
+function getTaxCalibExtra(){return getTaxCalib().extra||0;}
+function getTaxAdjustFor(ym){var v=parseFloat(getTaxCalib().adjust[ym]);return isFinite(v)?v:0;}
+function setTaxAdjustFor(ym,val){
+  var c=getTaxCalib(),o={extra:c.extra||0,adjust:{}},k;
+  for(k in c.adjust){if(Object.prototype.hasOwnProperty.call(c.adjust,k))o.adjust[k]=c.adjust[k];}
+  var v=parseFloat(val);
+  if(!isFinite(v)||Math.abs(v)<0.005)delete o.adjust[ym];else o.adjust[ym]=Math.round(v*100)/100;
+  saveTaxCalib(o);
+}
+/* 年报表 Finance.computeYear 的校正映射：{ 月份: 差额 } */
+function getTaxAdjustMonthMap(year){
+  var out={},a=getTaxCalib().adjust||{};
+  for(var k in a){
+    if(!Object.prototype.hasOwnProperty.call(a,k))continue;
+    if(k.indexOf(year+'-')!==0)continue;
+    var m=parseInt(k.slice(5),10);
+    if(m>=1&&m<=12)out[m]=a[k];
+  }
+  return out;
+}
 /* 年中入职 / 换单位时的累计起算月。
    只有「换工作场景」启用且累计预扣重新起算（resetWithholding）时，
    入职月之前的月份才不参与 5000×N 的累计口径。 */
@@ -2196,8 +2340,60 @@ function getJoinMonth(){
   }catch(e){logErr('读取换工作档案',e,false);}
   return 0;
 }
-function calcMonthTaxFor(ym){var d=(ym===currentMonth)?collectData():readMonthData(ym);if(!d)return{salaryTax:0,bonusTax:0,totalTax:0,bonusAmount:0,cumTaxPaid:0,monthsCount:0,merged:false};var p=parseYM(ym),year=p.y,tm=p.m;var sep=bonusSeparateAllowed(year),jm=getJoinMonth();var ci=0,cin=0,ctp=0,mc=0,st=0,btt=0,btm=0;for(var m=1;m<=tm;m++){if(jm>0&&m<jm)continue;var cym=year+'-'+pad2(m),dd=(cym===ym)?d:readMonthData(cym);if(!dd)continue;mc++;ci+=dataIncome(dd);cin+=dataInsurance(dd, cym);var b=dataBonus(dd);if(b>0&&!sep)ci+=b;var tx=ci-cin-5000*mc;if(tx<0)tx=0;var ct=calcCumulativeTax(tx);st=ct-ctp;ctp=ct;if(b>0){if(sep)btt+=calcBonusTax(b);if(m===tm)btm=b;}}return{salaryTax:st,bonusTax:btt,totalTax:st+btt,bonusAmount:btm,cumTaxPaid:ctp+btt,monthsCount:mc,merged:!sep};}
-function computeYearData(year,curYM){var res=[],ci=0,cin=0,cstp=0,mc=0;var tm=parseYM(curYM).m;var cd=collectData();var sep=bonusSeparateAllowed(year),jm=getJoinMonth();for(var m=1;m<=12;m++){var ym=year+'-'+pad2(m),d=(ym===curYM)?cd:readMonthData(ym),hd=!!d;if(!d)d={};var inc=dataIncome(d),bon=dataBonus(d),ins=dataInsurance(d, ym),ded=dataDeductions(d),wd=dataWithdraw(d),bal=dataFundBalance(d);var st=0;if(m<=tm&&hd&&!(jm>0&&m<jm)){mc++;ci+=inc;cin+=ins;if(bon>0&&!sep)ci+=bon;var tx=ci-cin-5000*mc;if(tx<0)tx=0;var ct=calcCumulativeTax(tx);st=ct-cstp;cstp=ct;}var bt=(hd&&sep)?calcBonusTax(bon):0,tt=st+bt,ti=inc+bon,net=ti-ins-ded-tt,disp=net+wd;res.push({month:m,ym:ym,hasData:hd,income:inc,bonus:bon,totalIncome:ti,insurance:ins,insurancePaid:isInsuranceEnabled(d),deductions:ded,salaryTax:st,bonusTax:bt,tax:tt,withdraw:wd,net:net,disposable:disp,fundBalance:bal});}return{months:res,finalCumIncome:ci,finalCumInsurance:cin,finalSalaryTax:cstp,monthsCount:mc,bonusMerged:!sep};}
+function calcMonthTaxFor(ym){
+  var d=(ym===currentMonth)?collectData():readMonthData(ym);
+  if(!d)return{salaryTax:0,bonusTax:0,totalTax:0,bonusAmount:0,cumTaxPaid:0,monthsCount:0,merged:false};
+  var p=parseYM(ym),year=p.y,tm=p.m;
+  var sep=bonusSeparateAllowed(year),jm=getJoinMonth();
+  var calib=getTaxCalib(),extra=calib.extra||0,adjMap=calib.adjust||{};
+  var ci=0,cin=0,ctp=0,mc=0,st=0,btt=0,btm=0,adjSum=0,m;
+  for(m=1;m<=tm;m++){
+    if(jm>0&&m<jm)continue;
+    var cym=year+'-'+pad2(m),dd=(cym===ym)?d:readMonthData(cym);
+    if(!dd)continue;
+    mc++;
+    ci+=dataIncome(dd);cin+=dataInsurance(dd, cym);
+    var b=dataBonus(dd);
+    if(b>0&&!sep)ci+=b;
+    var tx=ci-cin-(5000+extra)*mc;
+    if(tx<0)tx=0;
+    var ct=calcCumulativeTax(tx);
+    st=ct-ctp;ctp=ct;
+    var av=parseFloat(adjMap[cym]);
+    if(isFinite(av)){
+      var st0=st;
+      st+=av;if(st<0)st=0;
+      adjSum+=st-st0;
+    }
+    if(b>0){if(sep)btt+=calcBonusTax(b);if(m===tm)btm=b;}
+  }
+  return{salaryTax:st,bonusTax:btt,totalTax:st+btt,bonusAmount:btm,cumTaxPaid:ctp+btt+adjSum,monthsCount:mc,merged:!sep};
+}
+function computeYearData(year,curYM){
+  var res=[],ci=0,cin=0,cstp=0,mc=0;
+  var tm=parseYM(curYM).m,cd=collectData();
+  var sep=bonusSeparateAllowed(year),jm=getJoinMonth();
+  var calib=getTaxCalib(),extra=calib.extra||0,adjMap=calib.adjust||{};
+  for(var m=1;m<=12;m++){
+    var ym=year+'-'+pad2(m),d=(ym===curYM)?cd:readMonthData(ym),hd=!!d;
+    if(!d)d={};
+    var inc=dataIncome(d),bon=dataBonus(d),ins=dataInsurance(d, ym),ded=dataDeductions(d),wd=dataWithdraw(d),bal=dataFundBalance(d);
+    var st=0;
+    if(m<=tm&&hd&&!(jm>0&&m<jm)){
+      mc++;ci+=inc;cin+=ins;
+      if(bon>0&&!sep)ci+=bon;
+      var tx=ci-cin-(5000+extra)*mc;
+      if(tx<0)tx=0;
+      var ct=calcCumulativeTax(tx);
+      st=ct-cstp;cstp=ct;
+      var av=parseFloat(adjMap[ym]);
+      if(isFinite(av)){st+=av;if(st<0)st=0;}
+    }
+    var bt=(hd&&sep)?calcBonusTax(bon):0,tt=st+bt,ti=inc+bon,net=ti-ins-ded-tt,disp=net+wd;
+    res.push({month:m,ym:ym,hasData:hd,income:inc,bonus:bon,totalIncome:ti,insurance:ins,insurancePaid:isInsuranceEnabled(d),deductions:ded,salaryTax:st,bonusTax:bt,tax:tt,withdraw:wd,net:net,disposable:disp,fundBalance:bal});
+  }
+  return{months:res,finalCumIncome:ci,finalCumInsurance:cin,finalSalaryTax:cstp,monthsCount:mc,bonusMerged:!sep};
+}
 function calcCompareWithPrev(){var p=addMonths(currentMonth,-1),pd=readMonthData(p);if(!pd)return null;var pt=calcMonthTaxFor(p),pi=dataIncome(pd)+dataBonus(pd),pin=dataInsurance(pd, p),pde=dataDeductions(pd),pwd=dataWithdraw(pd),pn=pi-pin-pde-pt.totalTax,pd2=pn+pwd;return{ym:p,disposable:pd2};}
 var tipTimer=null;
 /* 错误日志：静默 catch 会让「数据没存上」看起来像「一切正常」。
@@ -2511,7 +2707,7 @@ $('netPay').textContent=fmt(net);$('withdrawDisplay').textContent='+'+fmt(wd);$(
 var cmp=calcCompareWithPrev(),cr=$('compareRow');
 if(cmp){var df=disp-cmp.disposable,ve=$('compareVal');$('compareLabel').textContent='较 '+formatYM(cmp.ym);if(Math.abs(df)<0.01){ve.textContent='持平';ve.className='val same';}else if(df>0){ve.textContent='▲ '+fmt(df);ve.className='val up';}else{ve.textContent='▼ '+fmt(Math.abs(df));ve.className='val down';}cr.style.display='flex';}else{cr.style.display='none';}
 var h='';
-if(io){var pr=function(r){return (Math.round(r*1000)/10).toString().replace(/\.0$/,'');};var rows=[['养老保险（个人 '+pr(RATE_PENSION)+'%）',pen,'neg'],['医疗保险一档（个人 '+pr(RATE_MEDICAL)+'%）',med,'neg'],['失业保险（个人 '+pr(RATE_UNEMPLOY)+'%）',une,'neg'],['住房公积金（个人 '+Math.round(fr*100)+'%）',fun,'neg'],['公积金（单位 '+Math.round(frc*100)+'%）',fco,'pos']];rows.forEach(function(r){h+='<div class="row"><span class="k">'+r[0]+'</span><span class="v '+r[2]+'">'+(r[2]==='neg'?'-':'+')+fmt(r[1])+'</span></div>';});h+='<div class="row"><span class="k">五险一金个人合计</span><span class="v neg">-'+fmt(ti)+'</span></div>';}else{h='<div class="row"><span class="k">本月未缴纳五险一金</span><span class="v">¥0.00</span></div>';}
+if(io){var pr=function(r){return (Math.round(r*1000)/10).toString().replace(/\.0$/,'');};var rows=[['养老保险（个人 '+pr(RATE_PENSION)+'%）',pen,'neg'],['医疗保险（个人 '+pr(RATE_MEDICAL)+'%）',med,'neg'],['失业保险（个人 '+pr(RATE_UNEMPLOY)+'%）',une,'neg'],['住房公积金（个人 '+Math.round(fr*100)+'%）',fun,'neg'],['公积金（单位 '+Math.round(frc*100)+'%）',fco,'pos']];rows.forEach(function(r){h+='<div class="row"><span class="k">'+r[0]+'</span><span class="v '+r[2]+'">'+(r[2]==='neg'?'-':'+')+fmt(r[1])+'</span></div>';});h+='<div class="row"><span class="k">五险一金个人合计</span><span class="v neg">-'+fmt(ti)+'</span></div>';}else{h='<div class="row"><span class="k">本月未缴纳五险一金</span><span class="v">¥0.00</span></div>';}
 $('insuranceBreakdown').innerHTML=h;
 var sh=$('socialBase').parentNode.querySelector('.hint');
 if(sh){
@@ -3405,7 +3601,7 @@ function deductHTML(r){
   var items=getDedItems(),total=0;
   DED_ITEMS.forEach(function(it){total+=fin(items[it.k]);});
   var h='<div class="ded-panel"><div class="ttl">🧾 专项附加扣除</div>'
-    +'<div class="desc">这些扣除在工资里通常<b>没有按月抵扣</b>，要到次年汇算才补上。填了之后，下方「汇算预演」的退税金额就是你能拿回来的钱。</div>';
+    +'<div class="desc">这些扣除在工资里通常<b>没有按月抵扣</b>，要到次年汇算才补上。填了之后，下方「汇算预演」的退税金额就是你能拿回来的钱。如果工资条里<b>已经按月抵扣</b>了其中一部分，请到「工资条对账 → 按工资条校准」填同样的金额，这里就不再重复退税。</div>';
   h+='<div class="emp-grid">';
   DED_ITEMS.forEach(function(it){
     var v=items[it.k]||'';
@@ -3506,15 +3702,22 @@ function buildYear(year){
   var p=getProfile(),extra=getExtraDeduct();
   var inputs=monthInputs(year);
   if(typeof Finance==='undefined'||!Finance)return null;
-  /* 专项附加扣除只进「汇算」，不进「预扣」。
+  /* 专项附加扣除默认只进「汇算」，不进「预扣」。
    *
    * 这两者的关系是退补税额的全部来源：单位发工资时按 5000 起征点预扣，专项附加
-   * （房租、赡养老人、子女教育…）通常要到次年汇算才补进去。如果把 extra 同时传给
-   * computeYear（它决定预扣）和 settleYear（它决定应纳），两边一起扣减，差额永远
-   * 是 0，退补预演就成了摆设 —— 这正是初版 buildYear 的 bug。
-   * 现在预扣按纯 5000 算，汇算时再加上 extra，差额才是真实的退税额。 */
-  var y=Finance.computeYear(year,inputs,p,0,financeSocialParams(),financePensionMinFor);
-  var s=Finance.settleYear(y,{extraDeduct:extra,resetWithholding:p.resetWithholding,hasJobChange:p.enabled&&(p.joinMonth>0||p.leaveMonth>0),gapMonths:(p.enabled&&p.leaveMonth>0&&p.joinMonth>0)?Math.max(0,p.joinMonth-p.leaveMonth-1):0});
+   * （房租、赡养老人、子女教育…）若没在工资里按月抵扣，要到次年汇算才补进去。
+   * 如果把 extra 无条件同时传给 computeYear（它决定预扣）和 settleYear（它决定
+   * 应纳），两边一起扣减，差额永远是 0，退补预演就成了摆设 —— 这正是初版 bug。
+   *
+   * 1.0.12 起：工资条对账里「按工资条校准」填的每月专项附加扣除（calibExtra）
+   * 是工资条上确实按月抵扣掉的，所以它要进预扣（computeYear），否则每月 app 算的
+   * 个税会比工资条高；汇算的应纳仍按两者中较大的口径（至少把已申报的扣除算进去）。
+   * 一次性个税校正（calibAdj）也只在指定月份生效，让当月个税与工资条对齐。 */
+  var calibExtra=(typeof getTaxCalibExtra==='function')?getTaxCalibExtra():0;
+  var calibAdj=(typeof getTaxAdjustMonthMap==='function')?getTaxAdjustMonthMap(year):null;
+  var y=Finance.computeYear(year,inputs,p,calibExtra,financeSocialParams(),financePensionMinFor,calibAdj);
+  var settleExtra=Math.max(extra,calibExtra);
+  var s=Finance.settleYear(y,{extraDeduct:settleExtra,resetWithholding:p.resetWithholding,hasJobChange:p.enabled&&(p.joinMonth>0||p.leaveMonth>0),gapMonths:(p.enabled&&p.leaveMonth>0&&p.joinMonth>0)?Math.max(0,p.joinMonth-p.leaveMonth-1):0});
   return {year:y,settle:s,profile:p,extra:extra,inputs:inputs};
 }
 
@@ -3973,7 +4176,13 @@ function initAppearance(){
 /* ===== 工资条对账工具 =====
  * 为什么做：以前每月要拿工资条手工反推口径（比如 3040.93 那笔未全勤扣款）。
  * 现在把工资条上的 5 个数字填进来，直接和本应用当前月的计算结果逐项比差，
- * 差在哪一项、可能是什么原因，一眼能看到；同时检查工资条自身是否平账。 */
+ * 差在哪一项、可能是什么原因，一眼能看到；同时检查工资条自身是否平账。
+ *
+ * 1.0.12 起还带「按工资条校准」：
+ *   ① 每月专项附加扣除（工资条上按月抵扣的）→ 进累计预扣，当月和以后每月自动生效；
+ *   ② 五险一金明细 → 反推社保 / 公积金缴费基数并写入本月（切换月份会沿用）；
+ *   ③ 本月个税仍有差额 → 记一笔「本月一次性校正」，只对当月生效，下月自动回到
+ *      正确累计口径，不会把差额带到下个月。 */
 var RECONCILE_KEY='salary_calc_reconcile_v1';
 var RECONCILE_FIELDS=[
   ['rcGross','income','应发工资'],
@@ -3981,6 +4190,13 @@ var RECONCILE_FIELDS=[
   ['rcTax','tax','个税合计'],
   ['rcDeduct','deductions','其他扣款'],
   ['rcNet','net','工资卡实发']
+];
+/* 工资条上的五险一金明细（都是个人部分），用于反推缴费基数；不参与对账差额表。 */
+var RECONCILE_DETAIL_FIELDS=[
+  ['rcPension','pension'],
+  ['rcMedical','medical'],
+  ['rcUnemploy','unemploy'],
+  ['rcFund','fund']
 ];
 function currentMonthFigures(){
   var d=readMonthData(currentMonth)||{};
@@ -3992,15 +4208,23 @@ function currentMonthFigures(){
 function saveReconcileInputs(){
   var o={};
   RECONCILE_FIELDS.forEach(function(f){var el=$(f[0]);if(el&&el.value!=='')o[f[1]]=el.value;});
+  RECONCILE_DETAIL_FIELDS.forEach(function(f){var el=$(f[0]);if(el&&el.value!=='')o[f[1]]=el.value;});
   try{if(typeof AppStore!=='undefined'&&AppStore)AppStore.set(RECONCILE_KEY,JSON.stringify(o));}catch(e){logErr('保存对账输入',e,false);}
 }
 function loadReconcileInputs(){
   try{
     var raw=(typeof AppStore!=='undefined'&&AppStore)?AppStore.getSync(RECONCILE_KEY):null;
-    if(!raw)return;
-    var o=JSON.parse(raw);
-    RECONCILE_FIELDS.forEach(function(f){var el=$(f[0]);if(el&&o&&o[f[1]]!==undefined)el.value=o[f[1]];});
+    if(raw){
+      var o=JSON.parse(raw);
+      RECONCILE_FIELDS.forEach(function(f){var el=$(f[0]);if(el&&o&&o[f[1]]!==undefined)el.value=o[f[1]];});
+      RECONCILE_DETAIL_FIELDS.forEach(function(f){var el=$(f[0]);if(el&&o&&o[f[1]]!==undefined)el.value=o[f[1]];});
+    }
   }catch(e){logErr('读取对账输入',e,false);}
+  var exEl=$('rcExtra');
+  if(exEl){
+    var ex=getTaxCalibExtra();
+    if(document.activeElement!==exEl)exEl.value=ex>0?String(ex):'';
+  }
 }
 function fillReconcileFromApp(){
   var cur=currentMonthFigures();
@@ -4048,8 +4272,8 @@ function runReconcile(){
   var hints='';
   function addHint(cond,txt){if(cond)hints+='<li>'+txt+'</li>';}
   addHint(slip.income!==undefined&&Math.abs(slip.income-cur.income)>=0.005,'<b>应发</b>对不上：核对底薪、绩效、餐补、住宿补贴是否与工资条一致；加班小时是否已从日历同步；未全勤时看「未全勤扣款」是否按工资条口径。');
-  addHint(slip.insurance!==undefined&&Math.abs(slip.insurance-cur.insurance)>=0.005,'<b>五险一金</b>对不上：核对社保/公积金缴费基数、公积金个人比例，以及「社保参数设置」里当月所在参数档（上下限/费率）。');
-  addHint(slip.tax!==undefined&&Math.abs(slip.tax-cur.tax)>=0.005,'<b>个税</b>对不上：核对年终奖是否单独计税、入职月份（累计预扣起算）、专项附加扣除是否已在工资里抵扣。');
+  addHint(slip.insurance!==undefined&&Math.abs(slip.insurance-cur.insurance)>=0.005,'<b>五险一金</b>对不上：核对社保/公积金缴费基数、公积金个人比例，以及「社保参数设置」里当月所在参数档（上下限/费率）。工资条上有明细的话，填到下方「按工资条校准」里可自动反推基数。');
+  addHint(slip.tax!==undefined&&Math.abs(slip.tax-cur.tax)>=0.005,'<b>个税</b>对不上：核对年终奖是否单独计税、入职月份（累计预扣起算）、专项附加扣除是否已在工资里按月抵扣（可在下方「按工资条校准」填每月扣除金额）。');
   addHint(slip.deduct!==undefined&&Math.abs(slip.deductions-cur.deductions)>=0.005,'<b>其他扣款</b>对不上：看未全勤扣款、事假/病假天数与病假扣款比例。');
   addHint(slip.net!==undefined&&Math.abs(slip.net-cur.net)>=0.005&&bad===1,'<b>实发</b>对不上但其它项都对得上：检查工资条是否还有未录入的项（补扣、借款、餐费等）。');
   /* 工资条自身勾稽：应发 − 五险一金 − 个税 − 其他扣款 是否等于实发 */
@@ -4060,6 +4284,9 @@ function runReconcile(){
       hints+='<li>⚠️ <b>工资条自身不平</b>：应发 − 五险一金 − 个税 − 其他扣款 = '+fmt(calcNet)+'，与实发 '+fmt(slip.net)+' 差 '+fmt(selfDiff)+'。工资条里可能还有未列出的加项或扣项。</li>';
     }
   }
+  if(bad>0){
+    hints+='<li>💡 想让本月和<b>下个月</b>都算得更准：展开下面的「按工资条校准」，填好每月专项附加扣除（和五险一金明细），点一次「按工资条校准」。</li>';
+  }
   var head='';
   if(bad===0)head='<div class="rc-verdict rc-ok">✅ 对账通过：'+checked+' 项全部一致，'+formatYM(currentMonth)+' 的口径对得上。</div>';
   else head='<div class="rc-verdict rc-bad">❌ '+checked+' 项里有 '+bad+' 项不一致，差额见下表。</div>';
@@ -4067,22 +4294,172 @@ function runReconcile(){
     +'<table class="rc-table"><thead><tr><th>项目</th><th>工资条</th><th>本应用</th><th>差额</th><th>结果</th></tr></thead><tbody>'+rows+'</tbody></table>'
     +(hints?'<ul class="rc-hints">'+hints+'</ul>':'');
 }
+/* ---------- 按工资条校准 ---------- */
+function _rcNum(id){
+  var el=$(id);if(!el)return NaN;
+  var raw=String(el.value||'').trim();
+  if(raw==='')return NaN;
+  var v=parseFloat(raw);
+  return isFinite(v)?v:NaN;
+}
+function _rcVal(id){var v=_rcNum(id);return isFinite(v)&&v>=0?v:NaN;}
+/* 由工资条上的个人缴费金额反推社保基数：
+ * 各险种 = clamp(基数, 下限, 上限) × 费率，逐项反解出候选基数，再挑总误差最小的。
+ * 金额通常只到分，所以候选里补上取整误差的小范围偏移。 */
+function reverseSocialBase(obs,ym){
+  var lim=socialLimitsFor(ym||currentMonth);
+  var items=[
+    {key:'pension',rate:RATE_PENSION,min:lim.pensionMin,max:lim.pensionMax},
+    {key:'medical',rate:RATE_MEDICAL,min:lim.medicalMin,max:lim.medicalMax},
+    {key:'unemploy',rate:RATE_UNEMPLOY,min:lim.unemployMin,max:lim.unemployMax}
+  ];
+  var cands=[],seen={};
+  function add(s){
+    if(!isFinite(s))return;
+    if(s<0)s=0;
+    s=Math.round(s*100)/100;
+    var k=s.toFixed(2);
+    if(!seen[k]){seen[k]=1;cands.push(s);}
+  }
+  var any=false;
+  items.forEach(function(it){
+    var v=obs[it.key];
+    if(!isFinite(v))return;
+    any=true;
+    if(!(it.rate>0))return;
+    if(v<=it.min*it.rate+0.005){add(it.min);return;}
+    if(v>=it.max*it.rate-0.005){add(it.max);return;}
+    var base=v/it.rate;
+    add(Math.max(it.min,Math.min(it.max,base)));
+    add(Math.floor(base));add(Math.ceil(base));
+    for(var d=-3;d<=3;d++)add(base+d*0.01);
+  });
+  if(!any||!cands.length)return null;
+  var best=null,bestErr=Infinity;
+  cands.forEach(function(s){
+    var err=0,cnt=0;
+    items.forEach(function(it){
+      var v=obs[it.key];
+      if(!isFinite(v))return;
+      cnt++;
+      var pred=Math.round(Math.max(it.min,Math.min(it.max,s))*it.rate*100)/100;
+      err+=Math.abs(pred-v);
+    });
+    if(cnt>0&&err<bestErr-1e-9){bestErr=err;best=s;}
+  });
+  if(best===null)return null;
+  return {base:best,error:Math.round(bestErr*100)/100};
+}
+function reverseFundBase(amount,ratePercent){
+  if(!isFinite(amount)||amount<=0||!(ratePercent>0))return null;
+  var base=amount/(ratePercent/100);
+  if(!isFinite(base)||base<=0)return null;
+  return Math.round(base*100)/100;
+}
+function syncCalibStatus(){
+  var el=$('rcCalibStatus');
+  if(!el)return;
+  var c=getTaxCalib();
+  var parts=['每月专项附加扣除：'+(c.extra>0?fmt(c.extra):'未设置')];
+  var adj=parseFloat(c.adjust[currentMonth]);
+  if(isFinite(adj)&&Math.abs(adj)>=0.005)parts.push(formatYM(currentMonth)+' 一次性校正：'+(adj>0?'+':'')+fmt(adj));
+  el.textContent='当前校准：'+parts.join(' ｜ ')+'。点「按工资条校准」会保存每月专项附加扣除、按五险一金明细反推缴费基数（填了才生效）、并把本月个税与工资条的剩余差额记为一次性校正（仅本月生效，下月自动按新口径算）。';
+}
+function calibrateFromPayslip(){
+  var exEl=$('rcExtra');
+  var exRaw=exEl?String(exEl.value||'').trim():'';
+  var extra=exRaw===''?0:parseFloat(exRaw);
+  if(!isFinite(extra)||extra<0){showToast('每月专项附加扣除要填 ≥ 0 的数字','warn');return;}
+  extra=Math.round(extra*100)/100;
+  /* 先把本月旧的一次性校正去掉，按新口径重新算差额，避免重复叠加 */
+  var c0=getTaxCalib(),adj0={},k;
+  for(k in c0.adjust){if(Object.prototype.hasOwnProperty.call(c0.adjust,k))adj0[k]=c0.adjust[k];}
+  delete adj0[currentMonth];
+  saveTaxCalib({extra:extra,adjust:adj0});
+  var msgs=[];
+  msgs.push(extra>0?('每月专项附加扣除 '+fmt(extra)):'专项附加扣除 0');
+  /* 五险一金明细 → 反推基数并写入本月 */
+  var obs={pension:_rcVal('rcPension'),medical:_rcVal('rcMedical'),unemploy:_rcVal('rcUnemploy'),fund:_rcVal('rcFund')};
+  var hasSocial=isFinite(obs.pension)||isFinite(obs.medical)||isFinite(obs.unemploy);
+  if(hasSocial){
+    var rb=reverseSocialBase(obs,currentMonth);
+    if(rb&&rb.base>0){
+      var sb=$('socialBase');
+      if(sb)sb.value=String(rb.base);
+      var note='社保基数反推 '+fmt(rb.base)+'，已写入本月';
+      if(rb.error>0.02)note+='（与明细仍差 '+fmt(rb.error)+'，可核对费率/上下限）';
+      msgs.push(note);
+    }
+  }
+  if(isFinite(obs.fund)&&obs.fund>0){
+    var frEl=$('fundRate');
+    var fr=frEl?parseFloat(frEl.value):NaN;
+    if(isFinite(fr)&&fr>0){
+      var fb=reverseFundBase(obs.fund,fr);
+      if(fb&&fb>0){
+        var fbel=$('fundBase');
+        if(fbel)fbel.value=String(fb);
+        msgs.push('公积金基数反推 '+fmt(fb)+'，已写入本月');
+      }
+    }
+  }
+  try{calc();saveCurrentMonth();}catch(e){logErr('校准后重算',e,false);}
+  /* 个税：把剩余差额记成本月一次性校正 */
+  var slipTax=_rcVal('rcTax');
+  var adjDelta=0;
+  if(isFinite(slipTax)){
+    var appTax=calcMonthTaxFor(currentMonth).totalTax;
+    var delta=Math.round((slipTax-appTax)*100)/100;
+    if(Math.abs(delta)>=0.005){
+      var c2=getTaxCalib(),adj2={};
+      for(k in c2.adjust){if(Object.prototype.hasOwnProperty.call(c2.adjust,k))adj2[k]=c2.adjust[k];}
+      adj2[currentMonth]=delta;
+      saveTaxCalib({extra:c2.extra||0,adjust:adj2});
+      adjDelta=delta;
+      try{calc();saveCurrentMonth();}catch(e){logErr('写入个税校正后重算',e,false);}
+      msgs.push('本月个税一次性校正 '+(delta>0?'+':'')+fmt(delta)+'（仅 '+currentMonth+' 生效，下月自动按新口径算）');
+    }
+  }
+  saveReconcileInputs();
+  syncCalibStatus();
+  runReconcile();
+  if(msgs.length===1&&extra===0&&!hasSocial&&!adjDelta){showToast('已校准：'+msgs[0],'gold');}
+  else showToast('已校准：'+msgs.join('；'),'gold');
+}
+function clearMonthTaxAdjust(){
+  var c=getTaxCalib();
+  if(!Object.prototype.hasOwnProperty.call(c.adjust,currentMonth)){showToast('本月没有一次性校正','warn');return;}
+  var adj={},k;
+  for(k in c.adjust){if(Object.prototype.hasOwnProperty.call(c.adjust,k))adj[k]=c.adjust[k];}
+  delete adj[currentMonth];
+  saveTaxCalib({extra:c.extra||0,adjust:adj});
+  try{calc();saveCurrentMonth();}catch(e){logErr('清除个税校正',e,false);}
+  syncCalibStatus();
+  if($('rcResult')&&$('rcResult').innerHTML)runReconcile();
+  showToast('已清除 '+formatYM(currentMonth)+' 的一次性校正');
+}
 function refreshReconcileIfOpen(){
   var box=$('rcResult');
-  if(!box||!box.innerHTML)return;
-  var any=false;
-  RECONCILE_FIELDS.forEach(function(f){var el=$(f[0]);if(el&&String(el.value||'').trim()!=='')any=true;});
-  if(any)runReconcile();
+  if(!box)return;
+  if(box.innerHTML){
+    var any=false;
+    RECONCILE_FIELDS.forEach(function(f){var el=$(f[0]);if(el&&String(el.value||'').trim()!=='')any=true;});
+    if(any)runReconcile();
+  }
+  syncCalibStatus();
 }
 function initReconcile(){
   loadReconcileInputs();
   var bf=$('rcFill');if(bf)bf.addEventListener('click',fillReconcileFromApp);
   var br=$('rcRun');if(br)br.addEventListener('click',runReconcile);
   var bc=$('rcClear');if(bc)bc.addEventListener('click',clearReconcileInputs);
-  RECONCILE_FIELDS.forEach(function(f){
+  var bk=$('rcCalib');if(bk)bk.addEventListener('click',calibrateFromPayslip);
+  var ba=$('rcAdjClear');if(ba)ba.addEventListener('click',clearMonthTaxAdjust);
+  RECONCILE_FIELDS.concat(RECONCILE_DETAIL_FIELDS).forEach(function(f){
     var el=$(f[0]);
     if(el)el.addEventListener('change',saveReconcileInputs);
   });
+  syncCalibStatus();
 }
 /* ===== 桌面长按快捷方式（Android 原生壳）=====
  * shortcuts.xml 里定义了三个快捷方式，MainActivity 把 action 记下来，
