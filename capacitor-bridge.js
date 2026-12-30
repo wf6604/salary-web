@@ -3006,11 +3006,23 @@
 
   // src/update.ts
   init_dist();
-  var VERSION_URLS = [
-    "https://wf6604.github.io/salary-web/app/version.json",
-    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/version.json",
-    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/version.json"
-  ];
+  function versionUrls() {
+    const t = String(Date.now());
+    return [
+      "https://wf6604.github.io/salary-web/app/version.json?t=" + t,
+      "https://api.github.com/repos/wf6604/salary-web/contents/app/version.json?t=" + t,
+      "https://raw.githubusercontent.com/wf6604/salary-web/main/app/version.json?t=" + t
+    ];
+  }
+  var SOURCE_HEADERS = {
+    "https://api.github.com/": { Accept: "application/vnd.github.raw+json" }
+  };
+  function headersFor(url) {
+    for (const prefix in SOURCE_HEADERS) {
+      if (url.indexOf(prefix) === 0) return SOURCE_HEADERS[prefix];
+    }
+    return void 0;
+  }
   var CHECK_THROTTLE_MS = 6 * 60 * 60 * 1e3;
   var START_DELAY_MS = 4e3;
   var FETCH_TIMEOUT_MS = 8e3;
@@ -3076,14 +3088,24 @@
       const timer = setTimeout(() => finish(null), FETCH_TIMEOUT_MS);
       try {
         const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-        fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : void 0 }).then((r) => r.ok ? r.json() : null).then((j) => finish(normalize(j))).catch(() => finish(null));
+        const headers = headersFor(url);
+        const init = { cache: "no-store", signal: ctrl ? ctrl.signal : void 0 };
+        if (headers) init.headers = headers;
+        fetch(url, init).then((r) => r.ok ? r.text() : "").then((txt) => {
+          if (!txt) return finish(null);
+          try {
+            finish(normalize(JSON.parse(txt)));
+          } catch (e) {
+            finish(null);
+          }
+        }).catch(() => finish(null));
       } catch (e) {
         finish(null);
       }
     });
   }
   async function fetchLatest() {
-    const list = await Promise.all(VERSION_URLS.map(fetchOne));
+    const list = await Promise.all(versionUrls().map(fetchOne));
     let best = null;
     for (const it of list) {
       if (it && (!best || it.versionCode > best.versionCode)) best = it;
@@ -3227,7 +3249,9 @@
     setProgress(0);
     setStatus("\u6B63\u5728\u4E0B\u8F7D " + (formatSize(info.size) || "\u5B89\u88C5\u5305") + "\u2026");
     try {
-      const res = await p.downloadAndInstall({ urls: info.apkUrls, sha256: info.sha256 });
+      const tag = info.sha256.slice(0, 12);
+      const urls = info.apkUrls.map((u2) => u2 + (u2.indexOf("?") >= 0 ? "&" : "?") + "v=" + tag);
+      const res = await p.downloadAndInstall({ urls, sha256: info.sha256 });
       if (res && res.ok) {
         setStatus("\u5DF2\u6253\u5F00\u7CFB\u7EDF\u5B89\u88C5\u5668\uFF0C\u6309\u63D0\u793A\u5B8C\u6210\u66F4\u65B0");
         const now = $2("updNow");
