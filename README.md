@@ -14,7 +14,7 @@
 | `index.html` | 主页面（单文件，含全部业务逻辑） |
 | `capacitor-bridge.js` | 存储 / 备份 / 锁屏桥接（原样拷贝） |
 | `manifest.webmanifest` | PWA 清单，`display: standalone` |
-| `sw.js` | 离线缓存（改页面后把 `CACHE` 版本 +1） |
+| `sw.js` | 离线缓存（改页面后把 `CACHE` 版本 +1）；发现新版本时页面顶部出现「页面有新版本，点此刷新」提示条 |
 | `apple-touch-icon.png` / `icon-192.png` / `icon-512.png` / `favicon-32.png` | 图标 |
 
 ## 部署
