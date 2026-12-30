@@ -2727,7 +2727,7 @@ function reverseGeocode(lat,lon){
     function fin(v){if(done)return;done=true;resolve(v||'');}
     var timer=setTimeout(function(){fin('');},6000);
     try{
-      fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&localityLanguage=zh',{cache:'no-store'})
+      fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&localityLanguage=zh-Hans',{cache:'no-store'})
         .then(function(r){return r.ok?r.json():null;})
         .then(function(j){
           clearTimeout(timer);
