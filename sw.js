@@ -1,5 +1,5 @@
 /* 好友版离线缓存：页面 + 桥接脚本 + 图标。改动页面后把 CACHE 版本号 +1。 */
-const CACHE = 'salary-friend-v1';
+const CACHE = 'salary-friend-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -16,6 +16,9 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
   );
+});
+self.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 self.addEventListener('fetch', (e) => {
   const req = e.request;
