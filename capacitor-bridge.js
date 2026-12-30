@@ -1368,10 +1368,12 @@
   // src/storage-keys.ts
   var storage_keys_exports = {};
   __export(storage_keys_exports, {
+    BACKUP_REMIND_KEY: () => BACKUP_REMIND_KEY,
     EMPLOYMENT_KEY: () => EMPLOYMENT_KEY,
     EXTRA_DEDUCT_KEY: () => EXTRA_DEDUCT_KEY,
     FUND_COMPANY_KEY: () => FUND_COMPANY_KEY,
     KEY_PREFIX: () => KEY_PREFIX,
+    LAST_BACKUP_KEY: () => LAST_BACKUP_KEY,
     LEGACY_V6_CUR: () => LEGACY_V6_CUR,
     LEGACY_V6_KEY: () => LEGACY_V6_KEY,
     LOCK_FAIL_KEY: () => LOCK_FAIL_KEY,
@@ -1379,9 +1381,13 @@
     LOCK_KEY: () => LOCK_KEY,
     MIGRATION_KEY: () => MIGRATION_KEY,
     OT_DATA_KEY: () => OT_DATA_KEY,
+    RECONCILE_KEY: () => RECONCILE_KEY,
     SOCIAL_PARAMS_KEY: () => SOCIAL_PARAMS_KEY,
     STORAGE_CURRENT: () => STORAGE_CURRENT,
     STORAGE_PREFIX: () => STORAGE_PREFIX,
+    UI_PREFS_KEY: () => UI_PREFS_KEY,
+    UPDATE_LAST_CHECK_KEY: () => UPDATE_LAST_CHECK_KEY,
+    UPDATE_SKIP_KEY: () => UPDATE_SKIP_KEY,
     WEATHER_CACHE_KEY: () => WEATHER_CACHE_KEY,
     WORK_STATUS_KEY: () => WORK_STATUS_KEY
   });
@@ -1399,6 +1405,12 @@
   var EXTRA_DEDUCT_KEY = "salary_calc_sz_extra_deduct_v1";
   var FUND_COMPANY_KEY = "salary_calc_sz_fund_company_v1";
   var WEATHER_CACHE_KEY = "salary_calc_sz_weather_v2";
+  var LAST_BACKUP_KEY = "salary_calc_last_backup_v1";
+  var BACKUP_REMIND_KEY = "salary_calc_backup_remind_v1";
+  var UI_PREFS_KEY = "salary_calc_ui_prefs_v1";
+  var RECONCILE_KEY = "salary_calc_reconcile_v1";
+  var UPDATE_LAST_CHECK_KEY = "salary_calc_update_last_check_v1";
+  var UPDATE_SKIP_KEY = "salary_calc_update_skip_v1";
   var MIGRATION_KEY = "salary_calc_migrated_v1";
   var KEY_PREFIX = "salary_calc";
 
@@ -1815,6 +1827,17 @@
         return false;
       }
     },
+    /** 随应用内主题切换状态栏：浅色主题深色文字 + 蓝色底，深色主题浅色文字 + 深色底。 */
+    applyThemeChrome(dark) {
+      if (!isNative()) {
+        return;
+      }
+      try {
+        StatusBar.setStyle({ style: dark ? Style.Light : Style.Dark });
+        StatusBar.setBackgroundColor({ color: dark ? "#0f1218" : "#2f6fed" });
+      } catch (e) {
+      }
+    },
     /** Configure the native status bar (dark content on the primary background). */
     initStatusBar() {
       if (!isNative()) {
@@ -1983,6 +2006,25 @@
       } catch (e) {
       }
     },
+    /**
+     * 桌面长按快捷方式带来的动作（OT / LEAVE / YEAR），没有则返回 null。
+     * 原生 Shortcut 插件取一次就清空，网页版恒为 null。
+     */
+    async getShortcutAction() {
+      if (!isNative()) {
+        return null;
+      }
+      try {
+        const reg = Capacitor.Plugins;
+        const p = reg && reg.Shortcut;
+        if (p && typeof p.getLaunchAction === "function") {
+          const r = await p.getLaunchAction();
+          return r && r.action || null;
+        }
+      } catch (e) {
+      }
+      return null;
+    },
     /** Clear the widget so it shows its placeholder instead of stale numbers. */
     async clearWidget() {
       if (!isNative()) {
@@ -2089,7 +2131,7 @@
       return void 0;
     }
   }
-  async function exportData() {
+  function buildData() {
     const current = AppStore.getSync(STORAGE_CURRENT) || "";
     const backup = {
       app: "salarycalc",
@@ -2145,13 +2187,17 @@
     const wsCount = Object.keys(backup.workStatus).length;
     const settingsCount = (backup.socialParams ? 1 : 0) + (backup.employment ? 1 : 0) + (backup.extraDeduct ? 1 : 0) + (backup.fundCompany ? 1 : 0);
     const filename = "salary-backup-" + (current || "data") + ".json";
+    return { json, monthCount, otCount, wsCount, settingsCount, filename };
+  }
+  async function exportData() {
+    const payload = buildData();
     let share = null;
     try {
-      share = await AppBridge.shareBackupFile(json, filename, "application/json");
+      share = await AppBridge.shareBackupFile(payload.json, payload.filename, "application/json");
     } catch (e) {
       share = { ok: false, channel: "native", reason: "bridge-threw", detail: String(e) };
     }
-    return { json, monthCount, otCount, wsCount, settingsCount, filename, share };
+    return { ...payload, share };
   }
   var SUPPORTED_BACKUP_VERSION = 2;
   var YM_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -2265,7 +2311,7 @@
       settingsCount
     };
   }
-  var Backup = { exportData, applyData };
+  var Backup = { exportData, buildData, applyData };
 
   // src/pin-hash.ts
   function rotr(x, n) {
@@ -2796,17 +2842,17 @@
               if (!available) {
                 return;
               }
-              const toast = document.createElement("div");
-              toast.textContent = "\u{1F446} \u4E0B\u6B21\u53EF\u7528\u6307\u7EB9\u89E3\u9501";
-              toast.style.cssText = "position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(28,32,40,.92);color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:99999;box-shadow:0 4px 16px rgba(0,0,0,.24);pointer-events:none;opacity:0;transition:opacity .2s";
-              document.body.appendChild(toast);
+              const toast2 = document.createElement("div");
+              toast2.textContent = "\u{1F446} \u4E0B\u6B21\u53EF\u7528\u6307\u7EB9\u89E3\u9501";
+              toast2.style.cssText = "position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(28,32,40,.92);color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:99999;box-shadow:0 4px 16px rgba(0,0,0,.24);pointer-events:none;opacity:0;transition:opacity .2s";
+              document.body.appendChild(toast2);
               requestAnimationFrame(() => {
-                toast.style.opacity = "1";
+                toast2.style.opacity = "1";
               });
               setTimeout(() => {
-                toast.style.opacity = "0";
+                toast2.style.opacity = "0";
                 setTimeout(() => {
-                  if (toast.parentNode) toast.parentNode.removeChild(toast);
+                  if (toast2.parentNode) toast2.parentNode.removeChild(toast2);
                 }, 250);
               }, 2400);
             }).catch(() => {
@@ -2932,6 +2978,365 @@
     }
   };
 
+  // src/update.ts
+  init_dist();
+  var VERSION_URLS = [
+    "https://wf6604.github.io/salary-web/app/version.json",
+    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/version.json",
+    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/version.json"
+  ];
+  var CHECK_THROTTLE_MS = 6 * 60 * 60 * 1e3;
+  var START_DELAY_MS = 4e3;
+  var FETCH_TIMEOUT_MS = 8e3;
+  var UNLOCK_WAIT_MS = 2 * 60 * 1e3;
+  function $2(id) {
+    return document.getElementById(id);
+  }
+  function toast(msg, type) {
+    const fn = window.__salaryToast;
+    if (typeof fn === "function") {
+      fn(msg, type || "");
+      return;
+    }
+    const t = $2("saveTip");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.remove("warn", "gold", "danger", "purple");
+    if (type) t.classList.add(type);
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 1800);
+  }
+  function getPlugin() {
+    try {
+      const cap = window.Capacitor;
+      const p = cap && cap.Plugins && cap.Plugins.AppUpdater;
+      return p && typeof p.getVersion === "function" ? p : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function isAndroidApp() {
+    try {
+      return AppBridge.isNative() && Capacitor.getPlatform() === "android";
+    } catch (e) {
+      return false;
+    }
+  }
+  function normalize(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const o = raw;
+    const code = Number(o.versionCode);
+    const name = typeof o.versionName === "string" ? o.versionName.trim() : "";
+    const sha = typeof o.sha256 === "string" ? o.sha256.trim().toLowerCase() : "";
+    const notes = typeof o.notes === "string" ? o.notes : "";
+    const size = Number(o.size) || 0;
+    let urls = o.apkUrls;
+    if (!Array.isArray(urls)) urls = o.apkUrl ? [o.apkUrl] : [];
+    const apkUrls = urls.filter((u2) => typeof u2 === "string" && /^https:\/\//.test(u2));
+    if (!Number.isFinite(code) || code <= 0 || !name || !/^[0-9a-f]{64}$/.test(sha) || apkUrls.length === 0) {
+      return null;
+    }
+    return { versionCode: Math.floor(code), versionName: name, notes, sha256: sha, size, apkUrls };
+  }
+  function fetchOne(url) {
+    return new Promise((resolve2) => {
+      let settled = false;
+      const finish = (v) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve2(v);
+      };
+      const timer = setTimeout(() => finish(null), FETCH_TIMEOUT_MS);
+      try {
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : void 0 }).then((r) => r.ok ? r.json() : null).then((j) => finish(normalize(j))).catch(() => finish(null));
+      } catch (e) {
+        finish(null);
+      }
+    });
+  }
+  async function fetchLatest() {
+    const list = await Promise.all(VERSION_URLS.map(fetchOne));
+    let best = null;
+    for (const it of list) {
+      if (it && (!best || it.versionCode > best.versionCode)) best = it;
+    }
+    return best;
+  }
+  function formatSize(bytes) {
+    if (!bytes || bytes <= 0) return "";
+    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
+    return (bytes / 1024 / 1024).toFixed(1) + " MB";
+  }
+  function renderNotes(notes) {
+    const ul = $2("updNotes");
+    if (!ul) return;
+    ul.innerHTML = "";
+    const lines = notes.split(/\r?\n/);
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line) continue;
+      const li = document.createElement("li");
+      li.textContent = line.replace(/^[-*•]\s*/, "");
+      if (/^[-*•]\s*/.test(line)) {
+        ul.appendChild(li);
+      } else {
+        const p = document.createElement("div");
+        p.style.margin = "2px 0 6px";
+        p.style.fontWeight = "600";
+        p.textContent = line;
+        ul.appendChild(p);
+      }
+    }
+  }
+  var currentInfo = null;
+  var busy = false;
+  function setBusy(on) {
+    busy = on;
+    const now = $2("updNow");
+    const later = $2("updLater");
+    if (now) now.disabled = on;
+    if (later) later.disabled = on;
+  }
+  function setStatus(text, warn) {
+    const st = $2("updStatus");
+    if (!st) return;
+    st.textContent = text || "";
+    st.classList.toggle("warn", !!warn);
+  }
+  function setProgress(pct) {
+    const bar = $2("updBar");
+    const wrap = $2("updBarWrap");
+    if (!bar || !wrap) return;
+    if (pct < 0) {
+      wrap.style.display = "none";
+      bar.style.width = "0%";
+      return;
+    }
+    wrap.style.display = "block";
+    bar.style.width = Math.max(0, Math.min(100, pct)) + "%";
+  }
+  function onDownloadProgress(d) {
+    if (!d || typeof d !== "object") return;
+    const stage = d.stage || "";
+    const src = Number(d.source) || 0;
+    const total = Number(d.sources) || 0;
+    const srcText = src && total ? "\uFF08\u6E90 " + src + "/" + total + "\uFF09" : "";
+    if (stage === "trying") {
+      setStatus("\u6B63\u5728\u8FDE\u63A5\u4E0B\u8F7D\u6E90" + srcText + "\u2026");
+      setProgress(0);
+    } else if (stage === "downloading") {
+      const received = Number(d.received) || 0;
+      const all = Number(d.total) || 0;
+      const pct = Number(d.percent);
+      if (pct >= 0 && isFinite(pct)) {
+        setProgress(pct);
+        setStatus(
+          "\u6B63\u5728\u4E0B\u8F7D" + srcText + " " + Math.round(pct) + "%" + (all > 0 ? "\uFF08" + formatSize(received) + " / " + formatSize(all) + "\uFF09" : "")
+        );
+      } else {
+        setStatus("\u6B63\u5728\u4E0B\u8F7D" + srcText + " " + formatSize(received) + "\u2026");
+      }
+    } else if (stage === "retry") {
+      setStatus("\u6E90 " + src + "/" + total + " \u4E0B\u8F7D\u6216\u6821\u9A8C\u5931\u8D25\uFF0C\u81EA\u52A8\u6362\u4E0B\u4E00\u4E2A\u6E90\u91CD\u8BD5\u2026");
+      setProgress(0);
+    } else if (stage === "ready") {
+      setProgress(100);
+      setStatus("\u4E0B\u8F7D\u5B8C\u6210\uFF0C\u6B63\u5728\u6821\u9A8C\u5B89\u88C5\u5305\u2026");
+    }
+  }
+  function closeDialog() {
+    const m = $2("updModal");
+    if (m) m.classList.remove("show");
+    setBusy(false);
+    setStatus("");
+    setProgress(-1);
+  }
+  function showDialog(info, local) {
+    currentInfo = info;
+    const modal = $2("updModal");
+    if (!modal) return;
+    const title = $2("updTitle");
+    if (title) title.textContent = "\u53D1\u73B0\u65B0\u7248\u672C v" + info.versionName;
+    const badge = $2("updVerBadge");
+    if (badge) badge.textContent = "\u5F53\u524D v" + local.versionName;
+    renderNotes(info.notes || "\u5E38\u89C4\u66F4\u65B0");
+    const size = formatSize(info.size);
+    setStatus(size ? "\u5B89\u88C5\u5305 " + size + "\uFF0C\u70B9\u51FB\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4E0B\u8F7D\u5E76\u5B89\u88C5" : "\u70B9\u51FB\u300C\u7ACB\u5373\u66F4\u65B0\u300D\u4E0B\u8F7D\u5E76\u5B89\u88C5");
+    const now = $2("updNow");
+    if (now) now.textContent = "\u7ACB\u5373\u66F4\u65B0";
+    setProgress(-1);
+    setBusy(false);
+    modal.classList.add("show");
+  }
+  function showWhenUnlocked(info, local) {
+    const ls = $2("lockScreen");
+    const locked = !!ls && getComputedStyle(ls).display !== "none";
+    if (!locked) {
+      showDialog(info, local);
+      return;
+    }
+    const started = Date.now();
+    const timer = setInterval(() => {
+      const el = $2("lockScreen");
+      const stillLocked = !!el && getComputedStyle(el).display !== "none";
+      if (!stillLocked) {
+        clearInterval(timer);
+        showDialog(info, local);
+      } else if (Date.now() - started > UNLOCK_WAIT_MS) {
+        clearInterval(timer);
+      }
+    }, 1500);
+  }
+  async function startInstall() {
+    if (busy || !currentInfo) return;
+    const p = getPlugin();
+    if (!p) {
+      setStatus("\u5F53\u524D\u7248\u672C\u4E0D\u652F\u6301\u5E94\u7528\u5185\u66F4\u65B0\uFF0C\u8BF7\u5230\u53D1\u5E03\u9875\u4E0B\u8F7D", true);
+      return;
+    }
+    const info = currentInfo;
+    setBusy(true);
+    setProgress(0);
+    setStatus("\u6B63\u5728\u4E0B\u8F7D " + (formatSize(info.size) || "\u5B89\u88C5\u5305") + "\u2026");
+    try {
+      const res = await p.downloadAndInstall({ urls: info.apkUrls, sha256: info.sha256 });
+      if (res && res.ok) {
+        setStatus("\u5DF2\u6253\u5F00\u7CFB\u7EDF\u5B89\u88C5\u5668\uFF0C\u6309\u63D0\u793A\u5B8C\u6210\u66F4\u65B0");
+        const now = $2("updNow");
+        if (now) now.textContent = "\u5B8C\u6210";
+        const later = $2("updLater");
+        if (later) later.textContent = "\u5173\u95ED";
+        setBusy(false);
+        return;
+      }
+      const stage = res && res.stage;
+      if (stage === "need-permission") {
+        setProgress(100);
+        setStatus("\u5B89\u88C5\u5305\u5DF2\u4E0B\u8F7D\u5E76\u6821\u9A8C\u901A\u8FC7\u3002\u9996\u6B21\u66F4\u65B0\u9700\u8981\u5728\u7CFB\u7EDF\u8BBE\u7F6E\u91CC\u5141\u8BB8\u672C\u5E94\u7528\u300C\u5B89\u88C5\u672A\u77E5\u5E94\u7528\u300D\uFF0C\u5F00\u542F\u540E\u8FD4\u56DE\u518D\u70B9\u300C\u7ACB\u5373\u66F4\u65B0\u300D", true);
+        try {
+          await p.openInstallPermissionSettings();
+        } catch (e) {
+        }
+        setBusy(false);
+        return;
+      }
+      if (stage === "hash-mismatch") {
+        setProgress(-1);
+        setStatus("\u6240\u6709\u4E0B\u8F7D\u6E90\u90FD\u6821\u9A8C\u5931\u8D25\uFF08\u53EF\u80FD\u88AB\u7BE1\u6539\u6216\u4E0B\u8F7D\u4E0D\u5B8C\u6574\uFF09\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5", true);
+      } else if (stage === "download-failed") {
+        setProgress(-1);
+        setStatus("\u4E0B\u8F7D\u5931\u8D25\uFF08\u5DF2\u5C1D\u8BD5\u5168\u90E8\u4E0B\u8F7D\u6E90\uFF09\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5", true);
+      } else {
+        setProgress(-1);
+        setStatus("\u66F4\u65B0\u5931\u8D25\uFF1A" + (res && (res.detail || res.stage) || "unknown"), true);
+      }
+      setBusy(false);
+    } catch (e) {
+      setStatus("\u66F4\u65B0\u5931\u8D25\uFF1A" + String((e == null ? void 0 : e.message) || e), true);
+      setBusy(false);
+    }
+  }
+  async function check(manual) {
+    if (!isAndroidApp()) return;
+    const p = getPlugin();
+    if (!p) return;
+    const now = Date.now();
+    if (!manual) {
+      const last = parseInt(AppStore.getSync(UPDATE_LAST_CHECK_KEY) || "0", 10) || 0;
+      if (now - last < CHECK_THROTTLE_MS) return;
+    }
+    AppStore.set(UPDATE_LAST_CHECK_KEY, String(now));
+    let local;
+    try {
+      local = await p.getVersion();
+    } catch (e) {
+      return;
+    }
+    const latest = await fetchLatest();
+    if (!latest) {
+      if (manual) toast("\u68C0\u67E5\u66F4\u65B0\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC", "warn");
+      return;
+    }
+    if (latest.versionCode > Number(local.versionCode)) {
+      const skip = parseInt(AppStore.getSync(UPDATE_SKIP_KEY) || "0", 10) || 0;
+      if (!manual && skip >= latest.versionCode) return;
+      showWhenUnlocked(latest, local);
+    } else if (manual) {
+      toast("\u5DF2\u662F\u6700\u65B0\u7248\u672C v" + local.versionName, "");
+    }
+  }
+  var initialized = false;
+  var AppUpdater = {
+    /** 初始化：填当前版本、绑按钮、延迟自动检查、回前台节流检查。重复调用无副作用。 */
+    init() {
+      if (initialized) return;
+      if (!isAndroidApp()) return;
+      const p = getPlugin();
+      if (!p) return;
+      initialized = true;
+      p.getVersion().then((v) => {
+        const el = $2("updVersion");
+        if (el) el.textContent = "v" + v.versionName + " (" + v.versionCode + ")";
+      }).catch(() => {
+      });
+      const btn = $2("btnCheckUpdate");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          if (busy) return;
+          toast("\u6B63\u5728\u68C0\u67E5\u66F4\u65B0\u2026", "");
+          void check(true);
+        });
+      }
+      const later = $2("updLater");
+      if (later) {
+        later.addEventListener("click", () => {
+          if (busy) return;
+          if (currentInfo) {
+            AppStore.set(UPDATE_SKIP_KEY, String(currentInfo.versionCode));
+          }
+          closeDialog();
+        });
+      }
+      const now = $2("updNow");
+      if (now) {
+        now.addEventListener("click", () => {
+          if (busy) return;
+          void startInstall();
+        });
+      }
+      try {
+        if (typeof p.addListener === "function") {
+          const h = p.addListener("downloadProgress", onDownloadProgress);
+          if (h && typeof h.then === "function") {
+            h.catch(() => {
+            });
+          }
+        }
+      } catch (e) {
+      }
+      setTimeout(() => {
+        void check(false);
+      }, START_DELAY_MS);
+      try {
+        AppBridge.onResume(() => {
+          void check(false);
+        });
+      } catch (e) {
+      }
+    },
+    /** 手动检查（供调试 / 以后接快捷方式用）。 */
+    checkNow() {
+      return check(true);
+    },
+    /** 当前版本（测试用）。 */
+    getVersion() {
+      const p = getPlugin();
+      return p ? p.getVersion().catch(() => null) : Promise.resolve(null);
+    }
+  };
+
   // src/finance.ts
   var finance_exports = {};
   __export(finance_exports, {
@@ -2954,8 +3359,11 @@
     cumulativeTax: () => cumulativeTax,
     effectiveTaxRate: () => effectiveTaxRate,
     monthOverMonth: () => monthOverMonth,
+    normalizeTiers: () => normalizeTiers,
     peakMonth: () => peakMonth,
     recomputeInsurance: () => recomputeInsurance,
+    resolvePensionMin: () => resolvePensionMin,
+    resolveSocialForMonth: () => resolveSocialForMonth,
     resolveUnemployMin: () => resolveUnemployMin,
     round2: () => round2,
     settleYear: () => settleYear,
@@ -2995,6 +3403,7 @@
   };
   var UNEMPLOY_MIN_NEW = 2700;
   var UNEMPLOY_NEW_DATE = "2026-09";
+  var TIER_KEYS = ["pensionMin", "pensionMax", "medicalMin", "medicalMax", "unemployMin", "unemployMax"];
   var DEFAULT_SOCIAL_PARAMS = {
     pension: RATES.pension,
     medical: RATES.medical,
@@ -3006,6 +3415,72 @@
     unemployMin: BASE_LIMITS.unemployMin,
     unemployMax: BASE_LIMITS.unemployMax
   };
+  function normalizeTiers(raw) {
+    var _a;
+    if (!Array.isArray(raw)) return [];
+    const valid = [];
+    for (let i = 0; i < raw.length; i++) {
+      const o = raw[i];
+      if (!o || typeof o !== "object") continue;
+      const from = String((_a = o.from) != null ? _a : "").trim();
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(from)) continue;
+      const t = { from };
+      for (let k = 0; k < TIER_KEYS.length; k++) {
+        const key = TIER_KEYS[k];
+        const v = Number(o[key]);
+        if (Number.isFinite(v) && v > 0) t[key] = v;
+      }
+      valid.push(t);
+    }
+    valid.sort((a, b) => a.from < b.from ? -1 : a.from > b.from ? 1 : 0);
+    const merged = [];
+    for (let i = 0; i < valid.length; i++) {
+      const t = valid[i];
+      const last = merged[merged.length - 1];
+      if (last && last.from === t.from) {
+        for (let k = 0; k < TIER_KEYS.length; k++) {
+          const key = TIER_KEYS[k];
+          const v = t[key];
+          if (typeof v === "number") last[key] = v;
+        }
+      } else {
+        merged.push(t);
+      }
+    }
+    return merged;
+  }
+  function resolveSocialForMonth(sp, year, month) {
+    var _a, _b, _c, _d, _e, _f;
+    const tiers = normalizeTiers(sp.tiers);
+    if (tiers.length === 0) return sp;
+    const ym = `${year}-${month < 10 ? "0" + month : month}`;
+    const acc = {};
+    let hit = false;
+    for (let i = 0; i < tiers.length; i++) {
+      const t = tiers[i];
+      if (t.from <= ym) {
+        hit = true;
+        for (let k = 0; k < TIER_KEYS.length; k++) {
+          const key = TIER_KEYS[k];
+          const v = t[key];
+          if (typeof v === "number") acc[key] = v;
+        }
+      }
+    }
+    if (!hit) return sp;
+    return {
+      ...sp,
+      pensionMin: (_a = acc.pensionMin) != null ? _a : sp.pensionMin,
+      pensionMax: (_b = acc.pensionMax) != null ? _b : sp.pensionMax,
+      medicalMin: (_c = acc.medicalMin) != null ? _c : sp.medicalMin,
+      medicalMax: (_d = acc.medicalMax) != null ? _d : sp.medicalMax,
+      unemployMin: (_e = acc.unemployMin) != null ? _e : sp.unemployMin,
+      unemployMax: (_f = acc.unemployMax) != null ? _f : sp.unemployMax
+    };
+  }
+  function resolvePensionMin(sp, year, month) {
+    return resolveSocialForMonth(sp, year, month).pensionMin;
+  }
   function mergeSocialParams(p) {
     if (!p) {
       return DEFAULT_SOCIAL_PARAMS;
@@ -3025,7 +3500,8 @@
       unemployMin: pick("unemployMin"),
       unemployMax: pick("unemployMax"),
       unemployMinNew: typeof p.unemployMinNew === "number" && Number.isFinite(p.unemployMinNew) && p.unemployMinNew >= 0 ? p.unemployMinNew : void 0,
-      unemployNewDate: typeof p.unemployNewDate === "string" ? p.unemployNewDate : void 0
+      unemployNewDate: typeof p.unemployNewDate === "string" ? p.unemployNewDate : void 0,
+      tiers: normalizeTiers(p.tiers)
     };
   }
   function bracketOf(taxable) {
@@ -3099,9 +3575,11 @@
       if (profile.enabled && inGap) {
         insurance = 0;
       } else if (onNewJob && src.insurancePaid && profile.newSocialBase > 0) {
-        const pm = pensionMinFor ? pensionMinFor(year, m) : void 0;
-        const um = resolveUnemployMin(mergeSocialParams(socialParams), year, m);
-        insurance = recomputeInsurance(socialBase, fundBase, src.fundRate, pm, socialParams, um);
+        const baseSp = mergeSocialParams(socialParams);
+        const monthSp = resolveSocialForMonth(baseSp, year, m);
+        const pm = pensionMinFor ? pensionMinFor(year, m) : resolvePensionMin(baseSp, year, m);
+        const um = resolveUnemployMin(monthSp, year, m);
+        insurance = recomputeInsurance(socialBase, fundBase, src.fundRate, pm, monthSp, um);
       }
       const totalIncome2 = src.income + src.bonus;
       const separateBonus = bonusSeparateAllowed(year);
@@ -3216,6 +3694,11 @@
     };
   }
   function resolveUnemployMin(sp, year, month) {
+    const tiers = normalizeTiers(sp.tiers);
+    if (tiers.length > 0) {
+      const resolved = resolveSocialForMonth(sp, year, month);
+      return resolved.unemployMin;
+    }
     const newMin = sp.unemployMinNew;
     const date = sp.unemployNewDate;
     if (typeof newMin !== "number" || !Number.isFinite(newMin) || newMin <= 0) return sp.unemployMin;
@@ -3411,6 +3894,7 @@
     Backup,
     Lock,
     Lifecycle,
+    AppUpdater,
     Finance: finance_exports
   });
 })();
