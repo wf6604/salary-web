@@ -6,8 +6,8 @@
   "sha256": "99cddb1fc57bfa3da0491cf03502a8ef654de8894646a8f1e6cb4e6507953266",
   "notes": "- 新增应用内检查更新：启动或回到前台自动检查，发现新版本弹窗展示更新内容\n- 支持应用内下载 APK，校验 sha256 后拉起系统安装器覆盖安装\n- 设置里新增「检查更新」入口，可手动检查并查看当前版本号\n- 界面与计算逻辑与 1.0.3 完全一致，无口径变化",
   "apkUrls": [
-    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.4.apk",
     "https://wf6604.github.io/salary-web/app/Salary-1.0.4.apk",
+    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.4.apk",
     "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.4.apk"
   ]
 }
