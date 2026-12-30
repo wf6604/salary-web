@@ -624,6 +624,10 @@ footer{font-size:12px;}
 .ot-ctrl input[type=number]{height:36px;font-size:15px;}
 .cal-cell{min-height:56px;}
 }
+
+/* ===== 网页版更新提示条：Service Worker 发现新版本时从顶部滑出 ===== */
+.sw-upd-bar{position:fixed;top:0;left:0;right:0;z-index:10002;display:none;align-items:center;justify-content:center;gap:6px;padding:calc(9px + env(safe-area-inset-top,0px)) 12px 9px;background:#2f6fed;color:#fff;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(47,111,237,.35);letter-spacing:.2px;}
+.sw-upd-bar.show{display:flex;}
 </style>
 </head>
 <body>
@@ -915,6 +919,8 @@ footer{font-size:12px;}
 </div>
 
 <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
+
+<div class="sw-upd-bar" id="swUpdateBar" role="status">🔄 页面有新版本，点此刷新</div>
 
 <script src="capacitor-bridge.js"></script>
 <script>
@@ -2993,7 +2999,29 @@ return {
 <script>
 (function(){
   try{ if(navigator.storage && navigator.storage.persist){ navigator.storage.persist().catch(function(){}); } }catch(e){}
-  try{ if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); }); } }catch(e){}
+  try{
+    if('serviceWorker' in navigator){
+      var bar=document.getElementById('swUpdateBar');
+      var hadController=!!navigator.serviceWorker.controller;
+      var activated=false, refreshing=false;
+      navigator.serviceWorker.addEventListener('controllerchange', function(){
+        if(!hadController){ hadController=true; return; } /* 首次安装时 clients.claim() 也会触发，别误报 */
+        activated=true;
+        if(bar) bar.classList.add('show');
+      });
+      if(bar) bar.addEventListener('click', function(){
+        if(refreshing) return;
+        refreshing=true;
+        if(activated){ location.reload(); return; }
+        var done=false;
+        function go(){ if(done) return; done=true; location.reload(); }
+        navigator.serviceWorker.addEventListener('controllerchange', go);
+        if(navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({type:'SKIP_WAITING'});
+        setTimeout(go, 1500);
+      });
+      window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); });
+    }
+  }catch(e){}
 })();
 </script>
 </body>
