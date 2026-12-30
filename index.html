@@ -701,6 +701,25 @@ html[data-theme="dark"] .rc-verdict.rc-bad{background:#331d1d;color:#ff9b9b;}
 .rc-hints{margin:6px 0 0 16px;font-size:11.5px;line-height:1.7;color:var(--muted);}
 .rc-hints li{margin-bottom:4px;}
 
+/* ===== 功能许愿弹窗（App 与网页版共用） ===== */
+.wish-tip{font-size:12.5px;color:var(--muted);margin:0 0 8px;line-height:1.6;}
+.wish-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+.wish-opt{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--soft);cursor:pointer;transition:.12s;}
+.wish-opt input{margin:3px 0 0;flex-shrink:0;width:16px;height:16px;accent-color:var(--primary);}
+.wish-opt .wish-opt-t{font-size:13px;font-weight:600;color:var(--text);line-height:1.45;}
+.wish-opt .wish-opt-d{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:1px;}
+.wish-opt.checked{border-color:var(--primary);background:var(--chip);}
+.wish-field-label{font-size:12.5px;color:var(--muted);font-weight:500;display:block;margin:0 0 5px;}
+.wish-text{width:100%;min-height:76px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;font-family:inherit;background:var(--card);color:var(--text);line-height:1.6;box-sizing:border-box;}
+.wish-name{width:100%;height:38px;border:1px solid var(--line);border-radius:10px;padding:0 11px;font-size:13px;font-family:inherit;background:var(--card);color:var(--text);box-sizing:border-box;margin-top:8px;}
+.wish-text:focus,.wish-name:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(47,111,237,.12);}
+.wish-actions{display:flex;gap:10px;padding:12px 16px 14px;border-top:1px solid var(--line);flex-wrap:wrap;}
+.wish-actions button{flex:1;min-width:88px;height:42px;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);}
+.wish-actions .wish-primary{background:var(--primary);border-color:var(--primary);color:#fff;}
+.wish-actions button:disabled{opacity:.55;cursor:default;}
+.wish-actions .wish-link{flex:0 0 auto;min-width:0;padding:0 12px;font-size:12.5px;color:var(--muted);background:transparent;border-style:dashed;}
+html[data-theme="dark"] .wish-opt{background:var(--soft);}
+
 /* ===== 网页版更新提示条：Service Worker 发现新版本时从顶部滑出 ===== */
 .sw-upd-bar{position:fixed;top:0;left:0;right:0;z-index:10002;display:none;align-items:center;justify-content:center;gap:6px;padding:calc(9px + env(safe-area-inset-top,0px)) 12px 9px;background:#2f6fed;color:#fff;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(47,111,237,.35);letter-spacing:.2px;}
 .sw-upd-bar.show{display:flex;}
@@ -979,6 +998,11 @@ html[data-theme="dark"] .rc-verdict.rc-bad{background:#331d1d;color:#ff9b9b;}
     </div>
     <div class="hint" style="margin-top:8px;">「备份」按钮导出文件；这里是不依赖文件下载的兜底方式，两边格式完全一致。备份文本存到备忘录/微信收藏即可，恢复时会覆盖当前全部数据。</div>
   </details>
+  <details class="social-params" id="wishBox">
+    <summary>💡 功能许愿<span class="hint" style="margin-left:auto;">想加什么功能告诉我们</span></summary>
+    <div class="hint" style="margin-bottom:10px;">有想加的功能？点下面按钮告诉我们，勾选候选或自己写都行，提交后开发者会看到。</div>
+    <button class="btn-csv" id="btnWishOpen" type="button">💡 我想加功能</button>
+  </details>
   <details class="social-params" id="aboutBox">
     <summary>🔄 关于与更新<span class="hint" style="margin-left:auto;" id="updVersion">当前版本</span></summary>
     <div class="grid">
@@ -1065,6 +1089,25 @@ html[data-theme="dark"] .rc-verdict.rc-bad{background:#331d1d;color:#ff9b9b;}
     <div class="upd-actions">
       <button type="button" id="updLater">稍后</button>
       <button type="button" id="updNow" class="upd-primary">立即更新</button>
+    </div>
+  </div>
+</div>
+
+<div class="upd-overlay" id="wishModal" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
+  <div class="upd-box">
+    <div class="upd-head"><span>💡</span><h3 id="wishTitle">功能许愿</h3></div>
+    <div class="upd-body">
+      <div class="wish-tip" id="wishIntro">勾选你希望添加的功能，也可以在下面写下别的想法：</div>
+      <div class="wish-opts" id="wishOptions"></div>
+      <label class="wish-field-label" for="wishText">还想加什么功能 / 有什么建议</label>
+      <textarea class="wish-text" id="wishText" maxlength="500" placeholder="例如：希望支持……"></textarea>
+      <input class="wish-name" id="wishName" maxlength="24" placeholder="昵称（选填）">
+    </div>
+    <div class="upd-status" id="wishStatus"></div>
+    <div class="wish-actions">
+      <button type="button" id="wishLater">关闭</button>
+      <button type="button" id="wishCopy" class="wish-link">复制内容</button>
+      <button type="button" id="wishSubmit" class="wish-primary">提交给开发者</button>
     </div>
   </div>
 </div>
@@ -2908,7 +2951,7 @@ if(savedYM){currentMonth=savedYM;}
 else{var v6YM=AppStore.getSync(LEGACY_V6_CUR);if(v6YM)currentMonth=v6YM;}
 if(!readMonthData(currentMonth)){var v6Raw=AppStore.getSync(LEGACY_V6_KEY+currentMonth);if(v6Raw){try{var d6=JSON.parse(v6Raw);if(d6&&typeof d6==='object')AppStore.set(storageKey(currentMonth),JSON.stringify(d6));}catch(e){logErr('迁移 v6 数据',e,false);}}}
 }catch(e){logErr('初始化当前月份',e,false);}
-initAppearance();loadSocialParams();loadPayPlans();syncPayStdUI();loadFundCompany();loadMonth(currentMonth);syncSliderLabels();updateInsuranceDisabled();updateMonthUI();calc();saveCurrentMonth();bindEvents();bindSocialParams();bindPayStd();bindPrivacy();renderPolicyInfo();bindBackupExtra();initReconcile();initShortcuts();checkBackupReminder();
+initAppearance();loadSocialParams();loadPayPlans();syncPayStdUI();loadFundCompany();loadMonth(currentMonth);syncSliderLabels();updateInsuranceDisabled();updateMonthUI();calc();saveCurrentMonth();bindEvents();bindSocialParams();bindPayStd();bindPrivacy();renderPolicyInfo();bindBackupExtra();initReconcile();initShortcuts();initWish();checkBackupReminder();
 ['btnCalcMeal','btnCalcPerf'].forEach(function(id){var b=$(id);if(b)b.addEventListener('click',function(){fillMealPerf(id==='btnCalcPerf'?'perf':'meal');});});renderGrid();renderBanner();updateDetailForSelected();setTimeout(function(){setCalendarMonth(currentMonth);},50);initLock();loadWeather(false);
 }
 
@@ -3754,6 +3797,298 @@ function initShortcuts(){
   }
   setTimeout(poll,1200);
   try{ if(typeof AppBridge!=='undefined'&&AppBridge&&AppBridge.onResume)AppBridge.onResume(poll); }catch(e){}
+}
+/* ===== 功能许愿（App + 网页版共用）=====
+ * 设置里的「💡 我想加功能」按钮弹出弹窗：勾选候选功能 / 写下想法 →「提交给开发者」。
+ * 提交走 ntfy 公共实例的匿名 topic（免服务器、免注册）：POST <server>/<topic>。
+ *   - ntfy.sh 会拦截来自浏览器页面的 POST（403），所以默认先走 ntfy.envs.net；
+ *     多个实例按顺序尝试，全部失败则提示用户点「复制内容」。
+ *   - 公共实例的消息只保留 12 小时；仓库里的 .github/workflows/wish-relay.yml
+ *     每 30 分钟把新消息转成 GitHub Issue（带 wish-id 去重），永久留存。
+ * servers / topic / 候选清单放在 salary-web 的 app/wish.json，改文案/加候选不用发新版；
+ * 拉不到（离线 / 网络不通）时用本文件里的默认值，保证按钮在任何情况下都能用。 */
+var WISH_CFG_URLS=[
+  'https://wf6604.github.io/salary-web/app/wish.json',
+  'https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/wish.json',
+  'https://raw.githubusercontent.com/wf6604/salary-web/main/app/wish.json'
+];
+var WISH_DEFAULT_SERVERS=['https://ntfy.envs.net','https://ntfy.sh'];
+var WISH_DEFAULT_TOPIC='salary-wish-6f3k9d2q';
+var WISH_DEFAULT_INTRO='勾选你希望添加的功能，也可以在下面写下别的想法：';
+var WISH_DEFAULT_CANDIDATES=[
+  {id:'trend',title:'工资趋势图',desc:'按月看实发工资、个税与五险一金的变化'},
+  {id:'tax-annual',title:'年度汇算助手',desc:'汇总全年收入与已缴税，估算年度汇算补税或退税'},
+  {id:'export-excel',title:'导出 Excel 明细',desc:'把每月工资明细、加班和请假记录导出为表格'},
+  {id:'multi-income',title:'多份收入管理',desc:'主业之外，同时记录兼职、副业等其他收入'},
+  {id:'saving-goal',title:'存钱目标',desc:'设定每月存钱目标，自动统计完成进度'}
+];
+var WISH_STORE_KEY='salary_calc_wish_v1';
+var WISH_CFG={enabled:true,servers:WISH_DEFAULT_SERVERS,topic:WISH_DEFAULT_TOPIC,intro:WISH_DEFAULT_INTRO,candidates:WISH_DEFAULT_CANDIDATES};
+var WISH_CFG_LOADED=false;
+var WISH_CFG_LOADING=false;
+var WISH_SUBMITTING=false;
+var WISH_CLOSE_TIMER=null;
+
+function normalizeWishConfig(raw){
+  if(!raw||typeof raw!=='object')return null;
+  var topic=typeof raw.topic==='string'?raw.topic.trim():'';
+  if(!/^[A-Za-z0-9_-]{4,64}$/.test(topic))topic=WISH_DEFAULT_TOPIC;
+  var servers=[];
+  if(Object.prototype.toString.call(raw.servers)==='[object Array]'){
+    raw.servers.forEach(function(s){
+      if(typeof s!=='string')return;
+      s=s.trim().replace(/\/+$/,'');
+      if(!/^https:\/\/[A-Za-z0-9.-]+(:\d+)?$/.test(s))return;
+      if(servers.indexOf(s)>=0)return;
+      if(servers.length>=4)return;
+      servers.push(s);
+    });
+  }
+  if(!servers.length)servers=WISH_DEFAULT_SERVERS.slice();
+  var intro=typeof raw.intro==='string'&&raw.intro.trim()?raw.intro.trim().slice(0,160):WISH_DEFAULT_INTRO;
+  var cands=[];
+  if(Object.prototype.toString.call(raw.candidates)==='[object Array]'){
+    raw.candidates.forEach(function(c){
+      if(!c||typeof c!=='object')return;
+      var id=typeof c.id==='string'?c.id.trim().slice(0,32):'';
+      var title=typeof c.title==='string'?c.title.trim().slice(0,40):'';
+      var desc=typeof c.desc==='string'?c.desc.trim().slice(0,80):'';
+      if(!id||!title)return;
+      if(cands.some(function(x){return x.id===id;}))return;
+      if(cands.length>=12)return;
+      cands.push({id:id,title:title,desc:desc});
+    });
+  }
+  if(!cands.length)cands=WISH_DEFAULT_CANDIDATES.slice();
+  return {enabled:raw.enabled!==false,servers:servers,topic:topic,intro:intro,candidates:cands};
+}
+
+function fetchWishConfigOne(url){
+  return new Promise(function(resolve){
+    var done=false;
+    function finish(v){if(done)return;done=true;clearTimeout(timer);resolve(v);}
+    var timer=setTimeout(function(){finish(null);},6000);
+    try{
+      var opt={cache:'no-store'};
+      if(typeof AbortController!=='undefined'){var ctrl=new AbortController();opt.signal=ctrl.signal;setTimeout(function(){try{ctrl.abort();}catch(e){}},8000);}
+      fetch(url,opt).then(function(r){return r.ok?r.json():null;}).then(function(j){finish(normalizeWishConfig(j));}).catch(function(){finish(null);});
+    }catch(e){finish(null);}
+  });
+}
+
+function loadWishConfig(){
+  if(WISH_CFG_LOADING)return;
+  WISH_CFG_LOADING=true;
+  try{
+    Promise.all(WISH_CFG_URLS.map(fetchWishConfigOne)).then(function(list){
+      WISH_CFG_LOADING=false;
+      for(var i=0;i<list.length;i++){
+        if(list[i]){WISH_CFG=list[i];WISH_CFG_LOADED=true;break;}
+      }
+      try{renderWishOptions();syncWishIntro();}catch(e){}
+    }).catch(function(){WISH_CFG_LOADING=false;});
+  }catch(e){WISH_CFG_LOADING=false;}
+}
+
+function syncWishIntro(){
+  var el=$('wishIntro');
+  if(el)el.textContent=WISH_CFG.intro||WISH_DEFAULT_INTRO;
+}
+
+function renderWishOptions(){
+  var box=$('wishOptions');
+  if(!box)return;
+  var prev={};
+  Array.prototype.forEach.call(box.querySelectorAll('input[type=checkbox]:checked'),function(i){prev[i.value]=1;});
+  box.innerHTML='';
+  if(!WISH_CFG.enabled){
+    box.innerHTML='<div class="wish-tip" style="margin:0;">暂时不用勾选，直接在下面写下你的想法就行。</div>';
+    return;
+  }
+  (WISH_CFG.candidates||[]).forEach(function(c){
+    var lab=document.createElement('label');
+    lab.className='wish-opt'+(prev[c.id]?' checked':'');
+    var cb=document.createElement('input');
+    cb.type='checkbox';cb.value=c.id;
+    var wrap=document.createElement('div');
+    var t=document.createElement('div');t.className='wish-opt-t';t.textContent=c.title;
+    wrap.appendChild(t);
+    if(c.desc){var d=document.createElement('div');d.className='wish-opt-d';d.textContent=c.desc;wrap.appendChild(d);}
+    lab.appendChild(cb);lab.appendChild(wrap);
+    cb.addEventListener('change',function(){lab.classList.toggle('checked',cb.checked);});
+    box.appendChild(lab);
+  });
+}
+
+function getWishSelection(){
+  var titles=[];
+  Array.prototype.forEach.call(document.querySelectorAll('#wishOptions input[type=checkbox]:checked'),function(cb){
+    var id=cb.value;
+    (WISH_CFG.candidates||[]).forEach(function(c){if(c.id===id)titles.push(c.title);});
+  });
+  return titles;
+}
+
+function wishOriginLabel(){
+  var native=false;
+  try{native=!!(typeof AppBridge!=='undefined'&&AppBridge&&typeof AppBridge.isNative==='function'&&AppBridge.isNative());}catch(e){}
+  var ver='';
+  try{
+    var el=$('updVersion');
+    if(el){var t=(el.textContent||'').trim();if(t&&t.indexOf('当前版本')<0)ver=' '+t;}
+  }catch(e){}
+  return (native?'安卓 App':'网页版')+ver;
+}
+
+function formatWishTime(d){
+  function p(n){return (n<10?'0':'')+n;}
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+
+function buildWishText(){
+  var picked=getWishSelection();
+  var extra=$('wishText')?(($('wishText').value||'').trim()):'';
+  var name=$('wishName')?(($('wishName').value||'').trim()):'';
+  var lines=['【功能许愿】'];
+  if(picked.length)lines.push('想要的功能：'+picked.join('、'));
+  if(extra)lines.push('补充想法：'+extra);
+  if(name)lines.push('昵称：'+name);
+  lines.push('来自：'+wishOriginLabel());
+  lines.push('时间：'+formatWishTime(new Date()));
+  return {text:lines.join('\n'),picked:picked,extra:extra,name:name};
+}
+
+function setWishStatus(text,warn){
+  var st=$('wishStatus');
+  if(!st)return;
+  st.textContent=text||'';
+  st.classList.toggle('warn',!!warn);
+}
+
+function setWishBusy(on){
+  WISH_SUBMITTING=on;
+  var b=$('wishSubmit');
+  if(b){b.disabled=on;b.textContent=on?'正在提交…':'提交给开发者';}
+}
+
+function openWishModal(){
+  if(WISH_CLOSE_TIMER){clearTimeout(WISH_CLOSE_TIMER);WISH_CLOSE_TIMER=null;}
+  syncWishIntro();
+  renderWishOptions();
+  setWishStatus('');
+  setWishBusy(false);
+  var m=$('wishModal');
+  if(m)m.classList.add('show');
+  loadWishConfig();
+}
+
+function closeWishModal(){
+  if(WISH_SUBMITTING)return;
+  var m=$('wishModal');
+  if(m)m.classList.remove('show');
+  setWishStatus('');
+}
+
+function saveWishRecord(text){
+  try{
+    var arr=[];
+    var raw=(typeof AppStore!=='undefined'&&AppStore)?AppStore.getSync(WISH_STORE_KEY):null;
+    if(raw){try{var o=JSON.parse(raw);if(Object.prototype.toString.call(o)==='[object Array]')arr=o;}catch(e){}}
+    arr.push({t:Date.now(),text:text});
+    if(arr.length>20)arr=arr.slice(arr.length-20);
+    if(typeof AppStore!=='undefined'&&AppStore)AppStore.set(WISH_STORE_KEY,JSON.stringify(arr));
+  }catch(e){logErr('保存许愿记录',e,false);}
+}
+
+function submitWish(){
+  if(WISH_SUBMITTING)return;
+  var info=buildWishText();
+  if(!info.picked.length&&!info.extra){
+    setWishStatus('先勾选至少一个功能，或写几句想法再提交',true);
+    return;
+  }
+  if(info.extra.length>500)info.extra=info.extra.slice(0,500);
+  setWishBusy(true);
+  setWishStatus('正在提交…',false);
+  var done=false;
+  function fail(){
+    if(done)return;done=true;
+    setWishBusy(false);
+    setWishStatus('提交失败：网络不通或服务暂时不可用。可以点「复制内容」，把内容直接发给开发者',true);
+  }
+  function postOne(base){
+    return new Promise(function(resolve,reject){
+      var opt={method:'POST',headers:{'Title':'Salary Wish','Tags':'bulb'},body:info.text};
+      if(typeof AbortController!=='undefined'){
+        var ctrl=new AbortController();
+        opt.signal=ctrl.signal;
+        setTimeout(function(){try{ctrl.abort();}catch(e){}},10000);
+      }
+      try{
+        fetch(base+'/'+encodeURIComponent(WISH_CFG.topic||WISH_DEFAULT_TOPIC),opt).then(function(r){
+          if(!r||!r.ok)throw new Error('http '+(r?r.status:0));
+          resolve(true);
+        }).catch(reject);
+      }catch(e){reject(e);}
+    });
+  }
+  var servers=(WISH_CFG.servers&&WISH_CFG.servers.length)?WISH_CFG.servers:WISH_DEFAULT_SERVERS;
+  (function tryNext(i){
+    if(done)return;
+    if(i>=servers.length){fail();return;}
+    postOne(servers[i]).then(function(){
+      if(done)return;done=true;
+      saveWishRecord(info.text);
+      setWishStatus('已提交，谢谢你的建议！',false);
+      try{showToast('✓ 已提交，感谢你的建议');}catch(e){}
+      var t=$('wishText');if(t)t.value='';
+      var n=$('wishName');if(n)n.value='';
+      Array.prototype.forEach.call(document.querySelectorAll('#wishOptions input:checked'),function(cb){cb.checked=false;if(cb.parentNode&&cb.parentNode.classList)cb.parentNode.classList.remove('checked');});
+      WISH_CLOSE_TIMER=setTimeout(function(){WISH_CLOSE_TIMER=null;setWishBusy(false);var m=$('wishModal');if(m)m.classList.remove('show');setWishStatus('');},1300);
+    }).catch(function(){tryNext(i+1);});
+  })(0);
+}
+
+function copyWishText(){
+  var info=buildWishText();
+  if(!info.picked.length&&!info.extra){setWishStatus('先勾选或写点内容再复制',true);return;}
+  var text=info.text;
+  function ok(){setWishStatus('已复制到剪贴板，粘贴发给开发者即可',false);try{showToast('✓ 已复制');}catch(e){}}
+  function fallback(){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.left='-9999px';ta.style.top='0';
+      document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+      var yes=document.execCommand('copy');
+      document.body.removeChild(ta);
+      if(yes)ok();else{setWishStatus('复制失败，请长按文本框手动复制',true);}
+    }catch(e){setWishStatus('复制失败，请长按文本框手动复制',true);}
+  }
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok).catch(fallback);
+    }else fallback();
+  }catch(e){fallback();}
+}
+
+function initWish(){
+  var open=$('btnWishOpen');
+  if(open)open.addEventListener('click',openWishModal);
+  var later=$('wishLater');
+  if(later)later.addEventListener('click',closeWishModal);
+  var submit=$('wishSubmit');
+  if(submit)submit.addEventListener('click',submitWish);
+  var copy=$('wishCopy');
+  if(copy)copy.addEventListener('click',copyWishText);
+  var modal=$('wishModal');
+  if(modal)modal.addEventListener('click',function(e){if(e.target===this)closeWishModal();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      var m=$('wishModal');
+      if(m&&m.classList.contains('show'))closeWishModal();
+    }
+  });
+  setTimeout(loadWishConfig,2500);
 }
 
 (async function(){

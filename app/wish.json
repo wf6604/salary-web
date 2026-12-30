@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "servers": ["https://ntfy.envs.net", "https://ntfy.sh"],
+  "topic": "salary-wish-6f3k9d2q",
+  "intro": "勾选你希望添加的功能，也可以在下面写下别的想法：",
+  "candidates": [
+    {"id": "trend", "title": "工资趋势图", "desc": "按月看实发工资、个税与五险一金的变化"},
+    {"id": "tax-annual", "title": "年度汇算助手", "desc": "汇总全年收入与已缴税，估算年度汇算补税或退税"},
+    {"id": "export-excel", "title": "导出 Excel 明细", "desc": "把每月工资明细、加班和请假记录导出为表格"},
+    {"id": "multi-income", "title": "多份收入管理", "desc": "主业之外，同时记录兼职、副业等其他收入"},
+    {"id": "saving-goal", "title": "存钱目标", "desc": "设定每月存钱目标，自动统计完成进度"}
+  ]
+}
