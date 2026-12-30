@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>薪资计算器 · 深圳</title>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--line:#e4e8f0;--text:#1f2a44;--muted:#68738c;--primary:#2f6fed;--primary-dark:#1f57c9;--green:#0f9d58;--red:#d93025;--orange:#e8710a;--purple:#7c4dff;--gold:#d4a017;--radius:12px;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);}
+:root{--bg:#f4f6fb;--card:#fff;--line:#e4e8f0;--text:#1f2a44;--muted:#68738c;--primary:#2f6fed;--primary-dark:#1f57c9;--green:#0f9d58;--red:#d93025;--orange:#e8710a;--purple:#7c4dff;--gold:#d4a017;--radius:12px;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);;--soft:#fafbfe;--soft2:#f0f2f7;--chip:#eef3ff;}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding:14px 12px calc(96px + var(--safe-b));touch-action:manipulation;-webkit-font-smoothing:antialiased;}
@@ -56,16 +56,16 @@ header p{color:var(--muted);font-size:12.5px;margin-top:3px;}
 .health-tip-panel .tip-title{font-weight:700;margin-bottom:3px;font-size:13px;display:flex;align-items:center;gap:5px;}
 .health-tip-panel .tip-text{opacity:.92;}
 @keyframes tipFadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
-.month-bar{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;margin-bottom:12px;gap:10px;box-shadow:0 1px 3px rgba(31,42,68,.04);}
-.month-nav{width:42px;height:42px;flex-shrink:0;border:1px solid var(--line);background:#fafbfe;border-radius:10px;font-size:22px;line-height:1;color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:600;cursor:pointer;transition:.12s;font-family:inherit;padding:0;}
-.month-nav:active{background:#eef3ff;transform:scale(.94);}
+.month-bar{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;margin-bottom:12px;gap:10px;box-shadow:0 1px 3px rgba(31,42,68,.04);}
+.month-nav{width:42px;height:42px;flex-shrink:0;border:1px solid var(--line);background:var(--soft);border-radius:10px;font-size:22px;line-height:1;color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:600;cursor:pointer;transition:.12s;font-family:inherit;padding:0;}
+.month-nav:active{background:var(--chip);transform:scale(.94);}
 .month-center{flex:1;text-align:center;min-width:0;cursor:pointer;user-select:none;}
 .month-label{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.3px;}
 .month-sub{font-size:11px;color:var(--muted);margin-top:2px;height:15px;line-height:15px;}
 .month-sub.other{color:var(--orange);font-weight:600;}
 .month-sub.bonus{color:var(--gold);font-weight:600;}
 .toolbar{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
-.btn{flex:1 1 0;min-width:0;border:1px solid var(--line);background:#fff;color:var(--text);padding:0 6px;height:44px;border-radius:10px;font-size:12px;font-weight:500;cursor:pointer;transition:.12s;display:inline-flex;align-items:center;justify-content:center;gap:3px;font-family:inherit;white-space:nowrap;overflow:hidden;}
+.btn{flex:1 1 0;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--text);padding:0 6px;height:44px;border-radius:10px;font-size:12px;font-weight:500;cursor:pointer;transition:.12s;display:inline-flex;align-items:center;justify-content:center;gap:3px;font-family:inherit;white-space:nowrap;overflow:hidden;}
 .btn:active{transform:scale(.97);background:#f5f7fc;}
 .btn.primary{background:var(--primary);color:#fff;border-color:var(--primary);}
 .btn.primary:active{background:var(--primary-dark);}
@@ -88,7 +88,7 @@ header p{color:var(--muted);font-size:12.5px;margin-top:3px;}
 .switch{position:relative;display:inline-block;width:46px;height:26px;flex-shrink:0;margin-left:auto;cursor:pointer;}
 .switch input{opacity:0;width:0;height:0;position:absolute;}
 .switch .track{position:absolute;inset:0;background:#cbd2e0;border-radius:26px;transition:.25s;}
-.switch .track::before{content:"";position:absolute;height:20px;width:20px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,.25);}
+.switch .track::before{content:"";position:absolute;height:20px;width:20px;left:3px;bottom:3px;background:var(--card);border-radius:50%;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,.25);}
 .switch input:checked + .track{background:var(--primary);}
 .switch input:checked + .track::before{transform:translateX(20px);}
 .switch-state{font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:#e6f7ed;color:var(--green);flex-shrink:0;transition:.2s;}
@@ -101,11 +101,11 @@ header p{color:var(--muted);font-size:12.5px;margin-top:3px;}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0;}
 .field.full{grid-column:1 / -1;}
 .field label{font-size:12.5px;color:var(--muted);font-weight:500;display:flex;align-items:center;flex-wrap:wrap;gap:2px;}
-.field input[type=number],.field select{width:100%;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-weight:600;color:var(--text);background:#fafbfe;outline:none;transition:.15s;font-family:inherit;-webkit-appearance:none;appearance:none;-moz-appearance:textfield;min-width:0;}
+.field input[type=number],.field select{width:100%;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-weight:600;color:var(--text);background:var(--soft);outline:none;transition:.15s;font-family:inherit;-webkit-appearance:none;appearance:none;-moz-appearance:textfield;min-width:0;}
 .field select{font-size:13px;font-weight:500;padding:0 10px;}
 .field input[type=number]::-webkit-outer-spin-button,.field input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
-.field input[type=number]:focus,.field select:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(47,111,237,.12);}
-.field input[type=number]:disabled{background:#f0f2f7;color:#a2aabd;cursor:not-allowed;}
+.field input[type=number]:focus,.field select:focus{border-color:var(--primary);background:var(--card);box-shadow:0 0 0 3px rgba(47,111,237,.12);}
+.field input[type=number]:disabled{background:var(--soft2);color:#a2aabd;cursor:not-allowed;}
 .field input[type=number].bonus-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,160,23,.15);}
 .field input[type=number].bonus-input.has-value{background:#fffbee;border-color:var(--gold);color:#8a6a0a;}
 .field input[type=number].balance-input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(15,157,88,.15);}
@@ -123,7 +123,7 @@ header p{color:var(--muted);font-size:12.5px;margin-top:3px;}
 .bonus-compare .recommend{margin-top:8px;padding-top:8px;border-top:1px dashed #cfdefa;font-weight:600;}
 .bonus-compare .recommend.good{color:var(--green);}
 .ot-grid{display:grid;grid-template-columns:1fr;gap:10px;}
-.ot-item{background:#fafbfe;border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0;overflow:hidden;position:relative;}
+.ot-item{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0;overflow:hidden;position:relative;}
 /* 日历汇总标记：走正常文档流，独占一行，不再 absolute 叠在标题上 */
 .ot-item .cal-mark{display:none;font-size:9.5px;font-weight:600;color:var(--green);line-height:1.4;margin-bottom:5px;letter-spacing:.2px;}
 .ot-item.has-cal .cal-mark{display:block;}
@@ -131,10 +131,10 @@ header p{color:var(--muted);font-size:12.5px;margin-top:3px;}
 .ot-name{font-size:13.5px;font-weight:600;min-width:0;white-space:nowrap;}
 .ot-amount{font-size:14.5px;font-weight:700;color:var(--primary);white-space:nowrap;font-variant-numeric:tabular-nums;flex-shrink:0;}
 .ot-ctrl{display:flex;align-items:center;gap:8px;min-width:0;}
-.step{width:42px;height:42px;flex-shrink:0;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:20px;line-height:1;color:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:600;transition:.12s;font-family:inherit;padding:0;}
-.step:active{background:#eef3ff;transform:scale(.94);}
+.step{width:42px;height:42px;flex-shrink:0;border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:20px;line-height:1;color:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:600;transition:.12s;font-family:inherit;padding:0;}
+.step:active{background:var(--chip);transform:scale(.94);}
 .step:disabled{opacity:.4;color:var(--muted);}
-.ot-ctrl input[type=number]{flex:1 1 auto;min-width:0;width:0;height:42px;text-align:center;font-size:16px;font-weight:700;color:var(--text);border:1px solid var(--line);border-radius:10px;background:#fff;outline:none;font-family:inherit;-webkit-appearance:none;appearance:none;-moz-appearance:textfield;padding:0 4px;}
+.ot-ctrl input[type=number]{flex:1 1 auto;min-width:0;width:0;height:42px;text-align:center;font-size:16px;font-weight:700;color:var(--text);border:1px solid var(--line);border-radius:10px;background:var(--card);outline:none;font-family:inherit;-webkit-appearance:none;appearance:none;-moz-appearance:textfield;padding:0 4px;}
 .ot-ctrl input[type=number]::-webkit-outer-spin-button,.ot-ctrl input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
 .ot-ctrl input[type=number]:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(47,111,237,.12);}
 .ot-unit{font-size:12px;color:var(--muted);flex-shrink:0;}
@@ -142,11 +142,11 @@ header p{color:var(--muted);font-size:12.5px;margin-top:3px;}
 .slider-row{display:flex;align-items:center;gap:10px;min-width:0;}
 .slider-row input[type=range]{flex:1 1 auto;min-width:0;height:30px;accent-color:var(--primary);background:transparent;cursor:pointer;}
 .slider-row input[type=range]:disabled{accent-color:#c8cedc;cursor:not-allowed;}
-.slider-row .val{min-width:52px;text-align:center;font-weight:700;font-size:14px;color:var(--primary);background:#eef3ff;border-radius:8px;padding:5px 6px;font-variant-numeric:tabular-nums;flex-shrink:0;transition:.2s;}
-.slider-row .val.off{color:var(--muted);background:#f0f2f7;}
+.slider-row .val{min-width:52px;text-align:center;font-weight:700;font-size:14px;color:var(--primary);background:var(--chip);border-radius:8px;padding:5px 6px;font-variant-numeric:tabular-nums;flex-shrink:0;transition:.2s;}
+.slider-row .val.off{color:var(--muted);background:var(--soft2);}
 .summary{background:linear-gradient(135deg,#2f6fed 0%,#1f57c9 100%);color:#fff;border-radius:var(--radius);padding:20px 18px;margin-bottom:12px;box-shadow:0 6px 20px rgba(47,111,237,.25);}
 .summary h2{font-size:15px;font-weight:600;margin-bottom:16px;opacity:.92;border:none;padding:0;display:flex;align-items:center;gap:8px;}
-.summary h2 .dot{background:#fff;width:7px;height:7px;border-radius:50%;display:inline-block;}
+.summary h2 .dot{background:var(--card);width:7px;height:7px;border-radius:50%;display:inline-block;}
 .summary h2 .m{font-size:12px;opacity:.75;font-weight:500;margin-left:auto;}
 .sum-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;}
 .sum-item{min-width:0;}
@@ -178,7 +178,7 @@ header p{color:var(--muted);font-size:12.5px;margin-top:3px;}
 .breakdown .row .v{font-weight:600;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums;}
 .breakdown .row .v.neg{color:var(--red);}
 .breakdown .row .v.pos{color:var(--green);}
-.tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:20px;background:#eef3ff;color:var(--primary);font-weight:600;line-height:1.5;white-space:nowrap;}
+.tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:20px;background:var(--chip);color:var(--primary);font-weight:600;line-height:1.5;white-space:nowrap;}
 .tag.warn{background:#fff4e6;color:var(--orange);}
 .tag.purple{background:#f2ecff;color:var(--purple);}
 .tag.green{background:#e6f7ed;color:var(--green);}
@@ -190,14 +190,14 @@ footer{text-align:center;font-size:11px;color:#9aa3b8;margin-top:20px;line-heigh
 .mobile-net .num{font-size:22px;font-weight:800;letter-spacing:.5px;color:#7ee2a8;font-variant-numeric:tabular-nums;}
 .modal-overlay{position:fixed;inset:0;background:rgba(31,42,68,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;}
 .modal-overlay.show{display:flex;}
-.modal{background:#fff;border-radius:14px;width:100%;max-width:880px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.modal{background:var(--card);border-radius:14px;width:100%;max-width:880px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);}
 .modal-header{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-shrink:0;}
 .modal-header h3{font-size:15px;font-weight:700;}
 .modal-header .year{font-size:12.5px;color:var(--muted);font-weight:500;margin-left:6px;}
 .modal-actions{display:flex;gap:6px;align-items:center;}
-.btn-csv{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:500;color:var(--text);cursor:pointer;font-family:inherit;transition:.12s;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+.btn-csv{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:500;color:var(--text);cursor:pointer;font-family:inherit;transition:.12s;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
 .btn-csv:active{background:#f0f4ff;border-color:var(--primary);color:var(--primary);}
-.modal-close{width:34px;height:34px;flex-shrink:0;border:none;background:#f4f6fb;border-radius:9px;font-size:19px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;}
+.modal-close{width:34px;height:34px;flex-shrink:0;border:none;background:var(--bg);border-radius:9px;font-size:19px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;}
 .modal-close:active{background:#e8ecf5;}
 .modal-body{padding:14px 16px 18px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
 
@@ -227,7 +227,7 @@ footer{text-align:center;font-size:11px;color:#9aa3b8;margin-top:20px;line-heigh
 .ys-empty{text-align:center;padding:40px 20px;color:var(--muted);font-size:14px;}
 .ys-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px;}
 .ys-table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;min-width:600px;}
-.ys-table th{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);font-weight:600;color:var(--muted);white-space:nowrap;font-size:11px;background:#fafbfe;position:sticky;top:0;}
+.ys-table th{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);font-weight:600;color:var(--muted);white-space:nowrap;font-size:11px;background:var(--soft);position:sticky;top:0;}
 .ys-table th:first-child{text-align:left;border-radius:8px 0 0 0;}
 .ys-table th:last-child{border-radius:0 8px 0 0;}
 .ys-table td{padding:9px 8px;border-bottom:1px dashed var(--line);text-align:right;white-space:nowrap;color:var(--text);}
@@ -237,21 +237,21 @@ footer{text-align:center;font-size:11px;color:#9aa3b8;margin-top:20px;line-heigh
 .ys-table td.bonus{color:var(--gold);font-weight:600;background:#fffbee;}
 .ys-table tr.empty td{color:#c8cedc;}
 .ys-table tr.empty td:first-child{color:#aeb5c7;}
-.ys-table tr.current{background:#eef3ff;}
+.ys-table tr.current{background:var(--chip);}
 .ys-table tr.current td{font-weight:600;}
 .ys-table tr.total{background:#f7f9ff;font-weight:700;}
 .ys-table tr.total td{border-top:2px solid var(--line);border-bottom:none;font-size:13px;}
 .ys-legend{margin-top:14px;padding:12px 14px;background:#f7f9ff;border-radius:10px;font-size:11.5px;color:var(--muted);line-height:1.7;}
 .ys-legend b{color:var(--text);font-weight:600;}
 .ys-legend .gold{color:var(--gold);font-weight:700;}
-.ys-chart{margin-top:16px;padding:14px 16px;background:#fafbfe;border-radius:12px;}
+.ys-chart{margin-top:16px;padding:14px 16px;background:var(--soft);border-radius:12px;}
 .ys-chart .ct{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
 .ys-chart .bars{display:flex;align-items:flex-end;gap:4px;height:130px;padding-bottom:20px;position:relative;}
 .ys-chart .bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;}
 .ys-chart .bar{width:100%;max-width:26px;background:var(--primary);border-radius:4px 4px 0 0;min-height:2px;transition:height .3s;}
 .ys-chart .bar.neg{background:var(--red);}
 .ys-chart .bar-lbl{font-size:9px;color:var(--muted);margin-top:4px;white-space:nowrap;}
-.ys-verdict-wrap{margin-top:16px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;}
+.ys-verdict-wrap{margin-top:16px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;}
 .ys-verdict-wrap .ys-verdict-title{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
 .settlement{margin-top:16px;padding:14px 16px;background:linear-gradient(135deg,#f0f5ff 0%,#e8f0ff 100%);border:1px solid #cfdefa;border-radius:12px;}
 .settlement h4{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:6px;}
@@ -264,7 +264,7 @@ footer{text-align:center;font-size:11px;color:#9aa3b8;margin-top:20px;line-heigh
 .settle-row.highlight .v.neutral{color:var(--muted);}
 .settle-note{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(47,111,237,.15);font-size:11px;color:var(--muted);line-height:1.6;}
 /* ===== v1.1 图表与面板 ===== */
-.chart-card{margin-top:16px;padding:14px 12px 10px;background:#fff;border:1px solid var(--line);border-radius:12px;}
+.chart-card{margin-top:16px;padding:14px 12px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;}
 .chart-card .ct{font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px;display:flex;align-items:center;gap:6px;padding:0 4px;}
 .chart-card .csub{font-size:11px;color:var(--muted);margin-bottom:8px;padding:0 4px;line-height:1.5;}
 .chart-svg{display:block;width:100%;height:auto;overflow:visible;}
@@ -309,19 +309,19 @@ footer{text-align:center;font-size:11px;color:#9aa3b8;margin-top:20px;line-heigh
 .bonus-compare{margin-top:12px;padding:11px 13px;border-radius:9px;font-size:11.5px;line-height:1.65;background:#fffbf0;border:1px solid #f0dfae;color:#8a6d1f;}
 .bonus-compare b{font-weight:800;color:#6b520f;}
 /* 换工作面板 */
-.emp-panel{margin-top:16px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;}
+.emp-panel{margin-top:16px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;}
 .emp-panel .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;}
 .emp-panel .hd .ttl{font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:6px;}
 .emp-panel .desc{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:10px;}
 .emp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;}
 .emp-field label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:600;}
-.emp-field select,.emp-field input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px;font-family:inherit;background:#fafbfe;color:var(--text);-webkit-appearance:none;appearance:none;}
-.emp-field select:focus,.emp-field input:focus{outline:none;border-color:var(--primary);background:#fff;}
+.emp-field select,.emp-field input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px;font-family:inherit;background:var(--soft);color:var(--text);-webkit-appearance:none;appearance:none;}
+.emp-field select:focus,.emp-field input:focus{outline:none;border-color:var(--primary);background:var(--card);}
 .emp-switch{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);margin-top:10px;}
 .emp-switch input{width:18px;height:18px;accent-color:var(--primary);}
 .emp-result{margin-top:12px;padding:11px 13px;background:#f7f9ff;border-radius:9px;font-size:11.5px;color:var(--muted);line-height:1.7;}
 .emp-result b{color:var(--text);font-weight:700;}
-.emp-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;background:#eef3ff;color:var(--primary);}
+.emp-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;background:var(--chip);color:var(--primary);}
 .emp-badge.off{background:#f2f4f9;color:var(--muted);}
 /* 专项附加扣除 */
 .ded-panel{margin-top:16px;padding:14px 16px;background:linear-gradient(135deg,#f7f4ff 0%,#f0ecff 100%);border:1px solid #ddd3f7;border-radius:12px;}
@@ -356,15 +356,15 @@ footer{text-align:center;font-size:11px;color:#9aa3b8;margin-top:20px;line-heigh
 .social-params .grid{margin-top:10px;}
 .social-params input{font-size:13px;}
 .cal-toolbar{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
-.cal-nav-btn{width:36px;height:36px;flex-shrink:0;border:1px solid var(--line);background:#fafbfe;border-radius:10px;font-size:18px;color:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;padding:0;transition:.12s;font-weight:600;}
-.cal-nav-btn:active{background:#eef3ff;transform:scale(.94);}
+.cal-nav-btn{width:36px;height:36px;flex-shrink:0;border:1px solid var(--line);background:var(--soft);border-radius:10px;font-size:18px;color:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;padding:0;transition:.12s;font-weight:600;}
+.cal-nav-btn:active{background:var(--chip);transform:scale(.94);}
 .cal-nav-title{flex:1;text-align:center;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.3px;}
-.cal-today-btn{padding:0 14px;height:36px;flex-shrink:0;border:1px solid var(--line);background:#fafbfe;border-radius:10px;font-size:12px;color:var(--muted);cursor:pointer;font-family:inherit;transition:.12s;white-space:nowrap;}
-.cal-today-btn:active{background:#eef3ff;}
+.cal-today-btn{padding:0 14px;height:36px;flex-shrink:0;border:1px solid var(--line);background:var(--soft);border-radius:10px;font-size:12px;color:var(--muted);cursor:pointer;font-family:inherit;transition:.12s;white-space:nowrap;}
+.cal-today-btn:active{background:var(--chip);}
 .cal-today-banner{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;margin-bottom:14px;font-size:13px;}
 .cal-today-banner.r3{background:#fdecea;border:1px solid #f5c8c3;color:#a02318;}
 .cal-today-banner.r2{background:#fff8ed;border:1px solid #f5ddb3;color:#8a5a00;}
-.cal-today-banner.r1{background:#eef3ff;border:1px solid #cfdefa;color:#1f4a94;}
+.cal-today-banner.r1{background:var(--chip);border:1px solid #cfdefa;color:#1f4a94;}
 .cal-today-banner .rate-big{font-size:26px;font-weight:800;flex-shrink:0;font-variant-numeric:tabular-nums;letter-spacing:-.5px;}
 .cal-today-banner .info{flex:1;min-width:0;}
 .cal-today-banner .info .l1{font-weight:600;margin-bottom:2px;font-size:13px;}
@@ -378,44 +378,44 @@ footer{text-align:center;font-size:11px;color:#9aa3b8;margin-top:20px;line-heigh
 .work-badge.leave{background:#e8710a;box-shadow:0 2px 6px rgba(232,113,10,.35);}
 .work-badge.sick{background:#d93025;box-shadow:0 2px 6px rgba(217,48,37,.35);}
 .work-badge.annual{background:#7c4dff;box-shadow:0 2px 6px rgba(124,77,255,.35);}
-.work-status-menu{position:fixed;background:#fff;border-radius:10px;box-shadow:0 8px 28px rgba(31,42,68,.28);padding:5px;z-index:1100;min-width:140px;display:none;animation:menuPop .15s ease;}
+.work-status-menu{position:fixed;background:var(--card);border-radius:10px;box-shadow:0 8px 28px rgba(31,42,68,.28);padding:5px;z-index:1100;min-width:140px;display:none;animation:menuPop .15s ease;}
 .work-status-menu.show{display:block;}
 .work-status-menu .item{display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:13.5px;font-weight:500;border-radius:7px;cursor:pointer;color:var(--text);transition:background .12s;white-space:nowrap;}
-.work-status-menu .item:hover{background:#f4f6fb;}
-.work-status-menu .item:active{background:#eef3ff;}
-.work-status-menu .item.active{background:#eef3ff;color:var(--primary);font-weight:700;}
+.work-status-menu .item:hover{background:var(--bg);}
+.work-status-menu .item:active{background:var(--chip);}
+.work-status-menu .item.active{background:var(--chip);color:var(--primary);font-weight:700;}
 .work-status-menu .item .ic{font-size:16px;line-height:1;}
 .work-status-menu .item .chk{margin-left:auto;font-size:12px;color:var(--primary);visibility:hidden;}
 .work-status-menu .item.active .chk{visibility:visible;}
 @keyframes menuPop{from{opacity:0;transform:translateY(-4px) scale(.96);}to{opacity:1;transform:translateY(0) scale(1);}}
-.ot-input-panel{position:fixed;background:#fff;border-radius:12px;box-shadow:0 12px 40px rgba(31,42,68,.35);padding:13px;z-index:1200;width:240px;display:none;animation:menuPop .15s ease;border:1px solid #e0e6f0;}
+.ot-input-panel{position:fixed;background:var(--card);border-radius:12px;box-shadow:0 12px 40px rgba(31,42,68,.35);padding:13px;z-index:1200;width:240px;display:none;animation:menuPop .15s ease;border:1px solid #e0e6f0;}
 .ot-input-panel.show{display:block;}
 .ot-input-panel .title{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:3px;}
 .ot-input-panel .date-str{font-size:14px;font-weight:700;color:var(--primary);margin-bottom:4px;}
-.ot-input-panel .rate-hint{font-size:11px;color:var(--muted);padding:3px 8px;border-radius:20px;background:#f4f6fb;display:inline-block;margin-bottom:9px;font-weight:500;}
+.ot-input-panel .rate-hint{font-size:11px;color:var(--muted);padding:3px 8px;border-radius:20px;background:var(--bg);display:inline-block;margin-bottom:9px;font-weight:500;}
 .ot-input-panel .rate-hint b{color:var(--primary);}
 .ot-input-panel .ctrl-row{display:flex;align-items:center;gap:6px;margin-bottom:8px;}
-.ot-input-panel .ctrl-btn{width:34px;height:34px;flex-shrink:0;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:18px;font-weight:700;color:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;padding:0;transition:.12s;}
-.ot-input-panel .ctrl-btn:active{background:#eef3ff;transform:scale(.94);}
-.ot-input-panel input[type=number]{flex:1;min-width:0;height:34px;text-align:center;font-size:15px;font-weight:700;color:var(--text);border:1px solid var(--line);border-radius:8px;background:#fafbfe;outline:none;font-family:inherit;padding:0 4px;-webkit-appearance:none;appearance:none;-moz-appearance:textfield;}
+.ot-input-panel .ctrl-btn{width:34px;height:34px;flex-shrink:0;border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:18px;font-weight:700;color:var(--primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;padding:0;transition:.12s;}
+.ot-input-panel .ctrl-btn:active{background:var(--chip);transform:scale(.94);}
+.ot-input-panel input[type=number]{flex:1;min-width:0;height:34px;text-align:center;font-size:15px;font-weight:700;color:var(--text);border:1px solid var(--line);border-radius:8px;background:var(--soft);outline:none;font-family:inherit;padding:0 4px;-webkit-appearance:none;appearance:none;-moz-appearance:textfield;}
 .ot-input-panel input[type=number]::-webkit-outer-spin-button,.ot-input-panel input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
-.ot-input-panel input[type=number]:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(47,111,237,.12);}
+.ot-input-panel input[type=number]:focus{border-color:var(--primary);background:var(--card);box-shadow:0 0 0 3px rgba(47,111,237,.12);}
 .ot-input-panel .unit{font-size:12px;color:var(--muted);font-weight:500;flex-shrink:0;}
 .ot-input-panel .quick-row{display:flex;gap:5px;margin-bottom:10px;}
-.ot-input-panel .quick-btn{flex:1;padding:7px 0;border-radius:7px;border:1px solid var(--line);background:#fafbfe;font-size:12px;font-weight:600;color:var(--text);cursor:pointer;font-family:inherit;transition:.12s;}
-.ot-input-panel .quick-btn:hover{background:#eef3ff;border-color:var(--primary);color:var(--primary);}
+.ot-input-panel .quick-btn{flex:1;padding:7px 0;border-radius:7px;border:1px solid var(--line);background:var(--soft);font-size:12px;font-weight:600;color:var(--text);cursor:pointer;font-family:inherit;transition:.12s;}
+.ot-input-panel .quick-btn:hover{background:var(--chip);border-color:var(--primary);color:var(--primary);}
 .ot-input-panel .quick-btn:active{transform:scale(.95);}
 .ot-input-panel .quick-btn.clear{color:var(--red);}
 .ot-input-panel .quick-btn.clear:hover{background:#fff5f4;border-color:var(--red);}
 .ot-input-panel .action-row{display:flex;gap:8px;}
 .ot-input-panel .action-btn{flex:1;height:38px;border-radius:8px;border:none;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:.12s;}
-.ot-input-panel .action-btn.cancel{background:#f4f6fb;color:var(--text);}
+.ot-input-panel .action-btn.cancel{background:var(--bg);color:var(--text);}
 .ot-input-panel .action-btn.cancel:active{background:#e8ecf5;}
 .ot-input-panel .action-btn.confirm{background:var(--primary);color:#fff;}
 .ot-input-panel .action-btn.confirm:active{background:var(--primary-dark);}
 .cal-week-row{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11.5px;color:var(--muted);margin-bottom:6px;font-weight:500;}
 .cal-grid-ot{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
-.cal-cell{position:relative;min-height:46px;border-radius:9px;background:#fafbfe;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;font-size:13px;cursor:pointer;border:1.5px solid transparent;transition:background .15s,transform .1s,box-shadow .15s;touch-action:manipulation;overflow:hidden;line-height:1.05;min-width:0;user-select:none;}
+.cal-cell{position:relative;min-height:46px;border-radius:9px;background:var(--soft);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;font-size:13px;cursor:pointer;border:1.5px solid transparent;transition:background .15s,transform .1s,box-shadow .15s;touch-action:manipulation;overflow:hidden;line-height:1.05;min-width:0;user-select:none;}
 .cal-cell:active{transform:scale(.93);}
 .cal-cell.out{background:transparent;color:#cfd6db;cursor:default;opacity:.45;}
 .cal-cell.out:active{transform:none;}
@@ -439,25 +439,25 @@ footer{text-align:center;font-size:11px;color:#9aa3b8;margin-top:20px;line-heigh
 .cal-cell.r2 .tag{background:#e89020;}
 .cal-cell.r2.plain .tag{background:#f5ddb3;color:#8a5a00;}
 .cal-cell.work .tag{background:#2c6fbb;}
-.cal-cell.selected .tag{background:#fff;color:#7c4dff;}
+.cal-cell.selected .tag{background:var(--card);color:#7c4dff;}
 .cal-legend-ot{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:14px;}
 .cal-legend-ot .lg{display:inline-flex;align-items:center;gap:4px;}
 .cal-legend-ot .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;}
-.cal-detail-ot{margin-top:12px;padding:10px 12px;background:#fafbfe;border-radius:10px;font-size:13px;color:var(--text);text-align:center;min-height:38px;display:flex;align-items:center;justify-content:center;line-height:1.5;}
+.cal-detail-ot{margin-top:12px;padding:10px 12px;background:var(--soft);border-radius:10px;font-size:13px;color:var(--text);text-align:center;min-height:38px;display:flex;align-items:center;justify-content:center;line-height:1.5;}
 .cal-month-stats{margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:11.5px;}
 .cal-month-stats span{padding:3px 9px;border-radius:12px;font-weight:600;}
 .cal-month-stats .s3{background:#fdecea;color:#a02318;}
 .cal-month-stats .s2{background:#fff8ed;color:#8a5a00;}
-.cal-month-stats .s1{background:#eef3ff;color:#1f4a94;}
+.cal-month-stats .s1{background:var(--chip);color:#1f4a94;}
 .cal-hint{margin-top:10px;text-align:center;font-size:11px;color:#9aa3b8;line-height:1.6;padding:6px 10px;background:#f7f9ff;border-radius:8px;}
 .cal-hint b{color:var(--green);font-weight:600;}
 .cal-hint.guess{background:#fff8e8;color:#8a6100;border:1px solid #ffe1a8;text-align:left;}
-.ot-summary{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px;box-shadow:0 1px 3px rgba(31,42,68,.04);}
+.ot-summary{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px;box-shadow:0 1px 3px rgba(31,42,68,.04);}
 .ot-summary h3{font-size:15px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
 .ot-summary h3 .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;flex-shrink:0;}
 .ot-summary h3 .badge{margin-left:auto;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:20px;background:#fff4d6;color:var(--gold);}
 .ot-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;}
-.ot-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 11px;background:#fafbfe;border-radius:9px;font-size:12.5px;min-width:0;}
+.ot-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 11px;background:var(--soft);border-radius:9px;font-size:12.5px;min-width:0;}
 .ot-row .k{color:var(--muted);min-width:0;white-space:nowrap;}
 .ot-row .v{font-weight:700;font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap;flex-shrink:0;}
 .ot-total{display:flex;justify-content:space-between;align-items:baseline;padding:11px 14px;background:linear-gradient(135deg,#fff8ed 0%,#ffefd4 100%);border-radius:10px;margin-bottom:12px;gap:10px;}
@@ -469,14 +469,14 @@ footer{text-align:center;font-size:11px;color:#9aa3b8;margin-top:20px;line-heigh
 .ot-comfort .text{flex:1;min-width:0;}
 .ot-comfort .text b{font-weight:700;}
 .ot-comfort.level-1{background:#e8f5e9;color:#1b5e20;}
-.ot-comfort.level-2{background:#eef3ff;color:#1f4a94;}
+.ot-comfort.level-2{background:var(--chip);color:#1f4a94;}
 .ot-comfort.level-3{background:#fff8ed;color:#8a5a00;}
 .ot-comfort.level-4{background:#fff4e6;color:#8a4a0a;}
 .ot-comfort.level-5{background:#fdecea;color:#a02318;}
-.month-summary{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;box-shadow:0 1px 3px rgba(31,42,68,.04);overflow:hidden;transition:border-color .2s;}
+.month-summary{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;box-shadow:0 1px 3px rgba(31,42,68,.04);overflow:hidden;transition:border-color .2s;}
 .month-summary.active{border-color:var(--gold);box-shadow:0 4px 16px rgba(212,160,23,.15);}
 .ms-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;cursor:pointer;user-select:none;transition:background .12s;}
-.ms-head:active{background:#fafbfe;}
+.ms-head:active{background:var(--soft);}
 .ms-head h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;color:var(--text);}
 .ms-head h3 .dot{width:7px;height:7px;border-radius:50%;background:var(--purple);display:inline-block;flex-shrink:0;}
 .ms-head h3 .badge{font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:20px;background:#f2ecff;color:var(--purple);margin-left:2px;}
@@ -491,7 +491,7 @@ footer{text-align:center;font-size:11px;color:#9aa3b8;margin-top:20px;line-heigh
 .ms-section-title{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
 .ms-section-title .ic{font-size:13px;}
 .ms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
-.ms-item{background:#fafbfe;border-radius:10px;padding:10px 8px;text-align:center;min-width:0;}
+.ms-item{background:var(--soft);border-radius:10px;padding:10px 8px;text-align:center;min-width:0;}
 .ms-item .lbl{font-size:10.5px;color:var(--muted);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .ms-item .num{font-size:16px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.1;}
 .ms-item .num.green{color:var(--green);}
@@ -500,7 +500,7 @@ footer{text-align:center;font-size:11px;color:#9aa3b8;margin-top:20px;line-heigh
 .ms-item .num.blue{color:var(--primary);}
 .ms-item .num.purple{color:var(--purple);}
 .ms-item .unit{font-size:11px;font-weight:500;margin-left:1px;opacity:.7;}
-.ms-pay-list{background:#fafbfe;border-radius:10px;padding:12px 14px;}
+.ms-pay-list{background:var(--soft);border-radius:10px;padding:12px 14px;}
 .ms-pay-row{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;font-size:12.5px;border-bottom:1px dashed var(--line);gap:10px;}
 .ms-pay-row:last-child{border-bottom:none;}
 .ms-pay-row .k{color:var(--muted);min-width:0;}
@@ -521,7 +521,7 @@ footer{text-align:center;font-size:11px;color:#9aa3b8;margin-top:20px;line-heigh
 .ms-verdict .text{flex:1;min-width:0;}
 .ms-verdict .text b{font-weight:700;}
 .ms-verdict.level-1{background:#e8f5e9;color:#1b5e20;}
-.ms-verdict.level-2{background:#eef3ff;color:#1f4a94;}
+.ms-verdict.level-2{background:var(--chip);color:#1f4a94;}
 .ms-verdict.level-3{background:#fff8ed;color:#8a5a00;}
 .ms-verdict.level-4{background:#fff4e6;color:#8a4a0a;}
 .ms-verdict.level-5{background:#fdecea;color:#a02318;}
@@ -529,17 +529,17 @@ footer{text-align:center;font-size:11px;color:#9aa3b8;margin-top:20px;line-heigh
 .auto-attendance-box{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);}
 .auto-attendance-head{font-size:12.5px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
 .auto-attendance-settings{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.attendance-stats{grid-column:1/-1;margin-top:6px;padding:8px 10px;background:#f4f6fb;border-radius:8px;font-size:11.5px;color:#68738c;line-height:1.7;}
+.attendance-stats{grid-column:1/-1;margin-top:6px;padding:8px 10px;background:var(--bg);border-radius:8px;font-size:11.5px;color:#68738c;line-height:1.7;}
 .lock-screen{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:calc(20px + var(--safe-t)) 20px;}
-.lock-box{background:#fff;padding:26px 22px;border-radius:16px;box-shadow:0 12px 48px rgba(31,42,68,.15);text-align:center;width:100%;max-width:320px;}
+.lock-box{background:var(--card);padding:26px 22px;border-radius:16px;box-shadow:0 12px 48px rgba(31,42,68,.15);text-align:center;width:100%;max-width:320px;}
 .lock-box .lock-icon{font-size:36px;margin-bottom:12px;}
 .lock-box .lock-title{font-size:15px;font-weight:600;margin-bottom:16px;}
-.lock-box input{width:100%;height:48px;text-align:center;font-size:18px;letter-spacing:4px;border:1px solid var(--line);border-radius:10px;outline:none;background:#fafbfe;font-family:inherit;}
-.lock-box input:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(47,111,237,.12);}
+.lock-box input{width:100%;height:48px;text-align:center;font-size:18px;letter-spacing:4px;border:1px solid var(--line);border-radius:10px;outline:none;background:var(--soft);font-family:inherit;}
+.lock-box input:focus{border-color:var(--primary);background:var(--card);box-shadow:0 0 0 3px rgba(47,111,237,.12);}
 .lock-box button{margin-top:14px;width:100%;height:46px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;}
 .lock-box button:active{background:var(--primary-dark);}
-.lock-box #lockBio{background:#fff;color:var(--primary);border:1px solid var(--line);}
-.lock-box #lockBio:active{background:#eef3ff;}
+.lock-box #lockBio{background:var(--card);color:var(--primary);border:1px solid var(--line);}
+.lock-box #lockBio:active{background:var(--chip);}
 .lock-error{color:var(--red);font-size:12px;margin-top:8px;display:none;}
 .lock-hint{color:var(--muted);font-size:11.5px;margin-top:10px;line-height:1.5;}
 @media(max-width:480px){
@@ -625,6 +625,82 @@ footer{font-size:12px;}
 .cal-cell{min-height:56px;}
 }
 
+/* ===== 社保参数档 ===== */
+.tier-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 6px;font-size:12px;font-weight:600;color:var(--muted);}
+.tier-card{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;background:var(--soft);}
+.tier-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.tier-head .tier-from{flex:1;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:13px;font-weight:600;background:var(--card);color:var(--text);}
+.tier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+.tier-grid label{display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:var(--muted);}
+.tier-grid input{width:100%;height:32px;border:1px solid var(--line);border-radius:8px;padding:0 6px;font-size:12.5px;font-weight:600;background:var(--card);color:var(--text);}
+
+/* ===== 备份文本弹窗（复制备份 / 粘贴恢复） ===== */
+.bk-overlay{position:fixed;inset:0;background:rgba(31,42,68,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:10003;display:none;align-items:center;justify-content:center;padding:18px;}
+.bk-overlay.show{display:flex;}
+.bk-box{background:var(--card);border-radius:14px;width:100%;max-width:440px;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.bk-head{padding:14px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.bk-head h3{font-size:15px;font-weight:700;color:var(--text);}
+.bk-body{padding:0 16px 6px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;}
+.bk-body textarea{width:100%;height:180px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.5;color:var(--text);background:var(--soft);-webkit-user-select:text;user-select:text;}
+.bk-status{font-size:12px;color:var(--muted);min-height:16px;}
+.bk-status.ok{color:var(--green);}
+.bk-status.warn{color:var(--orange);}
+.bk-actions{display:flex;gap:10px;padding:10px 16px 16px;}
+.bk-actions button{flex:1;height:42px;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);}
+.bk-actions .bk-primary{background:var(--primary);border-color:var(--primary);color:#fff;}
+
+/* ===== 应用内更新弹窗（仅 Android 原生壳会显示） ===== */
+.upd-overlay{position:fixed;inset:0;background:rgba(31,42,68,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:10001;display:none;align-items:center;justify-content:center;padding:20px;}
+.upd-overlay.show{display:flex;}
+.upd-box{background:var(--card);border-radius:14px;width:100%;max-width:420px;max-height:82vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.upd-head{padding:15px 16px 8px;display:flex;align-items:center;gap:8px;}
+.upd-head h3{font-size:15px;font-weight:700;}
+.upd-head .upd-ver{font-size:11px;font-weight:600;color:var(--primary);background:var(--chip);border-radius:20px;padding:2px 8px;white-space:nowrap;}
+.upd-body{padding:0 16px 10px;overflow-y:auto;font-size:13px;line-height:1.7;color:var(--text);}
+.upd-bar-wrap{height:5px;background:var(--soft2);margin:0 16px 8px;border-radius:3px;overflow:hidden;}
+.upd-bar-fill{height:100%;width:0%;background:var(--primary);border-radius:3px;transition:width .15s linear;}
+.upd-notes{margin:0;padding:0;list-style:none;}
+.upd-notes li{position:relative;padding-left:14px;margin:3px 0;}
+.upd-notes li::before{content:'•';position:absolute;left:0;color:var(--primary);font-weight:700;}
+.upd-status{font-size:12px;color:var(--muted);padding:0 16px 8px;min-height:16px;line-height:1.5;}
+.upd-status.warn{color:#d64545;}
+.upd-actions{display:flex;gap:10px;padding:12px 16px 16px;border-top:1px solid var(--line);}
+.upd-actions button{flex:1;height:42px;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);}
+.upd-actions .upd-primary{background:var(--primary);border-color:var(--primary);color:#fff;}
+.upd-actions button:disabled{opacity:.55;cursor:default;}
+
+/* ===== 深色模式（data-theme=dark 时由 15-appearance.js 切换） ===== */
+html[data-theme="dark"]{--bg:#0f1218;--card:#171b24;--line:#2b3342;--text:#e6e9f0;--muted:#98a2b8;--primary:#5b8cff;--primary-dark:#3f6fe0;--green:#3ddc84;--red:#ff6b6b;--orange:#ffa94d;--purple:#b197fc;--gold:#ffd43b;--soft:#1e2430;--soft2:#252c3a;--chip:#22304d;color-scheme:dark;}
+html[data-theme="dark"] body{background:var(--bg);color:var(--text);}
+html[data-theme="dark"] .bonus-note,html[data-theme="dark"] .field input[type=number].bonus-input.has-value,html[data-theme="dark"] .ys-table td.bonus{background:#2b2416;border-color:#5a4a1e;color:#f0d58a;}
+html[data-theme="dark"] .bonus-trap,html[data-theme="dark"] .disabled-notice,html[data-theme="dark"] .cal-cell.r3,html[data-theme="dark"] .cal-today-banner.r3,html[data-theme="dark"] .cal-month-stats .s3,html[data-theme="dark"] .tag.red,html[data-theme="dark"] .ms-verdict.level-5,html[data-theme="dark"] .ot-comfort.level-5{background:#331d1d;border-color:#5a2a2a;color:#ff9b9b;}
+html[data-theme="dark"] .cal-cell.r2,html[data-theme="dark"] .cal-today-banner.r2,html[data-theme="dark"] .cal-month-stats .s2,html[data-theme="dark"] .ms-verdict.level-3,html[data-theme="dark"] .ot-comfort.level-3,html[data-theme="dark"] .tag.warn,html[data-theme="dark"] .tag.gold{background:#332a1a;border-color:#5a4a1e;color:#f0c987;}
+html[data-theme="dark"] .cal-today-banner.r1,html[data-theme="dark"] .cal-month-stats .s1,html[data-theme="dark"] .ms-verdict.level-2,html[data-theme="dark"] .ot-comfort.level-2{background:#1c2a44;border-color:#2c4266;color:#a9c6ff;}
+html[data-theme="dark"] .ms-verdict.level-1,html[data-theme="dark"] .ot-comfort.level-1,html[data-theme="dark"] .tag.green,html[data-theme="dark"] .switch-state{background:#173324;color:#7fe0a8;}
+html[data-theme="dark"] .tag.purple,html[data-theme="dark"] .ms-head h3 .badge{background:#2a2140;color:#c9b3ff;}
+html[data-theme="dark"] .bonus-compare,html[data-theme="dark"] .ys-table tr.total,html[data-theme="dark"] .ys-legend,html[data-theme="dark"] .emp-result,html[data-theme="dark"] .cal-hint{background:#1a2233;border-color:#2c3a55;color:var(--muted);}
+html[data-theme="dark"] .ot-comfort.level-4,html[data-theme="dark"] .ms-verdict.level-4,html[data-theme="dark"] .comp-pill.warn{background:#33261a;color:#ffbe7a;}
+html[data-theme="dark"] .comp-pill.ok{background:#173324;color:#7fe0a8;}
+html[data-theme="dark"] .cal-hint.guess{background:#2e2716;border-color:#5a4a1e;color:#f0d58a;}
+html[data-theme="dark"] .switch-state.off,html[data-theme="dark"] .mini-btn.danger{background:#331d1d;border-color:#5a2a2a;color:#ff9b9b;}
+html[data-theme="dark"] .lock-screen,html[data-theme="dark"] .modal-overlay{background:rgba(0,0,0,.65);}
+html[data-theme="dark"] .cal-cell.out{opacity:.25;}
+
+/* ===== 工资条对账结果 ===== */
+.rc-verdict{font-size:12.5px;font-weight:600;padding:9px 11px;border-radius:9px;margin-bottom:8px;line-height:1.6;}
+.rc-verdict.rc-ok{background:#e8f5e9;color:#1b5e20;}
+.rc-verdict.rc-bad{background:#fdecea;color:#a02318;}
+html[data-theme="dark"] .rc-verdict.rc-ok{background:#173324;color:#7fe0a8;}
+html[data-theme="dark"] .rc-verdict.rc-bad{background:#331d1d;color:#ff9b9b;}
+.rc-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:8px;}
+.rc-table th,.rc-table td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;}
+.rc-table th:first-child,.rc-table td:first-child{text-align:left;}
+.rc-table th{color:var(--muted);font-weight:600;}
+.rc-table .rc-ok{color:var(--green);}
+.rc-table .rc-bad{color:var(--red);font-weight:600;}
+.rc-hints{margin:6px 0 0 16px;font-size:11.5px;line-height:1.7;color:var(--muted);}
+.rc-hints li{margin-bottom:4px;}
+
 /* ===== 网页版更新提示条：Service Worker 发现新版本时从顶部滑出 ===== */
 .sw-upd-bar{position:fixed;top:0;left:0;right:0;z-index:10002;display:none;align-items:center;justify-content:center;gap:6px;padding:calc(9px + env(safe-area-inset-top,0px)) 12px 9px;background:#2f6fed;color:#fff;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(47,111,237,.35);letter-spacing:.2px;}
 .sw-upd-bar.show{display:flex;}
@@ -703,6 +779,7 @@ footer{font-size:12px;}
       <label>年终奖 <span class="tag gold" id="bonusModeTag">单独计税</span></label>
       <input type="number" id="annualBonus" value="0" min="0" step="1000" inputmode="decimal" placeholder="0" class="bonus-input" max="10000000">
       <span class="hint">一般 1 月发放，在你实际收到的月份填写</span>
+      <span class="hint" id="bonusPolicyHint" style="display:block;"></span>
     </div>
   </div>
   <div class="bonus-note" id="bonusNote" style="display:none;"><span class="icon">💰</span><div>本月年终奖 <b id="bonusAmount">¥0</b>，单独计税，不影响工资累计预扣。年终奖个税 <b id="bonusTaxDisplay">¥0</b>。</div></div>
@@ -805,7 +882,7 @@ footer{font-size:12px;}
 </div>
 
 <div class="card" id="insuranceCard">
-  <h2><span class="dot" style="background:var(--orange)"></span>五险一金（深圳一档 · 个人）<span class="switch-state" id="insuranceState">已缴</span>
+  <h2><span class="dot" style="background:var(--orange)"></span><span id="insuranceTitle">五险一金（深圳一档 · 个人）</span><span class="switch-state" id="insuranceState">已缴</span>
     <label class="switch" title="切换本月是否缴纳五险一金"><input type="checkbox" id="insuranceEnabled" checked><span class="track"></span></label>
   </h2>
   <div class="grid" id="insuranceGrid">
@@ -822,22 +899,17 @@ footer{font-size:12px;}
   <details class="social-params" id="socialParamsBox">
     <summary>⚙️ 社保参数设置<span class="hint" style="margin-left:auto;">费率 / 上下限改了会自动保存</span></summary>
     <div class="grid" id="socialParamsGrid">
+      <div class="field full span2"><label>城市预设</label><select id="spCity"><option value="深圳">深圳（一档）</option><option value="上海">上海</option><option value="北京">北京</option><option value="自定义">自定义</option></select><span class="hint" id="spCityNote" style="line-height:1.6;"></span></div>
       <div class="field"><label>养老个人费率（%）</label><input type="number" id="spPension" min="0" max="30" step="0.1" inputmode="decimal"></div>
       <div class="field"><label>医疗个人费率（%）</label><input type="number" id="spMedical" min="0" max="30" step="0.1" inputmode="decimal"></div>
       <div class="field"><label>失业个人费率（%）</label><input type="number" id="spUnemploy" min="0" max="5" step="0.1" inputmode="decimal"></div>
-      <div class="field"><label>养老基数下限（旧）</label><input type="number" id="spPenMinOld" min="0" max="1000000" step="1" inputmode="decimal"></div>
-      <div class="field"><label>养老基数下限（新）</label><input type="number" id="spPenMinNew" min="0" max="1000000" step="1" inputmode="decimal"></div>
-      <div class="field"><label>新下限生效月份</label><input type="text" id="spNewMinDate" placeholder="2026-10" inputmode="numeric"></div>
-      <div class="field"><label>养老基数上限</label><input type="number" id="spPenMax" min="0" max="1000000" step="1" inputmode="decimal"></div>
-      <div class="field"><label>医疗基数下限</label><input type="number" id="spMedMin" min="0" max="1000000" step="1" inputmode="decimal"></div>
-      <div class="field"><label>医疗基数上限</label><input type="number" id="spMedMax" min="0" max="1000000" step="1" inputmode="decimal"></div>
-      <div class="field"><label>失业基数下限（旧）</label><input type="number" id="spUneMin" min="0" max="1000000" step="1" inputmode="decimal"></div>
-      <div class="field"><label>失业基数下限（新）</label><input type="number" id="spUneMinNew" min="0" max="1000000" step="1" inputmode="decimal"></div>
-      <div class="field"><label>新失业下限生效月份</label><input type="text" id="spUneNewDate" placeholder="2026-09" inputmode="numeric"></div>
-      <div class="field"><label>失业基数上限</label><input type="number" id="spUneMax" min="0" max="1000000" step="1" inputmode="decimal"></div>
-      <div class="field full span2"><button type="button" class="action-btn cancel" id="spReset">恢复默认值</button></div>
     </div>
-    <div class="hint" style="margin-top:8px;">默认值即深圳一档现行标准。改错点「恢复默认值」即可。</div>
+    <div class="tier-head-row"><span>📅 参数档（按生效月份取档，留空 = 沿用上一档）</span><button type="button" class="mini-btn" id="spTierAdd">＋ 新增参数档</button></div>
+    <div id="spTiers"></div>
+    <div class="grid" style="margin-top:10px;">
+      <div class="field full span2"><button type="button" class="action-btn cancel" id="spReset">恢复当前城市默认值</button></div>
+    </div>
+    <div class="hint" style="margin-top:8px;">默认值即所选城市现行标准；城市预设是参考值，政策调整后在参数档里加一行即可，历史月份按各自生效月计算。</div>
   </details>
   <details class="social-params" id="payStdBox">
     <summary>🍚 薪酬方案 · 餐补 / 绩效<span class="hint" style="margin-left:auto;">换公司不受影响</span></summary>
@@ -874,6 +946,55 @@ footer{font-size:12px;}
     </div>
     <div class="hint" style="margin-top:8px;">这项设置存在系统层（不随「备份 / 导入」迁移），换手机后需要重新关一次。</div>
   </details>
+  <details class="social-params" id="appearanceBox">
+    <summary>🎨 外观<span class="hint" style="margin-left:auto;">深色模式 / 字号</span></summary>
+    <div class="grid">
+      <div class="field"><label>主题</label><select id="uiTheme"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></div>
+      <div class="field"><label>字号 <span class="hint" style="margin-left:auto;" id="uiFontVal">100%</span></label><input type="range" id="uiFont" min="85" max="130" step="5" value="100"></div>
+    </div>
+    <div class="hint" style="margin-top:8px;">字号范围 85%–130%；旧版 iOS 若忽略缩放，仅字号设置不生效，不影响其它功能。</div>
+  </details>
+  <details class="social-params" id="reconcileBox">
+    <summary>🧾 工资条对账<span class="hint" style="margin-left:auto;">录入工资条自动比对</span></summary>
+    <div class="grid">
+      <div class="field"><label>应发工资</label><input type="number" id="rcGross" min="0" step="0.01" inputmode="decimal" placeholder="工资条上的应发"></div>
+      <div class="field"><label>五险一金（个人）</label><input type="number" id="rcInsurance" min="0" step="0.01" inputmode="decimal" placeholder="个人合计"></div>
+      <div class="field"><label>个税合计</label><input type="number" id="rcTax" min="0" step="0.01" inputmode="decimal" placeholder="工资+年终奖税"></div>
+      <div class="field"><label>其他扣款</label><input type="number" id="rcDeduct" min="0" step="0.01" inputmode="decimal" placeholder="请假/其他"></div>
+      <div class="field full span2"><label>工资卡实发</label><input type="number" id="rcNet" min="0" step="0.01" inputmode="decimal" placeholder="实际到账"></div>
+    </div>
+    <div class="row-btns" style="margin-top:10px;">
+      <button type="button" class="mini-btn" id="rcFill">带入本应用结果</button>
+      <button type="button" class="mini-btn" id="rcRun">开始对账</button>
+      <button type="button" class="mini-btn" id="rcClear">清空</button>
+    </div>
+    <div id="rcResult" style="margin-top:10px;"></div>
+    <div class="hint" style="margin-top:8px;">只填了部分项目也能对账；数据保存在本机，切月后仍保留上次输入。</div>
+  </details>
+  <details class="social-params" id="backupBox">
+    <summary>💾 备份兜底<span class="hint" style="margin-left:auto;" id="backupStatus">检查中…</span></summary>
+    <div class="grid">
+      <div class="field"><label>复制备份文本</label><button class="btn-csv" id="btnCopyBackup" type="button">📋 复制备份文本</button></div>
+      <div class="field"><label>粘贴恢复</label><button class="btn-csv" id="btnPasteBackup" type="button">📥 粘贴备份文本</button></div>
+    </div>
+    <div class="hint" style="margin-top:8px;">「备份」按钮导出文件；这里是不依赖文件下载的兜底方式，两边格式完全一致。备份文本存到备忘录/微信收藏即可，恢复时会覆盖当前全部数据。</div>
+  </details>
+  <details class="social-params" id="aboutBox">
+    <summary>🔄 关于与更新<span class="hint" style="margin-left:auto;" id="updVersion">当前版本</span></summary>
+    <div class="grid">
+      <div class="field full span2">
+        <label>应用更新</label>
+        <div class="slider-row" style="justify-content:space-between;">
+          <span class="hint" style="flex:1;text-align:left;">启动时会自动检查新版本；也可以点右边手动检查。下载后按系统提示覆盖安装，数据不会丢。</span>
+          <button class="btn-csv" id="btnCheckUpdate" type="button" style="flex-shrink:0;">检查更新</button>
+        </div>
+      </div>
+      <div class="field full span2">
+        <label>政策日历</label>
+        <div class="hint" id="policyInfo" style="line-height:1.8;"></div>
+      </div>
+    </div>
+  </details>
 </div>
 
 <div class="summary">
@@ -893,7 +1014,7 @@ footer{font-size:12px;}
   <div class="compare-row" id="compareRow" style="display:none;"><span class="lbl" id="compareLabel">较上月</span><span class="val" id="compareVal">¥0</span></div>
 </div>
 
-<footer>五险一金按深圳一档标准计算。个税按累计预扣法估算；年终奖 2028 年起并入综合所得。<br>数据仅保存在本机浏览器，可通过「备份 / 导入」导出或恢复。</footer>
+<footer>五险一金按所选城市参数档计算（默认深圳一档）。个税按累计预扣法估算；年终奖 2028 年起并入综合所得。<br>数据仅保存在本机浏览器，可通过「备份 / 导入」或设置里的「复制备份文本 / 粘贴恢复」导出或恢复。</footer>
 </div>
 
 <div class="mobile-net"><span class="lbl" id="mobileNetMonth">可支配</span><span class="num" id="mobileNet">¥0.00</span></div>
@@ -920,6 +1041,34 @@ footer{font-size:12px;}
 
 <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
 
+<div class="bk-overlay" id="bkModal" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+  <div class="bk-box">
+    <div class="bk-head"><h3 id="bkTitle">备份文本</h3><button type="button" class="modal-close" id="bkClose">×</button></div>
+    <div class="bk-body">
+      <textarea id="bkText" spellcheck="false" autocomplete="off" placeholder="把备份文本粘贴到这里…"></textarea>
+      <div class="bk-status" id="bkStatus"></div>
+      <div class="hint" id="bkHint" style="font-size:11.5px;color:var(--muted);line-height:1.6;"></div>
+    </div>
+    <div class="bk-actions">
+      <button type="button" id="bkCopy" class="bk-primary">复制到剪贴板</button>
+      <button type="button" id="bkRestore" class="bk-primary">恢复数据</button>
+    </div>
+  </div>
+</div>
+
+<div class="upd-overlay" id="updModal" role="dialog" aria-modal="true" aria-labelledby="updTitle">
+  <div class="upd-box">
+    <div class="upd-head"><span>🎉</span><h3 id="updTitle">发现新版本</h3><span class="upd-ver" id="updVerBadge"></span></div>
+    <div class="upd-body"><ul class="upd-notes" id="updNotes"></ul></div>
+    <div class="upd-bar-wrap" id="updBarWrap" style="display:none;"><div class="upd-bar-fill" id="updBar"></div></div>
+    <div class="upd-status" id="updStatus"></div>
+    <div class="upd-actions">
+      <button type="button" id="updLater">稍后</button>
+      <button type="button" id="updNow" class="upd-primary">立即更新</button>
+    </div>
+  </div>
+</div>
+
 <div class="sw-upd-bar" id="swUpdateBar" role="status">🔄 页面有新版本，点此刷新</div>
 
 <script src="capacitor-bridge.js"></script>
@@ -927,12 +1076,14 @@ footer{font-size:12px;}
 var HOLIDAYS = {
 '2025-01-01':{name:'元旦',type:'statutory'},'2025-01-26':{name:'补班',type:'work'},'2025-01-28':{name:'除夕',type:'statutory'},'2025-01-29':{name:'春节',type:'statutory'},'2025-01-30':{name:'春节',type:'statutory'},'2025-01-31':{name:'春节',type:'statutory'},'2025-02-01':{name:'春节',type:'rest'},'2025-02-02':{name:'春节',type:'rest'},'2025-02-03':{name:'春节',type:'rest'},'2025-02-04':{name:'春节',type:'rest'},'2025-02-08':{name:'补班',type:'work'},'2025-04-04':{name:'清明',type:'statutory'},'2025-04-05':{name:'清明',type:'rest'},'2025-04-06':{name:'清明',type:'rest'},'2025-04-27':{name:'补班',type:'work'},'2025-05-01':{name:'劳动',type:'statutory'},'2025-05-02':{name:'劳动',type:'statutory'},'2025-05-03':{name:'劳动',type:'rest'},'2025-05-04':{name:'劳动',type:'rest'},'2025-05-05':{name:'劳动',type:'rest'},'2025-05-31':{name:'端午',type:'statutory'},'2025-06-01':{name:'端午',type:'rest'},'2025-06-02':{name:'端午',type:'rest'},'2025-09-28':{name:'补班',type:'work'},'2025-10-01':{name:'国庆',type:'statutory'},'2025-10-02':{name:'国庆',type:'statutory'},'2025-10-03':{name:'国庆',type:'statutory'},'2025-10-04':{name:'国庆',type:'rest'},'2025-10-05':{name:'国庆',type:'rest'},'2025-10-06':{name:'中秋',type:'statutory'},'2025-10-07':{name:'国庆',type:'rest'},'2025-10-11':{name:'补班',type:'work'},
 '2026-01-01':{name:'元旦',type:'statutory'},'2026-01-02':{name:'元旦',type:'rest'},'2026-01-03':{name:'元旦',type:'rest'},'2026-01-04':{name:'补班',type:'work'},'2026-02-14':{name:'补班',type:'work'},'2026-02-15':{name:'春节',type:'rest'},'2026-02-16':{name:'除夕',type:'statutory'},'2026-02-17':{name:'春节',type:'statutory'},'2026-02-18':{name:'春节',type:'statutory'},'2026-02-19':{name:'春节',type:'statutory'},'2026-02-20':{name:'春节',type:'rest'},'2026-02-21':{name:'春节',type:'rest'},'2026-02-22':{name:'春节',type:'rest'},'2026-02-28':{name:'补班',type:'work'},'2026-04-04':{name:'清明',type:'rest'},'2026-04-05':{name:'清明',type:'statutory'},'2026-04-06':{name:'清明',type:'rest'},'2026-05-01':{name:'劳动',type:'statutory'},'2026-05-02':{name:'劳动',type:'statutory'},'2026-05-03':{name:'劳动',type:'rest'},'2026-05-04':{name:'劳动',type:'rest'},'2026-05-05':{name:'劳动',type:'rest'},'2026-05-09':{name:'补班',type:'work'},'2026-06-19':{name:'端午',type:'statutory'},'2026-06-20':{name:'端午',type:'rest'},'2026-06-21':{name:'端午',type:'rest'},'2026-09-20':{name:'补班',type:'work'},'2026-09-25':{name:'中秋',type:'statutory'},'2026-09-26':{name:'中秋',type:'rest'},'2026-09-27':{name:'中秋',type:'rest'},'2026-10-01':{name:'国庆',type:'statutory'},'2026-10-02':{name:'国庆',type:'statutory'},'2026-10-03':{name:'国庆',type:'statutory'},'2026-10-04':{name:'国庆',type:'rest'},'2026-10-05':{name:'国庆',type:'rest'},'2026-10-06':{name:'国庆',type:'rest'},'2026-10-07':{name:'国庆',type:'rest'},'2026-10-10':{name:'补班',type:'work'},
-'2027-01-01':{name:'元旦',type:'statutory'},'2027-01-02':{name:'元旦',type:'rest'},'2027-01-03':{name:'元旦',type:'rest'},'2027-02-05':{name:'除夕',type:'statutory'},'2027-02-06':{name:'春节',type:'statutory'},'2027-02-07':{name:'春节',type:'statutory'},'2027-02-08':{name:'春节',type:'statutory'},'2027-02-09':{name:'春节',type:'rest'},'2027-02-10':{name:'春节',type:'rest'},'2027-02-11':{name:'春节',type:'rest'},'2027-04-03':{name:'清明',type:'rest'},'2027-04-04':{name:'清明',type:'rest'},'2027-04-05':{name:'清明',type:'statutory'},'2027-05-01':{name:'劳动',type:'statutory'},'2027-05-02':{name:'劳动',type:'statutory'},'2027-05-03':{name:'劳动',type:'rest'},'2027-05-04':{name:'劳动',type:'rest'},'2027-05-05':{name:'劳动',type:'rest'},'2027-06-09':{name:'端午',type:'statutory'},'2027-09-15':{name:'中秋',type:'statutory'},'2027-10-01':{name:'国庆',type:'statutory'},'2027-10-02':{name:'国庆',type:'statutory'},'2027-10-03':{name:'国庆',type:'statutory'},'2027-10-04':{name:'国庆',type:'rest'},'2027-10-05':{name:'国庆',type:'rest'},'2027-10-06':{name:'国庆',type:'rest'},'2027-10-07':{name:'国庆',type:'rest'},
+'2027-01-01':{name:'元旦',type:'statutory'},'2027-01-02':{name:'元旦',type:'rest'},'2027-01-03':{name:'元旦',type:'rest'},'2027-01-31':{name:'补班',type:'work'},'2027-02-05':{name:'除夕',type:'statutory'},'2027-02-06':{name:'春节',type:'statutory'},'2027-02-07':{name:'春节',type:'statutory'},'2027-02-08':{name:'春节',type:'statutory'},'2027-02-09':{name:'春节',type:'rest'},'2027-02-10':{name:'春节',type:'rest'},'2027-02-11':{name:'春节',type:'rest'},'2027-02-12':{name:'春节',type:'rest'},'2027-02-13':{name:'春节',type:'rest'},'2027-02-14':{name:'补班',type:'work'},'2027-04-03':{name:'清明',type:'rest'},'2027-04-04':{name:'清明',type:'rest'},'2027-04-05':{name:'清明',type:'statutory'},'2027-05-01':{name:'劳动',type:'statutory'},'2027-05-02':{name:'劳动',type:'statutory'},'2027-05-03':{name:'劳动',type:'rest'},'2027-05-04':{name:'劳动',type:'rest'},'2027-05-05':{name:'劳动',type:'rest'},'2027-05-08':{name:'补班',type:'work'},'2027-06-09':{name:'端午',type:'statutory'},'2027-09-15':{name:'中秋',type:'statutory'},'2027-09-26':{name:'补班',type:'work'},'2027-10-01':{name:'国庆',type:'statutory'},'2027-10-02':{name:'国庆',type:'statutory'},'2027-10-03':{name:'国庆',type:'statutory'},'2027-10-04':{name:'国庆',type:'rest'},'2027-10-05':{name:'国庆',type:'rest'},'2027-10-06':{name:'国庆',type:'rest'},'2027-10-07':{name:'国庆',type:'rest'},'2027-10-09':{name:'补班',type:'work'},
 '2028-01-01':{name:'元旦',type:'statutory'},'2028-01-02':{name:'元旦',type:'rest'},'2028-01-03':{name:'元旦',type:'rest'},'2028-01-25':{name:'除夕',type:'statutory'},'2028-01-26':{name:'春节',type:'statutory'},'2028-01-27':{name:'春节',type:'statutory'},'2028-01-28':{name:'春节',type:'statutory'},'2028-01-29':{name:'春节',type:'rest'},'2028-01-30':{name:'春节',type:'rest'},'2028-01-31':{name:'春节',type:'rest'},'2028-04-02':{name:'清明',type:'rest'},'2028-04-03':{name:'清明',type:'rest'},'2028-04-04':{name:'清明',type:'statutory'},'2028-04-29':{name:'劳动',type:'rest'},'2028-04-30':{name:'劳动',type:'rest'},'2028-05-01':{name:'劳动',type:'statutory'},'2028-05-02':{name:'劳动',type:'statutory'},'2028-05-03':{name:'劳动',type:'rest'},'2028-05-28':{name:'端午',type:'statutory'},'2028-10-01':{name:'国庆',type:'statutory'},'2028-10-02':{name:'国庆',type:'statutory'},'2028-10-03':{name:'中秋',type:'statutory'},'2028-10-04':{name:'国庆',type:'rest'},'2028-10-05':{name:'国庆',type:'rest'},'2028-10-06':{name:'国庆',type:'rest'},'2028-10-07':{name:'国庆',type:'rest'}
 };
-/* 2027 / 2028 的调休补班安排国务院尚未公布，表里只有节假日与休息日、没有 type:'work'。
-   这两年先标成「推算年」，日历上给出提示，用户可以右键把实际补班日改成「上班」。 */
-var HOLIDAY_GUESS_YEARS={2027:true,2028:true};
+/* 2027 年起按国务院办公厅 2026-11-05 发布的《关于2027年部分节假日安排的通知》录入
+   （含 1/31、2/14、5/8、9/26、10/9 五个补班日），已不是推算年。
+   2028 年安排通常要到 2027 年 11 月才公布，目前表里只有节假日与休息日、没有
+   type:'work'，先标成「推算年」，日历上给出提示，用户可以右键把实际补班日改成「上班」。 */
+var HOLIDAY_GUESS_YEARS={2028:true};
 function isHolidayGuessYear(y){return !!HOLIDAY_GUESS_YEARS[y];}
 function hasWorkEntryInYear(y){
   var pre=y+'-';
@@ -981,17 +1132,98 @@ var SOCIAL_KEY='salary_calc_sz_social_params_v1';
 var FUND_COMPANY_KEY='salary_calc_sz_fund_company_v1';
 var FUND_COMPANY_DEFAULT=5;
 var FUND_RATE_COMPANY=FUND_COMPANY_DEFAULT;
-var SOCIAL_DEFAULT={pension:0.08,medical:0.02,unemploy:0.002,
+/* ===== 社保参数：按生效月份取档 =====
+ * 以前是「旧值 + 新值 + 生效月份」两档写死，深圳 2027-07 基数再调一次就得改代码。
+ * 现在所有上下限都放进 tiers 表：每档只写 from（生效月 YYYY-MM）+ 要变的字段，
+ * 没写的字段沿用上一档。查某个月就取 from <= 该月 的最后一档。
+ * 默认值即深圳一档现行标准（历史调整也保留在表里）：
+ *   - 2026-09 失业基数下限 2520 → 2700（深圳最低工资上调；工资条 647.58→647.94 反推）
+ *   - 2026-10 养老基数下限 4775 → 5521
+ * 2027-07 再调整时，在「参数档」里加一行即可，历史月份不受影响。 */
+var TIER_FIELDS=['pensionMin','pensionMax','medicalMin','medicalMax','unemployMin','unemployMax'];
+var SOCIAL_TIERS_DEFAULT=[
+  {from:'2000-01',pensionMin:4775,pensionMax:27603,medicalMin:6727,medicalMax:33633,unemployMin:2520,unemployMax:44265},
+  {from:'2026-09',unemployMin:2700},
+  {from:'2026-10',pensionMin:5521}
+];
+var SOCIAL_DEFAULT={city:'深圳',pension:0.08,medical:0.02,unemploy:0.002,
   pensionMinOld:4775,pensionMinNew:5521,newMinDate:'2026-10',
   pensionMax:27603,medicalMin:6727,medicalMax:33633,
-  /* 失业基数下限也分前后两档：深圳最低工资上调后由 2520 变 2700。
-     工资条反推：2026-08 个人合计 647.58、2026-09 起 647.94，差 0.36，
-     正好 = 0.2% × (2700-2520)，所以生效月份是 2026-09。 */
   unemployMin:2520,unemployMinNew:2700,unemployNewDate:'2026-09',
-  unemployMax:44265};
+  unemployMax:44265,
+  tiers:SOCIAL_TIERS_DEFAULT};
+/* 城市预设：深圳是逐条按工资条反推过的精确档；北京/上海按 2026-07 起公布的
+   基数上下限与个人费率填入（参考值，政策调整后在参数档里改一行即可）。
+   北京医保个人另有每月 3 元大额医疗，本模型只按比例算，不含这 3 元。 */
+var CITY_PRESETS={
+  '深圳':{pension:0.08,medical:0.02,unemploy:0.002,tiers:SOCIAL_TIERS_DEFAULT,
+    note:'深圳一档：养老 8% / 医疗 2% / 失业 0.2%；基数档含 2026-09 失业下限、2026-10 养老下限调整。'},
+  '上海':{pension:0.08,medical:0.02,unemploy:0.005,
+    tiers:[{from:'2026-07',pensionMin:7546,pensionMax:37731,medicalMin:7546,medicalMax:37731,unemployMin:7546,unemployMax:37731}],
+    note:'上海：养老 8% / 医疗 2% / 失业 0.5%；2026-07 起基数 7546–37731（2026 社保年度）。'},
+  '北京':{pension:0.08,medical:0.02,unemploy:0.005,
+    tiers:[{from:'2026-07',pensionMin:7270,pensionMax:36348,medicalMin:7270,medicalMax:36348,unemployMin:7270,unemployMax:36348}],
+    note:'北京：养老 8% / 医疗 2% / 失业 0.5%；2026-07 起基数 7270–36348。医保个人另有每月 3 元大额，本模型未含。'}
+};
+function cloneTiers(arr){
+  var out=[],i,t;
+  for(i=0;i<(arr||[]).length;i++){
+    t=arr[i];if(!t||typeof t!=='object')continue;
+    var c={from:t.from};for(var k=0;k<TIER_FIELDS.length;k++){var f=TIER_FIELDS[k];if(typeof t[f]==='number')c[f]=t[f];}
+    out.push(c);
+  }
+  return out;
+}
+function normTier(o){
+  if(!o||typeof o!=='object')return null;
+  var from=String(o.from==null?'':o.from).trim();
+  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(from))return null;
+  var t={from:from};
+  for(var k=0;k<TIER_FIELDS.length;k++){
+    var f=TIER_FIELDS[k],v=parseFloat(o[f]);
+    if(isFinite(v)&&v>0)t[f]=v;
+  }
+  return t;
+}
+function normTiers(arr){
+  var out=[],i,t,k;
+  if(!arr||typeof arr.length!=='number')return out;
+  for(i=0;i<arr.length;i++){t=normTier(arr[i]);if(t)out.push(t);}
+  out.sort(function(a,b){return a.from<b.from?-1:a.from>b.from?1:0;});
+  var merged=[];
+  for(i=0;i<out.length;i++){
+    if(merged.length&&merged[merged.length-1].from===out[i].from){
+      for(k in out[i])if(k!=='from')merged[merged.length-1][k]=out[i][k];
+    }else merged.push(out[i]);
+  }
+  return merged;
+}
+/* 老版本参数（只有旧值/新值/生效月份两档）迁移成 tiers。 */
+function tiersFromLegacy(p){
+  var t=[{from:'2000-01',pensionMin:p.pensionMinOld,pensionMax:p.pensionMax,medicalMin:p.medicalMin,medicalMax:p.medicalMax,unemployMin:p.unemployMin,unemployMax:p.unemployMax}];
+  if(p.unemployNewDate&&p.unemployMinNew&&p.unemployMinNew!==p.unemployMin)t.push({from:p.unemployNewDate,unemployMin:p.unemployMinNew});
+  if(p.newMinDate&&p.pensionMinNew&&p.pensionMinNew!==p.pensionMinOld)t.push({from:p.newMinDate,pensionMin:p.pensionMinNew});
+  return normTiers(t);
+}
+/* 某个月适用的上下限：取 from <= ym 的最后一档，未写的字段沿用更早的档。 */
+function socialLimitsFor(ym){
+  ym=ym||currentMonth||'';
+  var base={pensionMin:SOCIAL_PARAMS.pensionMinOld,pensionMax:SOCIAL_PARAMS.pensionMax,medicalMin:SOCIAL_PARAMS.medicalMin,medicalMax:SOCIAL_PARAMS.medicalMax,unemployMin:SOCIAL_PARAMS.unemployMin,unemployMax:SOCIAL_PARAMS.unemployMax};
+  var tiers=SOCIAL_PARAMS.tiers||[],acc={},hit=false,i,k;
+  for(i=0;i<tiers.length;i++){
+    var t=tiers[i];
+    if(t&&t.from&&t.from<=ym){
+      hit=true;
+      for(k=0;k<TIER_FIELDS.length;k++){var f=TIER_FIELDS[k];if(typeof t[f]==='number')acc[f]=t[f];}
+    }
+  }
+  if(hit){for(k=0;k<TIER_FIELDS.length;k++){var f2=TIER_FIELDS[k];if(typeof acc[f2]==='number')base[f2]=acc[f2];}}
+  return base;
+}
 var SOCIAL_PARAMS=(function(){
   var o={},k;
-  for(k in SOCIAL_DEFAULT)o[k]=SOCIAL_DEFAULT[k];
+  for(k in SOCIAL_DEFAULT){if(k!=='tiers')o[k]=SOCIAL_DEFAULT[k];}
+  o.tiers=cloneTiers(SOCIAL_TIERS_DEFAULT);
   return o;
 })();
 var RATE_PENSION=SOCIAL_PARAMS.pension,RATE_MEDICAL=SOCIAL_PARAMS.medical,RATE_UNEMPLOY=SOCIAL_PARAMS.unemploy;
@@ -999,24 +1231,61 @@ var PENSION_MIN_OLD=SOCIAL_PARAMS.pensionMinOld,PENSION_MIN_NEW=SOCIAL_PARAMS.pe
 var NEW_PENSION_MIN_DATE=SOCIAL_PARAMS.newMinDate;
 var MEDICAL_MIN=SOCIAL_PARAMS.medicalMin,MEDICAL_MAX=SOCIAL_PARAMS.medicalMax,UNEMPLOY_MIN=SOCIAL_PARAMS.unemployMin,UNEMPLOY_MAX=SOCIAL_PARAMS.unemployMax;
 var UNEMPLOY_MIN_NEW=SOCIAL_PARAMS.unemployMinNew,UNEMPLOY_NEW_DATE=SOCIAL_PARAMS.unemployNewDate;
-function applySocialParams(o){
-  var k;
-  for(k in SOCIAL_DEFAULT){
-    if(k==='newMinDate'||k==='unemployNewDate'){if(typeof o[k]==='string'&&/^\d{4}-\d{2}$/.test(o[k]))SOCIAL_PARAMS[k]=o[k];}
-    else if(typeof o[k]==='number'&&isFinite(o[k])&&o[k]>=0)SOCIAL_PARAMS[k]=o[k];
-  }
+function syncSocialRateVars(){
   RATE_PENSION=SOCIAL_PARAMS.pension;RATE_MEDICAL=SOCIAL_PARAMS.medical;RATE_UNEMPLOY=SOCIAL_PARAMS.unemploy;
   PENSION_MIN_OLD=SOCIAL_PARAMS.pensionMinOld;PENSION_MIN_NEW=SOCIAL_PARAMS.pensionMinNew;PENSION_MAX=SOCIAL_PARAMS.pensionMax;
   NEW_PENSION_MIN_DATE=SOCIAL_PARAMS.newMinDate;
   MEDICAL_MIN=SOCIAL_PARAMS.medicalMin;MEDICAL_MAX=SOCIAL_PARAMS.medicalMax;
   UNEMPLOY_MIN=SOCIAL_PARAMS.unemployMin;UNEMPLOY_MAX=SOCIAL_PARAMS.unemployMax;
   UNEMPLOY_MIN_NEW=SOCIAL_PARAMS.unemployMinNew;UNEMPLOY_NEW_DATE=SOCIAL_PARAMS.unemployNewDate;
+}
+/* 把一档里的上下限同步回旧字段：外部（旧备份、年报表）仍按老形状读，保证兼容。 */
+function refreshLegacyLimitsFromTiers(){
+  var tiers=SOCIAL_PARAMS.tiers||[];
+  if(!tiers.length)return;
+  var first=null,lastP=null,lastU=null,i;
+  for(i=0;i<tiers.length;i++){
+    var t=tiers[i];
+    if(!first)first=t;
+    if(typeof t.pensionMin==='number')lastP=t;
+    if(typeof t.unemployMin==='number')lastU=t;
+  }
+  var merged={},k;
+  for(i=0;i<tiers.length;i++){for(k=0;k<TIER_FIELDS.length;k++){var f=TIER_FIELDS[k];if(typeof tiers[i][f]==='number')merged[f]=tiers[i][f];}}
+  if(first){
+    if(typeof first.pensionMin==='number')SOCIAL_PARAMS.pensionMinOld=first.pensionMin;
+    if(typeof first.unemployMin==='number')SOCIAL_PARAMS.unemployMin=first.unemployMin;
+    if(typeof first.pensionMax==='number')SOCIAL_PARAMS.pensionMax=first.pensionMax;
+    if(typeof first.medicalMin==='number')SOCIAL_PARAMS.medicalMin=first.medicalMin;
+    if(typeof first.medicalMax==='number')SOCIAL_PARAMS.medicalMax=first.medicalMax;
+    if(typeof first.unemployMax==='number')SOCIAL_PARAMS.unemployMax=first.unemployMax;
+  }
+  if(lastP&&typeof lastP.pensionMin==='number'){SOCIAL_PARAMS.pensionMinNew=lastP.pensionMin;SOCIAL_PARAMS.newMinDate=lastP.from;}
+  if(lastU&&typeof lastU.unemployMin==='number'){SOCIAL_PARAMS.unemployMinNew=lastU.unemployMin;SOCIAL_PARAMS.unemployNewDate=lastU.from;}
+}
+function applySocialParams(o){
+  var k;
+  for(k in SOCIAL_DEFAULT){
+    if(k==='tiers')continue;
+    if(k==='city'){if(typeof o[k]==='string'&&o[k].trim())SOCIAL_PARAMS.city=o[k].trim().slice(0,12);}
+    else if(k==='newMinDate'||k==='unemployNewDate'){if(typeof o[k]==='string'&&/^\d{4}-\d{2}$/.test(o[k]))SOCIAL_PARAMS[k]=o[k];}
+    else if(typeof o[k]==='number'&&isFinite(o[k])&&o[k]>=0)SOCIAL_PARAMS[k]=o[k];
+  }
+  if(o.tiers&&typeof o.tiers.length==='number')SOCIAL_PARAMS.tiers=normTiers(o.tiers);
+  refreshLegacyLimitsFromTiers();
+  syncSocialRateVars();
   try{if(typeof AppStore!=='undefined'&&AppStore)AppStore.set(SOCIAL_KEY,JSON.stringify(SOCIAL_PARAMS));}catch(e){logErr('保存社保参数',e,true);}
 }
 function resetSocialParams(){
-  var k;
-  for(k in SOCIAL_DEFAULT)SOCIAL_PARAMS[k]=SOCIAL_DEFAULT[k];
-  applySocialParams(SOCIAL_PARAMS);
+  var preset=CITY_PRESETS[SOCIAL_PARAMS.city]||CITY_PRESETS['深圳'];
+  applyCityPreset(SOCIAL_PARAMS.city||'深圳',true);
+}
+function applyCityPreset(city,save){
+  var p=CITY_PRESETS[city];
+  if(!p){SOCIAL_PARAMS.city=city||'自定义';if(save){try{AppStore.set(SOCIAL_KEY,JSON.stringify(SOCIAL_PARAMS));}catch(e){}}return;}
+  var o={city:city,pension:p.pension,medical:p.medical,unemploy:p.unemploy,tiers:cloneTiers(p.tiers)};
+  applySocialParams(o);
+  if(save)syncSocialParamsUI();
 }
 function loadSocialParams(){
   var k;
@@ -1024,16 +1293,22 @@ function loadSocialParams(){
     var raw=(typeof AppStore!=='undefined'&&AppStore)?AppStore.getSync(SOCIAL_KEY):null;
     if(!raw)return;
     var s=JSON.parse(raw);
+    if(!s||typeof s!=='object')return;
     for(k in SOCIAL_DEFAULT){
-      if(k==='newMinDate'||k==='unemployNewDate'){if(typeof s[k]==='string'&&/^\d{4}-\d{2}$/.test(s[k]))SOCIAL_PARAMS[k]=s[k];}
+      if(k==='tiers')continue;
+      if(k==='city'){if(typeof s[k]==='string'&&s[k].trim())SOCIAL_PARAMS.city=s[k].trim().slice(0,12);}
+      else if(k==='newMinDate'||k==='unemployNewDate'){if(typeof s[k]==='string'&&/^\d{4}-\d{2}$/.test(s[k]))SOCIAL_PARAMS[k]=s[k];}
       else if(typeof s[k]==='number'&&isFinite(s[k])&&s[k]>=0)SOCIAL_PARAMS[k]=s[k];
     }
-    RATE_PENSION=SOCIAL_PARAMS.pension;RATE_MEDICAL=SOCIAL_PARAMS.medical;RATE_UNEMPLOY=SOCIAL_PARAMS.unemploy;
-    PENSION_MIN_OLD=SOCIAL_PARAMS.pensionMinOld;PENSION_MIN_NEW=SOCIAL_PARAMS.pensionMinNew;PENSION_MAX=SOCIAL_PARAMS.pensionMax;
-    NEW_PENSION_MIN_DATE=SOCIAL_PARAMS.newMinDate;
-    MEDICAL_MIN=SOCIAL_PARAMS.medicalMin;MEDICAL_MAX=SOCIAL_PARAMS.medicalMax;
-    UNEMPLOY_MIN=SOCIAL_PARAMS.unemployMin;UNEMPLOY_MAX=SOCIAL_PARAMS.unemployMax;
-    UNEMPLOY_MIN_NEW=SOCIAL_PARAMS.unemployMinNew;UNEMPLOY_NEW_DATE=SOCIAL_PARAMS.unemployNewDate;
+    if(s.tiers&&typeof s.tiers.length==='number'){
+      SOCIAL_PARAMS.tiers=normTiers(s.tiers);
+      if(!SOCIAL_PARAMS.tiers.length)SOCIAL_PARAMS.tiers=tiersFromLegacy(SOCIAL_PARAMS);
+    }else{
+      /* 老版本存档没有 tiers：按旧值/新值/生效月份两档生成 */
+      SOCIAL_PARAMS.tiers=tiersFromLegacy(SOCIAL_PARAMS);
+    }
+    refreshLegacyLimitsFromTiers();
+    syncSocialRateVars();
   }catch(e){logErr('读取社保参数',e,false);}
 }
 /* 单位公积金比例：全局一份，读写都走这里。 */
@@ -1063,26 +1338,44 @@ function loadFundCompany(){
   applyFundCompany(v,false);
 }
 
+function renderSocialTiers(){
+  var box=$('spTiers');
+  if(!box)return;
+  var tiers=SOCIAL_PARAMS.tiers||[],h='',i,k;
+  var labels={pensionMin:'养老下限',pensionMax:'养老上限',medicalMin:'医疗下限',medicalMax:'医疗上限',unemployMin:'失业下限',unemployMax:'失业上限'};
+  if(!tiers.length)h='<div class="hint">还没有参数档，点下面「＋ 新增参数档」添加。</div>';
+  for(i=0;i<tiers.length;i++){
+    var t=tiers[i];
+    h+='<div class="tier-card" data-idx="'+i+'">'
+      +'<div class="tier-head"><input type="text" class="tier-from" data-f="from" value="'+t.from+'" placeholder="生效月 2026-07" inputmode="numeric">'
+      +'<button type="button" class="mini-btn tier-del" data-idx="'+i+'">删除</button></div>'
+      +'<div class="tier-grid">';
+    for(k=0;k<TIER_FIELDS.length;k++){
+      var f=TIER_FIELDS[k],v=(typeof t[f]==='number')?t[f]:'';
+      h+='<label>'+labels[f]+'<input type="number" data-f="'+f+'" value="'+v+'" placeholder="沿用" min="0" step="1" inputmode="decimal"></label>';
+    }
+    h+='</div></div>';
+  }
+  box.innerHTML=h;
+}
 function syncSocialParamsUI(){
   function put(id,v){var el=$(id);if(el&&document.activeElement!==el)el.value=v;}
   put('spPension',(SOCIAL_PARAMS.pension*100).toFixed(2).replace(/\.?0+$/,''));
   put('spMedical',(SOCIAL_PARAMS.medical*100).toFixed(2).replace(/\.?0+$/,''));
   put('spUnemploy',(SOCIAL_PARAMS.unemploy*100).toFixed(2).replace(/\.?0+$/,''));
-  put('spPenMinOld',SOCIAL_PARAMS.pensionMinOld);
-  put('spPenMinNew',SOCIAL_PARAMS.pensionMinNew);
-  put('spNewMinDate',SOCIAL_PARAMS.newMinDate);
-  put('spPenMax',SOCIAL_PARAMS.pensionMax);
-  put('spMedMin',SOCIAL_PARAMS.medicalMin);
-  put('spMedMax',SOCIAL_PARAMS.medicalMax);
-  put('spUneMin',SOCIAL_PARAMS.unemployMin);
-  put('spUneMinNew',SOCIAL_PARAMS.unemployMinNew);
-  put('spUneNewDate',SOCIAL_PARAMS.unemployNewDate);
-  put('spUneMax',SOCIAL_PARAMS.unemployMax);
+  var sc=$('spCity');
+  if(sc){
+    var city=SOCIAL_PARAMS.city||'深圳';
+    if(CITY_PRESETS[city]){if(document.activeElement!==sc)sc.value=city;}
+    else {if(document.activeElement!==sc)sc.value='自定义';}
+  }
+  var it=$('insuranceTitle');
+  if(it){var cname=SOCIAL_PARAMS.city||'深圳';it.textContent='五险一金（'+cname+(cname==='深圳'?'一档':'')+' · 个人）';}
+  var note=$('spCityNote');
+  if(note){var p=CITY_PRESETS[SOCIAL_PARAMS.city];note.textContent=p?p.note:'自定义参数：直接改下面的费率和参数档，历史月份按各档生效月自动套用。';}
+  renderSocialTiers();
 }
-var SOCIAL_MAP=[['spPension','pension',0.01],['spMedical','medical',0.01],['spUnemploy','unemploy',0.01],
-  ['spPenMinOld','pensionMinOld',1],['spPenMinNew','pensionMinNew',1],['spPenMax','pensionMax',1],
-  ['spMedMin','medicalMin',1],['spMedMax','medicalMax',1],['spUneMin','unemployMin',1],['spUneMax','unemployMax',1],
-  ['spUneMinNew','unemployMinNew',1]];
+var SOCIAL_MAP=[['spPension','pension',0.01],['spMedical','medical',0.01],['spUnemploy','unemploy',0.01]];
 /* ===== 隐私设置：防截图 / 防录屏 =====
  * 默认开启，存在原生层（PrivacyPlugin 的 SharedPreferences），不走 Preferences，
  * 所以也不会随备份迁移 —— 这是设备级偏好，跟着手机走更合理。
@@ -1118,31 +1411,89 @@ function bindSocialParams(){
     el.addEventListener('input',function(){
       var v=parseFloat(el.value);
       if(!isFinite(v)||v<0)return;
-      var o={};for(var k in SOCIAL_PARAMS)o[k]=SOCIAL_PARAMS[k];
+      var o={};for(var k in SOCIAL_PARAMS){o[k]=SOCIAL_PARAMS[k];}
+      o.tiers=cloneTiers(SOCIAL_PARAMS.tiers);
       o[pair[1]]=v*pair[2];
-      if(o.pensionMinNew<o.pensionMinOld)o.pensionMinNew=o.pensionMinOld;
       applySocialParams(o);
       try{calc();saveCurrentMonth();}catch(e){logErr('重算社保参数',e,false);}
     });
     el.addEventListener('blur',function(){syncSocialParamsUI();});
   });
-  /* 两个「生效月份」输入框：养老下限新档、失业下限新档，逻辑一样，合并处理。 */
-  [['spNewMinDate','newMinDate'],['spUneNewDate','unemployNewDate']].forEach(function(p){
-    var dt=$(p[0]);
-    if(!dt)return;
-    dt.addEventListener('input',function(){
-      var v=(dt.value||'').trim();
-      if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(v))return;
-      var o={};for(var k in SOCIAL_PARAMS)o[k]=SOCIAL_PARAMS[k];
-      o[p[1]]=v;
+  /* 城市预设 */
+  var sc=$('spCity');
+  if(sc){
+    sc.addEventListener('change',function(){
+      var city=this.value;
+      if(city==='自定义'){applyCityPreset('自定义',true);syncSocialParamsUI();showToast('已切换为自定义参数，可直接修改下方参数档');return;}
+      if(CITY_PRESETS[city]){
+        applyCityPreset(city,true);
+        try{calc();saveCurrentMonth();}catch(e){logErr('切换城市参数',e,false);}
+        showToast('已套用「'+city+'」社保参数（参考值，请按当地最新公布核对）','gold');
+      }
+    });
+  }
+  /* 参数档：委托处理输入 / 删除 */
+  var box=$('spTiers');
+  if(box){
+    box.addEventListener('change',function(e){
+      var el=e.target;
+      if(!el||!el.getAttribute)return;
+      var card=el.closest?el.closest('.tier-card'):null;
+      if(!card)return;
+      var idx=parseInt(card.getAttribute('data-idx'),10);
+      var tiers=cloneTiers(SOCIAL_PARAMS.tiers);
+      if(!tiers[idx])return;
+      var f=el.getAttribute('data-f');
+      if(f==='from'){
+        var v=String(el.value||'').trim();
+        if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(v)){showToast('生效月格式要写成 2026-07','warn');renderSocialTiers();return;}
+        tiers[idx].from=v;
+      }else{
+        var raw=String(el.value||'').trim();
+        if(raw===''){delete tiers[idx][f];}
+        else{var n=parseFloat(raw);if(!isFinite(n)||n<=0){renderSocialTiers();return;}tiers[idx][f]=n;}
+      }
+      var o={};for(var k in SOCIAL_PARAMS){o[k]=SOCIAL_PARAMS[k];}
+      o.tiers=tiers;o.city='自定义';
       applySocialParams(o);
+      syncSocialParamsUI();
       try{calc();saveCurrentMonth();}catch(e){logErr('重算社保参数',e,false);}
     });
-  });
+    box.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('.tier-del'):null;
+      if(!b)return;
+      var idx=parseInt(b.getAttribute('data-idx'),10);
+      var tiers=cloneTiers(SOCIAL_PARAMS.tiers);
+      if(tiers.length<=1){showToast('至少保留一档参数','warn');return;}
+      tiers.splice(idx,1);
+      var o={};for(var k in SOCIAL_PARAMS){o[k]=SOCIAL_PARAMS[k];}
+      o.tiers=tiers;o.city='自定义';
+      applySocialParams(o);
+      syncSocialParamsUI();
+      try{calc();saveCurrentMonth();}catch(e){logErr('重算社保参数',e,false);}
+    });
+  }
+  var ta=$('spTierAdd');
+  if(ta){
+    ta.addEventListener('click',function(){
+      var tiers=cloneTiers(SOCIAL_PARAMS.tiers);
+      var last=tiers.length?tiers[tiers.length-1]:{from:'2026-07'};
+      var from=last.from||'2026-07';
+      /* 默认给下一年 7 月，深圳/多数城市都是 7 月调整基数 */
+      var y=parseInt(from.slice(0,4),10)||new Date().getFullYear();
+      var next=(from<=(y+'-07'))?((y+1)+'-07'):(y+'-07');
+      tiers.push({from:next});
+      var o={};for(var k in SOCIAL_PARAMS){o[k]=SOCIAL_PARAMS[k];}
+      o.tiers=tiers;o.city='自定义';
+      applySocialParams(o);
+      syncSocialParamsUI();
+      showToast('已新增 '+next+' 参数档，填上调整后的上下限即可（留空=沿用上一档）','gold');
+    });
+  }
   var rb=$('spReset');
   if(rb){
     rb.addEventListener('click',function(){
-      if(!window.confirm('恢复成深圳一档默认参数？'))return;
+      if(!window.confirm('恢复成当前城市的默认社保参数？'))return;
       resetSocialParams();
       syncSocialParamsUI();
       try{calc();saveCurrentMonth();}catch(e){logErr('重算社保参数',e,false);}
@@ -1619,27 +1970,23 @@ function formatYM(y){var p=parseYM(y);return p.y+'年'+p.m+'月';}
 function addMonths(y,d){var p=parseYM(y),dt=new Date(p.y,p.m-1+d,1);return getYM(dt);}
 function isInsuranceEnabled(d){if(!d)return true;var v=d.insuranceEnabled;if(v===undefined||v===null||v==='')return true;if(v==='0'||v===0||v===false||v==='false')return false;return true;}
 
-// ===== 修改点：根据月份获取养老下限的辅助函数 =====
+// ===== 按月份取社保上下限（参数档表，见 01-storage-settings.js）=====
 function getPensionMin(ym) {
-    if (!ym) ym = currentMonth;
-    return (ym >= NEW_PENSION_MIN_DATE) ? PENSION_MIN_NEW : PENSION_MIN_OLD;
+    return socialLimitsFor(ym||currentMonth).pensionMin;
 }
-/* 失业基数下限同样分两档（深圳最低工资 2520 → 2700，2026-09 起）。
+/* 失业基数下限同样分档（深圳最低工资 2520 → 2700，2026-09 起）。
    工资条实测：2026-08 个人合计 647.58，2026-09 起 647.94，差 0.36
    = 0.2% × 180，只能来自失业下限抬升。 */
 function getUnemployMin(ym) {
-    if (!ym) ym = currentMonth;
-    if (!UNEMPLOY_NEW_DATE) return UNEMPLOY_MIN;
-    return (ym >= UNEMPLOY_NEW_DATE) ? UNEMPLOY_MIN_NEW : UNEMPLOY_MIN;
+    return socialLimitsFor(ym||currentMonth).unemployMin;
 }
 
-// ===== 修改点：dataInsurance 接收 ym 参数 =====
+// ===== dataInsurance 接收 ym 参数：所有上下限都按该月所在参数档取 =====
 function dataInsurance(d, ym){
     if(!isInsuranceEnabled(d))return 0;
     var s=finF(d,'socialBase'),f=finF(d,'fundBase'),r=(finF(d,'fundRate')||5)/100;
-    var pmin = getPensionMin(ym);
-    var umin = getUnemployMin(ym);
-    return clamp(s,pmin,PENSION_MAX)*RATE_PENSION + clamp(s,MEDICAL_MIN,MEDICAL_MAX)*RATE_MEDICAL + clamp(s,umin,UNEMPLOY_MAX)*RATE_UNEMPLOY + f*r;
+    var lim = socialLimitsFor(ym||currentMonth);
+    return clamp(s,lim.pensionMin,lim.pensionMax)*RATE_PENSION + clamp(s,lim.medicalMin,lim.medicalMax)*RATE_MEDICAL + clamp(s,lim.unemployMin,lim.unemployMax)*RATE_UNEMPLOY + f*r;
 }
 /* 加班费按「每一项单独四舍五入到分」再相加 —— 这是工资条的实际口径：
    2026-08 平时 905.17 + 周末 1172.41 = 2077.58，若先加再舍入会得到 2077.59，
@@ -1757,7 +2104,7 @@ function logErr(tag,e,toUser){
   }catch(_){}
 }
 function __errLog(){return errLogBuf.slice();}
-function showToast(msg,type){var t=$('saveTip');t.textContent=msg||'✓ 已保存';t.classList.remove('warn','gold','danger','purple');if(type==='warn')t.classList.add('warn');if(type==='gold')t.classList.add('gold');if(type==='danger')t.classList.add('danger');if(type==='purple')t.classList.add('purple');t.classList.add('show');if(tipTimer)clearTimeout(tipTimer);tipTimer=setTimeout(function(){t.classList.remove('show');},1600);}
+function showToast(msg,type,ms){var t=$('saveTip');t.textContent=msg||'✓ 已保存';t.classList.remove('warn','gold','danger','purple');if(type==='warn')t.classList.add('warn');if(type==='gold')t.classList.add('gold');if(type==='danger')t.classList.add('danger');if(type==='purple')t.classList.add('purple');t.classList.add('show');if(tipTimer)clearTimeout(tipTimer);tipTimer=setTimeout(function(){t.classList.remove('show');},ms||1600);}
 var saveTimer=null;
 function saveDataDebounced(){if(saveTimer)clearTimeout(saveTimer);saveTimer=setTimeout(function(){saveCurrentMonth();showToast('✓ 已保存');},400);}
 /* 输入越界只提示一次，并且把框里的值改回钳位后的数字 —— 否则用户看到的
@@ -1774,6 +2121,8 @@ function flushClampNotice(){
   clampNoticeTimer=setTimeout(function(){clampNoticeTimer=null;},900);
   showToast(c.max===0?('⚠️ 不能填负数，已按 0 计算'):('⚠️ 数值过大，已按上限 '+fmtInt(c.max)+(isHour?' 小时':'')+' 计算'),'danger');
 }
+/* 桥接脚本（src/update.ts）在另一个 IIFE 里，拿不到这里的 showToast，挂到 window 上共用。 */
+try{window.__salaryToast=showToast;}catch(_){}
 function syncSliderLabels(){
   $('fundRateVal').textContent=$('fundRate').value+'%';
   /* 单位比例跟着全局值走：applyDefaults() 会把滑块拨回 FIELDS 里的 5，
@@ -1786,6 +2135,13 @@ function updateBonusUI(){
   var b=num('annualBonus'),i=$('annualBonus'),yr=parseYM(currentMonth).y,sep=bonusSeparateAllowed(yr);
   var tag=$('bonusModeTag');
   if(tag)tag.textContent=sep?'单独计税':'并入综合所得';
+  var ph=$('bonusPolicyHint');
+  if(ph){
+    if(yr===BONUS_SEPARATE_LAST_YEAR)ph.innerHTML='⏳ 单独计税政策执行至 '+BONUS_SEPARATE_LAST_YEAR+'-12-31，'+(BONUS_SEPARATE_LAST_YEAR+1)+' 年起年终奖必须并入综合所得（本应用届时自动切换口径）。';
+    else if(yr>BONUS_SEPARATE_LAST_YEAR)ph.innerHTML='📌 '+yr+' 年起年终奖单独计税政策已到期，已自动并入综合所得合并计税。';
+    else ph.textContent='单独计税政策执行至 '+BONUS_SEPARATE_LAST_YEAR+'-12-31。';
+    ph.style.color=(yr>=BONUS_SEPARATE_LAST_YEAR)?'var(--orange)':'';
+  }
   i.classList.toggle('has-value',b>0);
   if(b>0){
     var t=calcBonusTax(b);
@@ -1803,6 +2159,12 @@ function updateBonusUI(){
   var tr=sep?getBonusTrap(b):null,te=$('bonusTrap');
   if(tr){var o=b-calcBonusTax(b),a=tr.threshold-calcBonusTax(tr.threshold),sv=a-o;$('trapAmount').textContent=fmt(b);$('trapSuggest').textContent=fmt(tr.threshold);$('trapSave').textContent=fmt(sv);te.style.display='flex';}else{te.style.display='none';}
   updateBonusCompare(b);
+}
+function renderPolicyInfo(){
+  var el=$('policyInfo');if(!el)return;
+  el.innerHTML='• 年终奖单独计税：执行至 '+BONUS_SEPARATE_LAST_YEAR+'-12-31，'+(BONUS_SEPARATE_LAST_YEAR+1)+' 年起并入综合所得<br>'
+    +'• 个税基本减除费用：5000 元/月（全年 60000）<br>'
+    +'• 社保基数上下限按生效月份取档：调整时在「社保参数设置 → 参数档」加一行即可，历史月份不受影响';
 }
 function updateBonusCompare(bonus){
   var box=$('bonusCompare');
@@ -2023,10 +2385,10 @@ $('otWeekdayAmt').textContent=fmt(o1);$('otWeekendAmt').textContent=fmt(o2);$('o
 var si=dataIncome(d),bon=dataBonus(d),te=si+bon,tdd=dataDeductions(d);
 var sbi=fin(d.socialBase),fbi=fin(d.fundBase),fr=(fin(d.fundRate)||5)/100,frc=FUND_RATE_COMPANY/100;
 
-// ===== 修改点：当前界面的计算也用动态的 pmin =====
-var pmin = getPensionMin(currentMonth);
-var umin = getUnemployMin(currentMonth);
-var pen=0,med=0,une=0,fun=0,fco=0,ti=0;if(io){pen=clamp(sbi,pmin,PENSION_MAX)*RATE_PENSION;med=clamp(sbi,MEDICAL_MIN,MEDICAL_MAX)*RATE_MEDICAL;une=clamp(sbi,umin,UNEMPLOY_MAX)*RATE_UNEMPLOY;fun=fbi*fr;fco=fbi*frc;ti=pen+med+une+fun;}
+// ===== 当前界面的计算按「本月所在参数档」取上下限 =====
+var slims=socialLimitsFor(currentMonth);
+var pmin=slims.pensionMin,pmax=slims.pensionMax,mmin=slims.medicalMin,mmax=slims.medicalMax,umin=slims.unemployMin,umax=slims.unemployMax;
+var pen=0,med=0,une=0,fun=0,fco=0,ti=0;if(io){pen=clamp(sbi,pmin,pmax)*RATE_PENSION;med=clamp(sbi,mmin,mmax)*RATE_MEDICAL;une=clamp(sbi,umin,umax)*RATE_UNEMPLOY;fun=fbi*fr;fco=fbi*frc;ti=pen+med+une+fun;}
 var txi=calcMonthTaxFor(currentMonth),tax=txi.totalTax,wd=dataWithdraw(d),net=te-ti-tdd-tax,disp=net+wd;
 $('totalEarn').textContent=fmt(te);$('earnSub').textContent=bon>0?'含年终奖 '+fmtInt(bon):'';
 $('totalInsurance').textContent='-'+fmt(ti);$('insuranceSub').textContent=io?'':'本月未缴纳';
@@ -2042,16 +2404,16 @@ $('insuranceBreakdown').innerHTML=h;
 var sh=$('socialBase').parentNode.querySelector('.hint');
 if(sh){
   if(!io){
-    sh.textContent='养老基数范围 '+pmin+'–'+PENSION_MAX;
+    sh.textContent='养老基数范围 '+pmin+'–'+pmax;
     sh.style.color='';
   }else if(sbi>0&&sbi<pmin){
     sh.textContent='⚠ 低于养老下限 '+pmin+'，按 '+pmin+' 计算';
     sh.style.color='var(--orange)';
-  }else if(sbi>PENSION_MAX){
-    sh.textContent='⚠ 超过养老上限 '+PENSION_MAX+'，按 '+PENSION_MAX+' 计算';
+  }else if(sbi>pmax){
+    sh.textContent='⚠ 超过养老上限 '+pmax+'，按 '+pmax+' 计算';
     sh.style.color='var(--orange)';
   }else{
-    sh.textContent='养老基数范围 '+pmin+'–'+PENSION_MAX;
+    sh.textContent='养老基数范围 '+pmin+'–'+pmax;
     sh.style.color='';
   }
 }
@@ -2214,6 +2576,9 @@ function loadWeather(force){
 }
 
 /* ===== 备份 / 导入 ===== */
+var LAST_BACKUP_KEY='salary_calc_last_backup_v1';
+var BACKUP_REMIND_KEY='salary_calc_backup_remind_v1';
+
 function downloadFile(content,filename,mimeType){
 var blob=new Blob([content],{type:mimeType||'text/plain;charset=utf-8'});
 var url=URL.createObjectURL(blob);
@@ -2221,6 +2586,56 @@ var a=document.createElement('a');
 a.href=url;a.download=filename;
 document.body.appendChild(a);a.click();document.body.removeChild(a);
 setTimeout(function(){URL.revokeObjectURL(url);},1500);
+}
+
+/* ===== 备份兜底（复制文本 / 粘贴恢复 / 定期提醒）=====
+ * 为什么需要：iOS「添加到主屏幕」的 Web App 里 <a download> 行为不稳定，
+ * 分享面板也不一定弹出；而备份 JSON 只有几 KB，复制一段文本永远可行。
+ * 两条路径共用同一份 JSON，粘贴恢复走同一个 applyData，格式完全互通。 */
+function backupMonthCount(){
+  var n=0;
+  try{
+    var ks=(typeof AppStore!=='undefined'&&AppStore&&AppStore.keys)?(AppStore.keys()||[]):[];
+    for(var i=0;i<ks.length;i++){
+      var k=ks[i];
+      if(k&&k.indexOf(STORAGE_PREFIX)===0&&/^\d{4}-\d{2}$/.test(k.slice(STORAGE_PREFIX.length)))n++;
+    }
+  }catch(e){logErr('统计备份月份',e,false);}
+  return n;
+}
+function backupAgeDays(){
+  var t=0;
+  try{t=parseInt((typeof AppStore!=='undefined'&&AppStore)?(AppStore.getSync(LAST_BACKUP_KEY)||'0'):'0',10)||0;}catch(e){t=0;}
+  if(!t)return -1;
+  return Math.max(0,Math.floor((Date.now()-t)/86400000));
+}
+function markBackupDone(){
+  try{if(typeof AppStore!=='undefined'&&AppStore)AppStore.set(LAST_BACKUP_KEY,String(Date.now()));}catch(e){logErr('记录备份时间',e,false);}
+  updateBackupStatus();
+}
+function updateBackupStatus(){
+  var el=$('backupStatus');
+  if(!el)return;
+  var d=backupAgeDays(),n=backupMonthCount();
+  if(n<=0){el.innerHTML='还没有可备份的月份数据';return;}
+  if(d<0){el.innerHTML='上次备份：<b style="color:var(--orange);">还没有备份过</b>　·　已录入 <b>'+n+'</b> 个月';return;}
+  var txt=d===0?'今天':(d+' 天前');
+  var color=(d>=30)?'var(--orange)':'var(--green)';
+  el.innerHTML='上次备份：<b style="color:'+color+';">'+txt+'</b>　·　已录入 <b>'+n+'</b> 个月'+(d>=30?'　<span style="color:var(--orange);">该备份一次了</span>':'');
+}
+/* 启动后检查：超过 30 天没备份（或从没备份过）且至少有一个月数据，每 7 天最多提醒一次。 */
+function checkBackupReminder(){
+  try{
+    if(backupMonthCount()<1)return;
+    var d=backupAgeDays();
+    if(d>=0&&d<30)return;
+    var last=parseInt(AppStore.getSync(BACKUP_REMIND_KEY)||'0',10)||0;
+    if(Date.now()-last<7*86400000)return;
+    AppStore.set(BACKUP_REMIND_KEY,String(Date.now()));
+    setTimeout(function(){
+      showToast(d<0?'⚠️ 还没备份过，点「💾 备份」导出一次':'⚠️ 已 '+d+' 天没备份，点「💾 备份」导出一次','warn',3600);
+    },1800);
+  }catch(e){logErr('检查备份提醒',e,false);}
 }
 
 function exportBackup(){
@@ -2239,11 +2654,12 @@ function exportBackup(){
         var s=r.share;
         var summary=r.monthCount+' 月 · '+r.otCount+' 条加班 · '+r.wsCount+' 条考勤';
         if(r.settingsCount>0)summary+=' · '+r.settingsCount+' 项设置';
-        if(!s){ showToast('✓ 已导出 '+summary); return; }
+        if(!s){ markBackupDone(); showToast('✓ 已导出 '+summary); return; }
         if(!s.ok){
           showToast('导出失败：无法写入备份文件（'+(s.reason||'未知原因')+'）','danger');
           return;
         }
+        markBackupDone();
         /* Tell the user WHERE the file is. Saving it silently to an invisible
            cache directory is what made the export look broken. */
         if(s.location==='download'){
@@ -2260,8 +2676,102 @@ function exportBackup(){
     }
     done();
     if(!p){ showToast('导出失败','danger'); return; }
+    markBackupDone();
     showToast('✓ 已导出 '+p.monthCount+' 月 · '+p.otCount+' 条加班 · '+p.wsCount+' 条考勤');
   }catch(e){ exportBackup.__busy=false; showToast('导出失败','danger'); }
+}
+
+/* 把备份文本弹窗里的内容复制/恢复。两个按钮放在同一个弹窗里：
+   复制模式只读 + 复制按钮；粘贴模式可编辑 + 恢复按钮。 */
+function setBkStatus(msg,type){
+  var el=$('bkStatus');
+  if(!el)return;
+  el.textContent=msg||'';
+  el.className='bk-status'+(type?' '+type:'');
+}
+function showBackupModal(mode,text){
+  var m=$('bkModal');
+  if(!m)return;
+  var ta=$('bkText'),title=$('bkTitle'),copyBtn=$('bkCopy'),restoreBtn=$('bkRestore'),hint=$('bkHint');
+  if(title)title.textContent=mode==='copy'?'复制备份文本':'粘贴备份恢复';
+  if(ta){ta.value=text||'';ta.readOnly=(mode==='copy');}
+  if(copyBtn)copyBtn.style.display=(mode==='copy')?'block':'none';
+  if(restoreBtn)restoreBtn.style.display=(mode==='paste')?'block':'none';
+  if(hint)hint.textContent=(mode==='copy')
+    ?'长按文本框可全选复制；存到微信收藏、备忘录或发给自己都行。恢复时用「粘贴恢复」。'
+    :'把之前复制的整段备份文本粘贴到这里，点「恢复」会覆盖当前全部数据。';
+  setBkStatus('');
+  m.classList.add('show');
+  if(mode==='copy'&&ta){try{ta.focus();ta.select();}catch(e){}}
+  if(mode==='paste'&&ta){try{ta.focus();}catch(e){}}
+}
+function closeBackupModal(){
+  var m=$('bkModal');
+  if(m)m.classList.remove('show');
+}
+function copyBackupText(){
+  try{
+    if(typeof Backup==='undefined'||!Backup||typeof Backup.buildData!=='function'){showToast('备份模块未加载','danger');return;}
+    var r=Backup.buildData();
+    if(!r||!r.monthCount){showToast('还没有可备份的数据','warn');return;}
+    showBackupModal('copy',r.json);
+    markBackupDone();
+    var ta=$('bkText');
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(r.json).then(function(){
+        setBkStatus('✓ 已复制到剪贴板，找地方粘贴保存即可','ok');
+      },function(){
+        setBkStatus('剪贴板不可用：长按文本框全选 → 复制','warn');
+        if(ta){try{ta.focus();ta.select();}catch(e){}}
+      });
+    }else{
+      setBkStatus('长按文本框全选 → 复制','warn');
+    }
+  }catch(e){showToast('生成备份文本失败','danger');}
+}
+function openPasteBackup(){
+  showBackupModal('paste','');
+}
+function restoreFromText(){
+  var ta=$('bkText');
+  var txt=(ta&&ta.value)||'';
+  if(!txt.trim()){setBkStatus('请先粘贴备份文本','warn');return;}
+  var backup;
+  try{backup=JSON.parse(txt);}catch(e){setBkStatus('备份文本格式不正确（不是完整的 JSON）','warn');return;}
+  if(applyBackupObject(backup))closeBackupModal();
+  else setBkStatus('恢复失败：内容无法识别，或备份来自更新版本的 App','warn');
+}
+
+/* 应用一份已解析的备份对象（文件导入与粘贴恢复共用）。成功返回 true。 */
+function applyBackupObject(backup){
+  if(typeof Backup==='undefined' || !Backup){ showToast('备份模块未加载','danger'); return false; }
+  var info=Backup.applyData(backup);
+  if(!info || !info.ok){
+    if(info&&info.reason==='version-too-new'){showToast('备份来自更新版本的 App（v'+info.version+'），请先升级再导入','danger');}
+    else if(info&&info.reason==='empty'){showToast('备份里没有任何月份数据','danger');}
+    else {showToast('备份文件内容无法识别','danger');}
+    return false;
+  }
+  if(backup.current){ try{ if(/^\d{4}-(0[1-9]|1[0-2])$/.test(backup.current)) currentMonth=backup.current; }catch(e){logErr('应用备份月份',e,false);} }
+  /* 备份里带了社保参数就把内存里的副本重新读一遍：SOCIAL_PARAMS 是模块级对象，
+     只写 Preferences 不重读的话，界面上的费率还是导入前那一套。 */
+  if(info.settingsCount>0){
+    try{ if(typeof loadSocialParams==='function')loadSocialParams(); }catch(e){logErr('重载社保参数',e,false);}
+    try{ if(typeof syncSocialParamsUI==='function')syncSocialParamsUI(); }catch(e){logErr('刷新社保参数界面',e,false);}
+    try{ if(typeof loadFundCompany==='function')loadFundCompany(); }catch(e){logErr('重载单位公积金比例',e,false);}
+  }
+  loadMonth(currentMonth);
+  syncSliderLabels(); updateInsuranceDisabled(); updateMonthUI(); calc(); saveCurrentMonth();
+  if(typeof renderGrid==='function'){ renderGrid(); renderBanner(); updateDetailForSelected(); }
+  if(typeof syncOTFromCalendar==='function'){ syncOTFromCalendar(); }
+  if(typeof updateBackupStatus==='function')updateBackupStatus();
+  if(typeof refreshReconcileIfOpen==='function'){try{refreshReconcileIfOpen();}catch(e){}}
+  var msg='✓ 已导入 '+info.monthCount+' 月 · '+info.otCount+' 条加班 · '+info.wsCount+' 条考勤';
+  if(info.removedCount>0)msg+='　（已覆盖，清掉原有 '+info.removedCount+' 个月）';
+  if(info.settingsCount>0)msg+='　· 含 '+info.settingsCount+' 项设置';
+  else if(info.version<2)msg+='　（旧版备份，社保参数、换工作档案与公积金单位比例保持本机设置）';
+  showToast(msg,info.removedCount>0?'warn':'');
+  return true;
 }
 
 function importBackup(file){
@@ -2270,34 +2780,29 @@ reader.onload=function(e){
 var backup;
 try{ backup=JSON.parse(e.target.result); }
 catch(err){ showToast('文件格式不正确','danger'); return; }
-if(typeof Backup==='undefined' || !Backup){ showToast('备份模块未加载','danger'); return; }
-var info=Backup.applyData(backup);
-if(!info || !info.ok){
-  if(info&&info.reason==='version-too-new'){showToast('备份来自更新版本的 App（v'+info.version+'），请先升级再导入','danger');}
-  else if(info&&info.reason==='empty'){showToast('备份里没有任何月份数据','danger');}
-  else {showToast('备份文件内容无法识别','danger');}
-  return;
-}
-if(backup.current){ try{ if(/^\d{4}-(0[1-9]|1[0-2])$/.test(backup.current)) currentMonth=backup.current; }catch(e){logErr('应用备份月份',e,false);} }
-/* 备份里带了社保参数就把内存里的副本重新读一遍：SOCIAL_PARAMS 是模块级对象，
-   只写 Preferences 不重读的话，界面上的费率还是导入前那一套。 */
-if(info.settingsCount>0){
-  try{ if(typeof loadSocialParams==='function')loadSocialParams(); }catch(e){logErr('重载社保参数',e,false);}
-  try{ if(typeof syncSocialParamsUI==='function')syncSocialParamsUI(); }catch(e){logErr('刷新社保参数界面',e,false);}
-  try{ if(typeof loadFundCompany==='function')loadFundCompany(); }catch(e){logErr('重载单位公积金比例',e,false);}
-}
-loadMonth(currentMonth);
-syncSliderLabels(); updateInsuranceDisabled(); updateMonthUI(); calc(); saveCurrentMonth();
-if(typeof renderGrid==='function'){ renderGrid(); renderBanner(); updateDetailForSelected(); }
-if(typeof syncOTFromCalendar==='function'){ syncOTFromCalendar(); }
-var msg='✓ 已导入 '+info.monthCount+' 月 · '+info.otCount+' 条加班 · '+info.wsCount+' 条考勤';
-if(info.removedCount>0)msg+='　（已覆盖，清掉原有 '+info.removedCount+' 个月）';
-if(info.settingsCount>0)msg+='　· 含 '+info.settingsCount+' 项设置';
-else if(info.version<2)msg+='　（旧版备份，社保参数、换工作档案与公积金单位比例保持本机设置）';
-showToast(msg,info.removedCount>0?'warn':'');
+applyBackupObject(backup);
 };
 reader.onerror=function(){ showToast('读取文件失败','danger'); };
 reader.readAsText(file);
+}
+
+function bindBackupExtra(){
+  var b1=$('btnCopyBackup');if(b1)b1.addEventListener('click',copyBackupText);
+  var b2=$('btnPasteBackup');if(b2)b2.addEventListener('click',openPasteBackup);
+  var bc=$('bkCopy');
+  if(bc)bc.addEventListener('click',function(){
+    var ta=$('bkText');
+    if(!ta)return;
+    try{ta.focus();ta.select();}catch(e){}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(function(){setBkStatus('✓ 已复制到剪贴板','ok');},function(){setBkStatus('剪贴板不可用：长按文本框全选 → 复制','warn');});
+    }else setBkStatus('长按文本框全选 → 复制','warn');
+  });
+  var br=$('bkRestore');if(br)br.addEventListener('click',restoreFromText);
+  var bcl=$('bkClose');if(bcl)bcl.addEventListener('click',closeBackupModal);
+  var bm=$('bkModal');
+  if(bm)bm.addEventListener('click',function(e){if(e.target===bm)closeBackupModal();});
+  updateBackupStatus();
 }
 
 function exportCSV(){
@@ -2403,7 +2908,7 @@ if(savedYM){currentMonth=savedYM;}
 else{var v6YM=AppStore.getSync(LEGACY_V6_CUR);if(v6YM)currentMonth=v6YM;}
 if(!readMonthData(currentMonth)){var v6Raw=AppStore.getSync(LEGACY_V6_KEY+currentMonth);if(v6Raw){try{var d6=JSON.parse(v6Raw);if(d6&&typeof d6==='object')AppStore.set(storageKey(currentMonth),JSON.stringify(d6));}catch(e){logErr('迁移 v6 数据',e,false);}}}
 }catch(e){logErr('初始化当前月份',e,false);}
-loadSocialParams();loadPayPlans();syncPayStdUI();loadFundCompany();loadMonth(currentMonth);syncSliderLabels();updateInsuranceDisabled();updateMonthUI();calc();saveCurrentMonth();bindEvents();bindSocialParams();bindPayStd();bindPrivacy();
+initAppearance();loadSocialParams();loadPayPlans();syncPayStdUI();loadFundCompany();loadMonth(currentMonth);syncSliderLabels();updateInsuranceDisabled();updateMonthUI();calc();saveCurrentMonth();bindEvents();bindSocialParams();bindPayStd();bindPrivacy();renderPolicyInfo();bindBackupExtra();initReconcile();initShortcuts();checkBackupReminder();
 ['btnCalcMeal','btnCalcPerf'].forEach(function(id){var b=$(id);if(b)b.addEventListener('click',function(){fillMealPerf(id==='btnCalcPerf'?'perf':'meal');});});renderGrid();renderBanner();updateDetailForSelected();setTimeout(function(){setCalendarMonth(currentMonth);},50);initLock();loadWeather(false);
 }
 
@@ -2584,15 +3089,17 @@ function monthInputs(year){
 /* 把页面「⚙️ 社保参数设置」里的当前值拍成 Finance 认识的形状。
    必须每次调用时现取 —— 用户改了费率后立刻重算年报，不能吃缓存。 */
 function financeSocialParams(){
+  var lim=socialLimitsFor(currentMonth);
   return {
     pension:RATE_PENSION, medical:RATE_MEDICAL, unemploy:RATE_UNEMPLOY,
-    pensionMin:getPensionMin(currentMonth), pensionMax:PENSION_MAX,
-    medicalMin:MEDICAL_MIN, medicalMax:MEDICAL_MAX,
-    unemployMin:UNEMPLOY_MIN, unemployMax:UNEMPLOY_MAX,
-    unemployMinNew:UNEMPLOY_MIN_NEW, unemployNewDate:UNEMPLOY_NEW_DATE
+    pensionMin:lim.pensionMin, pensionMax:lim.pensionMax,
+    medicalMin:lim.medicalMin, medicalMax:lim.medicalMax,
+    unemployMin:lim.unemployMin, unemployMax:lim.unemployMax,
+    unemployMinNew:UNEMPLOY_MIN_NEW, unemployNewDate:UNEMPLOY_NEW_DATE,
+    tiers:cloneTiers(SOCIAL_PARAMS.tiers)
   };
 }
-/* 年报表逐月重算时用：按月份的养老下限（2026-10 前后不同）。 */
+/* 年报表逐月重算时用：按月份的养老下限（按参数档表取）。 */
 function financePensionMinFor(year,month){
   return getPensionMin(year+'-'+pad2(month));
 }
@@ -2979,6 +3486,275 @@ return {
   setDedItems:setDedItems
 };
 })();
+/* ===== 外观：深色模式 + 字号调节 =====
+ * 偏好存 AppStore（UI_PREFS_KEY），跟着备份一起迁移。
+ * 主题三档：auto（跟随系统）/ light / dark；字号 85%–130%，默认 100%。
+ * 字号用 CSS zoom 作用在 <html> 上：安卓 WebView（Chromium）完整支持；
+ * 旧版 Safari 若忽略 zoom，只是字号设置不生效，不影响其它功能。 */
+var UI_PREFS_KEY='salary_calc_ui_prefs_v1';
+var UI_DEFAULT_PREFS={theme:'auto',fontScale:100};
+var UI_PREFS={theme:'auto',fontScale:100};
+var uiThemeMedia=null;
+function loadUiPrefs(){
+  var o={theme:'auto',fontScale:100};
+  try{
+    var raw=(typeof AppStore!=='undefined'&&AppStore)?AppStore.getSync(UI_PREFS_KEY):null;
+    if(raw){
+      var s=JSON.parse(raw);
+      if(s&&typeof s==='object'){
+        if(s.theme==='auto'||s.theme==='light'||s.theme==='dark')o.theme=s.theme;
+        var f=parseFloat(s.fontScale);
+        if(isFinite(f)&&f>=85&&f<=130)o.fontScale=Math.round(f/5)*5;
+      }
+    }
+  }catch(e){logErr('读取外观设置',e,false);}
+  UI_PREFS=o;
+}
+function saveUiPrefs(){
+  try{if(typeof AppStore!=='undefined'&&AppStore)AppStore.set(UI_PREFS_KEY,JSON.stringify(UI_PREFS));}catch(e){logErr('保存外观设置',e,true);}
+}
+function uiPrefersDark(){
+  if(UI_PREFS.theme==='dark')return true;
+  if(UI_PREFS.theme==='light')return false;
+  try{return !!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);}catch(e){return false;}
+}
+function applyUiPrefs(){
+  var dark=uiPrefersDark();
+  try{document.documentElement.setAttribute('data-theme',dark?'dark':'light');}catch(e){}
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',dark?'#0f1218':'#2f6fed');
+  var scale=Math.max(85,Math.min(130,UI_PREFS.fontScale||100))/100;
+  try{
+    var root=document.documentElement;
+    if(scale===1)root.style.zoom='';else root.style.zoom=String(scale);
+  }catch(e){}
+  try{
+    if(typeof AppBridge!=='undefined'&&AppBridge&&typeof AppBridge.applyThemeChrome==='function')AppBridge.applyThemeChrome(dark);
+  }catch(e){}
+  syncAppearanceUI();
+}
+function syncAppearanceUI(){
+  var sel=$('uiTheme');
+  if(sel&&document.activeElement!==sel)sel.value=UI_PREFS.theme;
+  var rng=$('uiFont');
+  if(rng&&document.activeElement!==rng)rng.value=UI_PREFS.fontScale;
+  var lab=$('uiFontVal');
+  if(lab)lab.textContent=UI_PREFS.fontScale+'%';
+}
+function initAppearance(){
+  loadUiPrefs();
+  applyUiPrefs();
+  var sel=$('uiTheme');
+  if(sel){
+    sel.addEventListener('change',function(){
+      var v=this.value;
+      if(v!=='auto'&&v!=='light'&&v!=='dark')return;
+      UI_PREFS.theme=v;saveUiPrefs();applyUiPrefs();
+    });
+  }
+  var rng=$('uiFont');
+  if(rng){
+    rng.addEventListener('input',function(){
+      var v=parseFloat(this.value);
+      if(!isFinite(v))return;
+      UI_PREFS.fontScale=Math.round(Math.max(85,Math.min(130,v))/5)*5;
+      var lab=$('uiFontVal');if(lab)lab.textContent=UI_PREFS.fontScale+'%';
+      applyUiPrefs();
+    });
+    rng.addEventListener('change',function(){saveUiPrefs();});
+  }
+  try{
+    if(window.matchMedia){
+      uiThemeMedia=window.matchMedia('(prefers-color-scheme: dark)');
+      var onChange=function(){if(UI_PREFS.theme==='auto')applyUiPrefs();};
+      if(uiThemeMedia.addEventListener)uiThemeMedia.addEventListener('change',onChange);
+      else if(uiThemeMedia.addListener)uiThemeMedia.addListener(onChange);
+    }
+  }catch(e){}
+}
+/* ===== 工资条对账工具 =====
+ * 为什么做：以前每月要拿工资条手工反推口径（比如 3040.93 那笔未全勤扣款）。
+ * 现在把工资条上的 5 个数字填进来，直接和本应用当前月的计算结果逐项比差，
+ * 差在哪一项、可能是什么原因，一眼能看到；同时检查工资条自身是否平账。 */
+var RECONCILE_KEY='salary_calc_reconcile_v1';
+var RECONCILE_FIELDS=[
+  ['rcGross','income','应发工资'],
+  ['rcInsurance','insurance','五险一金（个人）'],
+  ['rcTax','tax','个税合计'],
+  ['rcDeduct','deductions','其他扣款'],
+  ['rcNet','net','工资卡实发']
+];
+function currentMonthFigures(){
+  var d=readMonthData(currentMonth)||{};
+  var inc=dataIncome(d),ins=dataInsurance(d,currentMonth),ded=dataDeductions(d),wd=dataWithdraw(d);
+  var txi=calcMonthTaxFor(currentMonth),tax=txi.totalTax;
+  var net=inc-ins-ded-tax;
+  return {income:inc,insurance:ins,tax:tax,deductions:ded,net:net,withdraw:wd,disposable:net+wd,bonus:dataBonus(d)};
+}
+function saveReconcileInputs(){
+  var o={};
+  RECONCILE_FIELDS.forEach(function(f){var el=$(f[0]);if(el&&el.value!=='')o[f[1]]=el.value;});
+  try{if(typeof AppStore!=='undefined'&&AppStore)AppStore.set(RECONCILE_KEY,JSON.stringify(o));}catch(e){logErr('保存对账输入',e,false);}
+}
+function loadReconcileInputs(){
+  try{
+    var raw=(typeof AppStore!=='undefined'&&AppStore)?AppStore.getSync(RECONCILE_KEY):null;
+    if(!raw)return;
+    var o=JSON.parse(raw);
+    RECONCILE_FIELDS.forEach(function(f){var el=$(f[0]);if(el&&o&&o[f[1]]!==undefined)el.value=o[f[1]];});
+  }catch(e){logErr('读取对账输入',e,false);}
+}
+function fillReconcileFromApp(){
+  var cur=currentMonthFigures();
+  RECONCILE_FIELDS.forEach(function(f){
+    var el=$(f[0]);
+    if(el)el.value=cur[f[1]].toFixed(2);
+  });
+  saveReconcileInputs();
+  showToast('已带入本应用 '+formatYM(currentMonth)+' 的计算结果','gold');
+}
+function clearReconcileInputs(){
+  RECONCILE_FIELDS.forEach(function(f){var el=$(f[0]);if(el)el.value='';});
+  var box=$('rcResult');if(box)box.innerHTML='';
+  saveReconcileInputs();
+}
+function runReconcile(){
+  var box=$('rcResult');
+  if(!box)return;
+  var cur=currentMonthFigures();
+  var slip={},any=false;
+  RECONCILE_FIELDS.forEach(function(f){
+    var el=$(f[0]);
+    if(!el)return;
+    var raw=String(el.value||'').trim();
+    if(raw==='')return;
+    var v=parseFloat(raw);
+    if(!isFinite(v))return;
+    slip[f[1]]=v;any=true;
+  });
+  if(!any){showToast('先填工资条上的数字，或点「带入本应用」','warn');return;}
+  saveReconcileInputs();
+  var rows='',bad=0,checked=0;
+  RECONCILE_FIELDS.forEach(function(f){
+    var key=f[1];
+    if(slip[key]===undefined)return;
+    checked++;
+    var diff=slip[key]-cur[key];
+    var same=Math.abs(diff)<0.005;
+    if(!same)bad++;
+    var diffTxt=same?'—':((diff>0?'+':'')+fmt(diff));
+    rows+='<tr><td>'+f[2]+'</td><td>'+fmt(slip[key])+'</td><td>'+fmt(cur[key])+'</td>'
+      +'<td class="'+(same?'rc-ok':'rc-bad')+'">'+diffTxt+'</td>'
+      +'<td class="'+(same?'rc-ok':'rc-bad')+'">'+(same?'✓ 一致':'✗ 差 '+fmt(Math.abs(diff)))+'</td></tr>';
+  });
+  var hints='';
+  function addHint(cond,txt){if(cond)hints+='<li>'+txt+'</li>';}
+  addHint(slip.income!==undefined&&Math.abs(slip.income-cur.income)>=0.005,'<b>应发</b>对不上：核对底薪、绩效、餐补、住宿补贴是否与工资条一致；加班小时是否已从日历同步；未全勤时看「未全勤扣款」是否按工资条口径。');
+  addHint(slip.insurance!==undefined&&Math.abs(slip.insurance-cur.insurance)>=0.005,'<b>五险一金</b>对不上：核对社保/公积金缴费基数、公积金个人比例，以及「社保参数设置」里当月所在参数档（上下限/费率）。');
+  addHint(slip.tax!==undefined&&Math.abs(slip.tax-cur.tax)>=0.005,'<b>个税</b>对不上：核对年终奖是否单独计税、入职月份（累计预扣起算）、专项附加扣除是否已在工资里抵扣。');
+  addHint(slip.deduct!==undefined&&Math.abs(slip.deductions-cur.deductions)>=0.005,'<b>其他扣款</b>对不上：看未全勤扣款、事假/病假天数与病假扣款比例。');
+  addHint(slip.net!==undefined&&Math.abs(slip.net-cur.net)>=0.005&&bad===1,'<b>实发</b>对不上但其它项都对得上：检查工资条是否还有未录入的项（补扣、借款、餐费等）。');
+  /* 工资条自身勾稽：应发 − 五险一金 − 个税 − 其他扣款 是否等于实发 */
+  if(slip.income!==undefined&&slip.insurance!==undefined&&slip.tax!==undefined&&slip.deduct!==undefined&&slip.net!==undefined){
+    var calcNet=slip.income-slip.insurance-slip.tax-slip.deduct;
+    var selfDiff=calcNet-slip.net;
+    if(Math.abs(selfDiff)>=0.005){
+      hints+='<li>⚠️ <b>工资条自身不平</b>：应发 − 五险一金 − 个税 − 其他扣款 = '+fmt(calcNet)+'，与实发 '+fmt(slip.net)+' 差 '+fmt(selfDiff)+'。工资条里可能还有未列出的加项或扣项。</li>';
+    }
+  }
+  var head='';
+  if(bad===0)head='<div class="rc-verdict rc-ok">✅ 对账通过：'+checked+' 项全部一致，'+formatYM(currentMonth)+' 的口径对得上。</div>';
+  else head='<div class="rc-verdict rc-bad">❌ '+checked+' 项里有 '+bad+' 项不一致，差额见下表。</div>';
+  box.innerHTML=head
+    +'<table class="rc-table"><thead><tr><th>项目</th><th>工资条</th><th>本应用</th><th>差额</th><th>结果</th></tr></thead><tbody>'+rows+'</tbody></table>'
+    +(hints?'<ul class="rc-hints">'+hints+'</ul>':'');
+}
+function refreshReconcileIfOpen(){
+  var box=$('rcResult');
+  if(!box||!box.innerHTML)return;
+  var any=false;
+  RECONCILE_FIELDS.forEach(function(f){var el=$(f[0]);if(el&&String(el.value||'').trim()!=='')any=true;});
+  if(any)runReconcile();
+}
+function initReconcile(){
+  loadReconcileInputs();
+  var bf=$('rcFill');if(bf)bf.addEventListener('click',fillReconcileFromApp);
+  var br=$('rcRun');if(br)br.addEventListener('click',runReconcile);
+  var bc=$('rcClear');if(bc)bc.addEventListener('click',clearReconcileInputs);
+  RECONCILE_FIELDS.forEach(function(f){
+    var el=$(f[0]);
+    if(el)el.addEventListener('change',saveReconcileInputs);
+  });
+}
+/* ===== 桌面长按快捷方式（Android 原生壳）=====
+ * shortcuts.xml 里定义了三个快捷方式，MainActivity 把 action 记下来，
+ * 原生 Shortcut 插件通过 AppBridge.getShortcutAction() 交给这里：
+ *   OT    → 打开日历并弹出今天「记加班」
+ *   LEAVE → 打开日历并弹出今天的工作状态菜单（事假/病假/年假）
+ *   YEAR  → 直接打开年度汇总
+ * 网页版没有快捷方式，getShortcutAction 恒为 null。 */
+function scrollCalIntoView(){
+  try{
+    var cal=$('otCalGrid');
+    if(cal&&cal.scrollIntoView)cal.scrollIntoView({block:'center'});
+  }catch(e){}
+}
+function handleShortcutAction(action){
+  if(!action)return;
+  if(action==='YEAR'){
+    var y=$('btnYear');
+    if(y)y.click();
+    return;
+  }
+  if(action!=='OT'&&action!=='LEAVE')return;
+  var today=new Date();
+  setCalendarMonth(currentMonth);
+  calState.selectedDate=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  if(action==='LEAVE'){
+    /* 切到日历，滚动到今天并打开状态菜单让用户选事假/病假/年假 */
+    resetSelectedForView();
+    calState.selectedDate=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    renderGrid();renderBanner();updateDetailForSelected();
+    scrollCalIntoView();
+    var badge=$('otCalBanner')?$('otCalBanner').querySelector('.work-badge'):null;
+    if(badge)showMenu(badge);
+    showToast('选择今天的工作状态（事假 / 病假 / 年假）','',2600);
+    return;
+  }
+  /* OT：必须今天处于「上班」状态才能记加班（周末/节假日先标记为上班） */
+  resetSelectedForView();
+  calState.selectedDate=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  renderGrid();renderBanner();updateDetailForSelected();
+  var info=getRateInfo(calState.selectedDate);
+  if(getWorkStatus(calState.selectedDate,info.rate)!=='work'){
+    scrollCalIntoView();
+    showToast('今天默认不是工作日：先双击日历里今天改成「💼 上班」，再长按快捷方式记加班','warn',4200);
+    return;
+  }
+  var cell=$('otCalGrid').querySelector('.cal-cell.selected')||$('otCalGrid').querySelector('.cal-cell.today');
+  if(cell){
+    scrollCalIntoView();
+    showOTPanel(cell,calState.selectedDate);
+  }
+}
+try{window.__salaryShortcut=handleShortcutAction;}catch(e){}
+function initShortcuts(){
+  function poll(){
+    try{
+      if(typeof AppBridge!=='undefined'&&AppBridge&&typeof AppBridge.getShortcutAction==='function'){
+        var p=AppBridge.getShortcutAction();
+        if(p&&typeof p.then==='function'){
+          p.then(function(r){
+            var a=r&&r.action;
+            if(a)setTimeout(function(){try{handleShortcutAction(a);}catch(e){logErr('处理快捷方式',e,false);}},700);
+          }).catch(function(){});
+        }
+      }
+    }catch(e){}
+  }
+  setTimeout(poll,1200);
+  try{ if(typeof AppBridge!=='undefined'&&AppBridge&&AppBridge.onResume)AppBridge.onResume(poll); }catch(e){}
+}
 
 (async function(){
   function start(){
@@ -2986,6 +3762,7 @@ return {
       try{ await AppStore.preload(); }catch(e){logErr('加载本地存储',e,true);}
       try{ if(typeof AppBridge!=='undefined' && AppBridge){ AppBridge.initStatusBar(); AppBridge.initKeyboard(); } }catch(e){logErr('初始化状态栏/键盘',e,false);}
       try{ init(); }catch(e){logErr('初始化界面',e,true);}
+      try{ if(typeof AppUpdater!=='undefined' && AppUpdater && typeof AppUpdater.init==='function') AppUpdater.init(); }catch(e){logErr('启动更新检查',e,false);}
       try{ if(typeof AppBridge!=='undefined' && AppBridge) AppBridge.hideSplash(); }catch(e){logErr('收起启动图',e,false);}
       try{ if(typeof Lifecycle!=='undefined' && Lifecycle) Lifecycle.init(); }catch(e){logErr('启动生命周期回调',e,false);}
     })();
