@@ -1,13 +1,13 @@
 {
-  "versionCode": 106,
-  "versionName": "1.0.6",
-  "publishedAt": "2026-12-30T09:44:37Z",
-  "size": 2033515,
-  "sha256": "64b0fc723dd8f437db70e5c494907a773eb62e7143319e1788034c7cf6e02e82",
-  "notes": "- 修复天气卡片下方「感冒 / 防晒 / 过敏 / 穿衣」四个标签换行后右侧留白：改为 2×2 等宽排布\n- 指纹解锁升级为指纹 / 人脸解锁：新原生 Biometric 插件允许系统调起人脸识别（原来只认强生物特征，国产机人脸用不了）；锁屏文案与失败提示同步改为「指纹/面容」",
+  "versionCode": 107,
+  "versionName": "1.0.7",
+  "publishedAt": "2026-12-30T10:44:51Z",
+  "size": 2038414,
+  "sha256": "76a91c4a81569715fd9f9502cc850ee2a8b1a97686cd8a7b5f04e67887b0ed29",
+  "notes": "- 新增「💡 功能许愿」：设置面板里点「我想加功能」，勾选希望添加的功能或写下自己的想法，一键提交给开发者（App 和网页版都有）\n- 提交失败时会保留已填内容，可点「复制内容」直接发给开发者",
   "apkUrls": [
-    "https://wf6604.github.io/salary-web/app/Salary-1.0.6.apk",
-    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.6.apk",
-    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.6.apk"
+    "https://wf6604.github.io/salary-web/app/Salary-1.0.7.apk",
+    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.7.apk",
+    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.7.apk"
   ]
 }
