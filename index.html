@@ -4153,7 +4153,7 @@ function initShortcuts(){
   setTimeout(poll,1200);
   try{ if(typeof AppBridge!=='undefined'&&AppBridge&&AppBridge.onResume)AppBridge.onResume(poll); }catch(e){}
 }
-/* ===== 功能许愿（App + 网页版共用）=====
+/* ===== 功能许愿（App + iOS 版共用）=====
  * 设置里的「💡 我想加功能」按钮弹出弹窗：勾选候选功能 / 写下想法 →「提交给开发者」。
  * 提交走 ntfy 公共实例的匿名 topic（免服务器、免注册）：POST <server>/<topic>。
  *   - ntfy.sh 会拦截来自浏览器页面的 POST（403），所以默认先走 ntfy.envs.net；
@@ -4292,7 +4292,7 @@ function wishOriginLabel(){
     var el=$('updVersion');
     if(el){var t=(el.textContent||'').trim();if(t&&t.indexOf('当前版本')<0)ver=' '+t;}
   }catch(e){}
-  return (native?'安卓 App':'网页版')+ver;
+  return (native?'安卓 App':'iOS 版')+ver;
 }
 
 function formatWishTime(d){
@@ -4445,7 +4445,7 @@ function initWish(){
   });
   setTimeout(loadWishConfig,2500);
 }
-/* ===== 反馈 Bug（App + 网页版共用）=====
+/* ===== 反馈 Bug（App + iOS 版共用）=====
  * 设置里的「🐞 反馈 Bug」按钮弹出弹窗：填写问题描述（可选联系方式），
  * 点「发送邮件」用系统邮件应用打开 mailto:867569623@qq.com，并把描述、
  * 版本、系统信息自动填进邮件正文；点「复制内容」则把同样的文字复制到剪贴板，
@@ -4468,7 +4468,7 @@ function bugVersionLabel(){
       if(el){var t=(el.textContent||'').trim();if(t&&t.indexOf('当前版本')<0)ver=t;}
     }catch(e){}
   }
-  return (bugIsNative()?'安卓 App':'网页版')+(ver?' '+ver:'');
+  return (bugIsNative()?'安卓 App':'iOS 版')+(ver?' '+ver:'');
 }
 
 function formatBugTime(d){
