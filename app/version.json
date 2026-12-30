@@ -1,13 +1,13 @@
 {
-  "versionCode": 105,
-  "versionName": "1.0.5",
-  "publishedAt": "2026-12-30T09:14:19Z",
-  "size": 2031746,
-  "sha256": "b4a6f65cca79fc6b0cc216c8c047dcd3c874e12cf0777803f6e5643365f8c574",
-  "notes": "- 备份兜底：设置里新增「复制备份文本」「粘贴恢复」，不依赖文件下载也能备份；超过 30 天未备份会提醒\n- 更新弹窗优化：下载时显示进度百分比与大小，某个下载源失败会自动换下一个源重试并提示\n- 外观：新增深色模式（跟随系统 / 浅色 / 深色）与字号调节（85%–130%）\n- 社保参数升级为「参数档」：上下限按生效月份取档，2027-07 基数调整只需加一行；内置深圳 / 上海 / 北京预设\n- 假期表：按国务院 2026-11-05 通知补全 2027 年放假与 5 个补班日（1/31、2/14、5/8、9/26、10/9）\n- 新增「工资条对账」：录入工资条 5 项数字，自动比对差额并给出排查方向\n- 年终奖政策提醒：单独计税执行至 2027-12-31，2028 年起自动并入综合所得\n- 长按桌面图标快捷方式：记加班 / 记请假 / 年度汇总",
+  "versionCode": 106,
+  "versionName": "1.0.6",
+  "publishedAt": "2026-12-30T09:44:37Z",
+  "size": 2033515,
+  "sha256": "64b0fc723dd8f437db70e5c494907a773eb62e7143319e1788034c7cf6e02e82",
+  "notes": "- 修复天气卡片下方「感冒 / 防晒 / 过敏 / 穿衣」四个标签换行后右侧留白：改为 2×2 等宽排布\n- 指纹解锁升级为指纹 / 人脸解锁：新原生 Biometric 插件允许系统调起人脸识别（原来只认强生物特征，国产机人脸用不了）；锁屏文案与失败提示同步改为「指纹/面容」",
   "apkUrls": [
-    "https://wf6604.github.io/salary-web/app/Salary-1.0.5.apk",
-    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.5.apk",
-    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.5.apk"
+    "https://wf6604.github.io/salary-web/app/Salary-1.0.6.apk",
+    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.6.apk",
+    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.6.apk"
   ]
 }
