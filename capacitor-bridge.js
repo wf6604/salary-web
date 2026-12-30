@@ -1769,6 +1769,17 @@
   function markActive() {
     appActive = true;
   }
+  function getOwnBiometric() {
+    try {
+      const reg = Capacitor.Plugins;
+      const p = reg && reg.Biometric;
+      if (p && typeof p.verifyIdentity === "function" && typeof p.isAvailable === "function") {
+        return p;
+      }
+    } catch (e) {
+    }
+    return null;
+  }
   function classifyBiometricError(err) {
     const anyErr = err;
     const rawCode = anyErr && anyErr.code !== void 0 ? Number(anyErr.code) : NaN;
@@ -1819,6 +1830,15 @@
     async isBiometricAvailable() {
       if (!isNative()) {
         return false;
+      }
+      const own = getOwnBiometric();
+      if (own) {
+        try {
+          const res = await own.isAvailable();
+          return !!(res && res.isAvailable);
+        } catch (e) {
+          return false;
+        }
       }
       try {
         const res = await NativeBiometric.isAvailable();
@@ -1967,16 +1987,22 @@
       if (!isNative()) {
         return { ok: false, reason: "unavailable" };
       }
+      const opts = {
+        reason: reason || "\u89E3\u9501\u85AA\u8D44\u8BA1\u7B97\u5668",
+        title: "\u89E3\u9501\u85AA\u8D44\u8BA1\u7B97\u5668",
+        subtitle: "\u8BF7\u9A8C\u8BC1\u6307\u7EB9\u6216\u4EBA\u8138",
+        description: "\u9A8C\u8BC1\u901A\u8FC7\u540E\u76F4\u63A5\u8FDB\u5165\uFF0C\u4E5F\u53EF\u4EE5\u6539\u7528\u5BC6\u7801",
+        negativeButtonText: "\u6539\u7528\u5BC6\u7801",
+        useFallback: false,
+        maxAttempts: 3
+      };
       try {
-        await NativeBiometric.verifyIdentity({
-          reason: reason || "\u89E3\u9501\u85AA\u8D44\u8BA1\u7B97\u5668",
-          title: "\u89E3\u9501\u85AA\u8D44\u8BA1\u7B97\u5668",
-          subtitle: "\u8BF7\u9A8C\u8BC1\u6307\u7EB9",
-          description: "\u9A8C\u8BC1\u901A\u8FC7\u540E\u76F4\u63A5\u8FDB\u5165\uFF0C\u4E5F\u53EF\u4EE5\u6539\u7528\u5BC6\u7801",
-          negativeButtonText: "\u6539\u7528\u5BC6\u7801",
-          useFallback: false,
-          maxAttempts: 3
-        });
+        const own = getOwnBiometric();
+        if (own) {
+          await own.verifyIdentity(opts);
+        } else {
+          await NativeBiometric.verifyIdentity(opts);
+        }
         markActive();
         return { ok: true };
       } catch (err) {
@@ -2704,25 +2730,25 @@
         return;
       }
       const reason = res.reason || "unknown";
-      let msg = "\u6307\u7EB9\u9A8C\u8BC1\u672A\u901A\u8FC7\uFF0C\u8BF7\u6539\u7528\u5BC6\u7801";
+      let msg = "\u6307\u7EB9/\u9762\u5BB9\u9A8C\u8BC1\u672A\u901A\u8FC7\uFF0C\u8BF7\u6539\u7528\u5BC6\u7801";
       switch (reason) {
         case "cancelled":
-          msg = "\u5DF2\u53D6\u6D88\u6307\u7EB9\u9A8C\u8BC1\uFF0C\u8BF7\u8F93\u5165\u5BC6\u7801";
+          msg = "\u5DF2\u53D6\u6D88\u6307\u7EB9/\u9762\u5BB9\u9A8C\u8BC1\uFF0C\u8BF7\u8F93\u5165\u5BC6\u7801";
           break;
         case "lockout":
-          msg = "\u6307\u7EB9\u5C1D\u8BD5\u6B21\u6570\u8FC7\u591A\uFF0C\u6682\u65F6\u9501\u5B9A\uFF1B\u8BF7\u5148\u7528\u5BC6\u7801\u89E3\u9501";
+          msg = "\u6307\u7EB9/\u9762\u5BB9\u5C1D\u8BD5\u6B21\u6570\u8FC7\u591A\uFF0C\u6682\u65F6\u9501\u5B9A\uFF1B\u8BF7\u5148\u7528\u5BC6\u7801\u89E3\u9501";
           break;
         case "not_enrolled":
-          msg = "\u672C\u673A\u5C1A\u672A\u5F55\u5165\u6307\u7EB9\uFF0C\u8BF7\u5148\u7528\u5BC6\u7801\u89E3\u9501";
+          msg = "\u672C\u673A\u5C1A\u672A\u5F55\u5165\u6307\u7EB9\u6216\u9762\u5BB9\uFF0C\u8BF7\u5148\u7528\u5BC6\u7801\u89E3\u9501";
           break;
         case "unavailable":
-          msg = "\u672C\u673A\u6307\u7EB9\u4E0D\u53EF\u7528\uFF0C\u8BF7\u8F93\u5165\u5BC6\u7801";
+          msg = "\u672C\u673A\u6307\u7EB9/\u9762\u5BB9\u4E0D\u53EF\u7528\uFF0C\u8BF7\u8F93\u5165\u5BC6\u7801";
           break;
         case "no_device_credential":
-          msg = "\u672C\u673A\u672A\u8BBE\u7F6E\u9501\u5C4F\u5BC6\u7801\uFF0C\u65E0\u6CD5\u4F7F\u7528\u6307\u7EB9\uFF1B\u8BF7\u7528\u5E94\u7528\u5BC6\u7801\u89E3\u9501";
+          msg = "\u672C\u673A\u672A\u8BBE\u7F6E\u9501\u5C4F\u5BC6\u7801\uFF0C\u65E0\u6CD5\u4F7F\u7528\u6307\u7EB9/\u9762\u5BB9\uFF1B\u8BF7\u7528\u5E94\u7528\u5BC6\u7801\u89E3\u9501";
           break;
         case "failed":
-          msg = "\u6307\u7EB9\u4E0D\u5339\u914D\uFF0C\u8BF7\u91CD\u8BD5\u6216\u8F93\u5165\u5BC6\u7801";
+          msg = "\u6307\u7EB9/\u9762\u5BB9\u4E0D\u5339\u914D\uFF0C\u8BF7\u91CD\u8BD5\u6216\u8F93\u5165\u5BC6\u7801";
           break;
         default:
           break;
@@ -2741,7 +2767,7 @@
       }
     }).catch(() => {
       if (le) {
-        le.textContent = "\u6307\u7EB9\u9A8C\u8BC1\u51FA\u9519\uFF0C\u8BF7\u6539\u7528\u5BC6\u7801";
+        le.textContent = "\u6307\u7EB9/\u9762\u5BB9\u9A8C\u8BC1\u51FA\u9519\uFF0C\u8BF7\u6539\u7528\u5BC6\u7801";
         le.style.display = "block";
       }
       if (li) {
@@ -2843,7 +2869,7 @@
                 return;
               }
               const toast2 = document.createElement("div");
-              toast2.textContent = "\u{1F446} \u4E0B\u6B21\u53EF\u7528\u6307\u7EB9\u89E3\u9501";
+              toast2.textContent = "\u{1F446} \u4E0B\u6B21\u53EF\u7528\u6307\u7EB9/\u9762\u5BB9\u89E3\u9501";
               toast2.style.cssText = "position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(28,32,40,.92);color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:99999;box-shadow:0 4px 16px rgba(0,0,0,.24);pointer-events:none;opacity:0;transition:opacity .2s";
               document.body.appendChild(toast2);
               requestAnimationFrame(() => {
