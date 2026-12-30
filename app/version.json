@@ -1,13 +1,13 @@
 {
-  "versionCode": 112,
-  "versionName": "1.0.12",
-  "publishedAt": "2026-12-30T14:45:51Z",
-  "size": 2053802,
-  "sha256": "c9b4c75231ddd189888d2228ef2e8679e95c1acc1e3124b60d21e74c7af87f31",
-  "notes": "- 应用内更新：下载时显示实时下载速度（KB/s、MB/s），并新增「换源 → 源X」按钮，下载中可随时手动切到下一个下载源（需升级到含新原生插件的版本后生效）\n- 城市预设新增热门城市（下拉「热门城市」分组）：广州、杭州、成都、南京、苏州、武汉、重庆、西安、天津，按 2026 年度公布的缴费基数上下限与个人费率预置（参考值，固定金额的大额医疗等未含，以当地最新公布为准）\n- 社保参数设置：「深圳（一档）」改名为「深圳」（标题、五险明细里的「一档」一并去掉）\n- 城市预设选「自定义」后可填写自定义名称（如「广州」），标题同步显示「五险一金（广州 · 个人）」，刷新后保留\n- 工资条对账新增「按工资条校准」：① 填每月专项附加扣除（工资条上按月抵扣的金额），进入累计预扣，当月和以后每月自动生效；② 填五险一金明细（养老/医疗/失业/公积金个人部分）可反推缴费基数并写入本月，下月沿用；③ 个税仍有差额时记为「本月一次性校正」（仅当月生效，下月自动按新口径算，可一键清除）；校准数据随备份保存",
+  "versionCode": 113,
+  "versionName": "1.0.13",
+  "publishedAt": "2026-12-30T15:25:37Z",
+  "size": 2054824,
+  "sha256": "31ff28181828cb4d84d1e2969fb4c7df2b170d8d25715048b8bb84e66ac1be5c",
+  "notes": "- 修复应用内更新可能重复装上旧版本的问题：更新包改为按安装包哈希独立命名（不再固定叫 `salary-update.apk`），拉起系统安装器时清掉旧的安装器任务，避免系统复用上一次（1.0.11）的安装界面和旧包\n- 拉起安装器前新增版本校验：安装包内部的 versionCode / versionName 必须与更新清单一致，不一致直接拦截并提示「安装包版本与更新清单不一致」，不再把错版本交给系统安装\n- 每次下载前自动清理缓存目录里以前留下的旧更新包",
   "apkUrls": [
-    "https://wf6604.github.io/salary-web/app/Salary-1.0.12.apk",
-    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.12.apk",
-    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.12.apk"
+    "https://wf6604.github.io/salary-web/app/Salary-1.0.13.apk",
+    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.13.apk",
+    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.13.apk"
   ]
 }
