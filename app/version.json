@@ -1,13 +1,13 @@
 {
-  "versionCode": 110,
-  "versionName": "1.0.10",
-  "publishedAt": "2026-12-30T13:14:03Z",
-  "size": 2047239,
-  "sha256": "821495235acdf1b3ecd4506cd31d9337c604eee9b1423a9140c1a4bbd1126cfe",
-  "notes": "- 新增「🐞 反馈 Bug」按钮（设置面板，App 和网页版都有）：填写遇到的问题（可留联系方式），点「发送邮件」自动打开邮件应用并填好收件人 867569623@qq.com 与正文（自动附带版本、系统信息）；没有邮件应用时可点「复制内容」手动发送，草稿会自动保存\n- 重写 GitHub 上的使用说明（README）：覆盖安卓 App 与网页版的安装、主要功能、数据备份、更新与反馈方式",
+  "versionCode": 111,
+  "versionName": "1.0.11",
+  "publishedAt": "2026-12-30T13:24:31Z",
+  "size": 2047247,
+  "sha256": "76fffe7e6f54478a4b4217be0d7f2c4c74ddeccd55bcef48d3bed866003a9490",
+  "notes": "- 「好友版 / 网页版」正式改名为「iOS 版」：功能许愿和反馈 Bug 的来源标识、GitHub 使用说明同步更新\n- 使用说明更新为「安卓 App + iOS 版」，补充 iPhone / iPad 用 Safari 添加到主屏幕的用法",
   "apkUrls": [
-    "https://wf6604.github.io/salary-web/app/Salary-1.0.10.apk",
-    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.10.apk",
-    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.10.apk"
+    "https://wf6604.github.io/salary-web/app/Salary-1.0.11.apk",
+    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.11.apk",
+    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.11.apk"
   ]
 }
