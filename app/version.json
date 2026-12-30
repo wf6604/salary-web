@@ -1,13 +1,13 @@
 {
-  "versionCode": 113,
-  "versionName": "1.0.13",
-  "publishedAt": "2026-12-30T15:25:37Z",
-  "size": 2054824,
-  "sha256": "31ff28181828cb4d84d1e2969fb4c7df2b170d8d25715048b8bb84e66ac1be5c",
-  "notes": "- 修复应用内更新可能重复装上旧版本的问题：更新包改为按安装包哈希独立命名（不再固定叫 `salary-update.apk`），拉起系统安装器时清掉旧的安装器任务，避免系统复用上一次（1.0.11）的安装界面和旧包\n- 拉起安装器前新增版本校验：安装包内部的 versionCode / versionName 必须与更新清单一致，不一致直接拦截并提示「安装包版本与更新清单不一致」，不再把错版本交给系统安装\n- 每次下载前自动清理缓存目录里以前留下的旧更新包",
+  "versionCode": 114,
+  "versionName": "1.0.14",
+  "publishedAt": "2026-12-30T16:14:58Z",
+  "size": 2057373,
+  "sha256": "cdd2a16794b1169bfcff691a705cba973fc5b9b550c88b813fff72c8af5bfc2c",
+  "notes": "- 顶部副标题的城市跟随天气卡片的城市变化：自动定位到新城市，或手动切换天气城市（如广州）后，标题下方同步显示该城市名\n- 使用说明新增「隐私说明」，App「关于与更新」里补充隐私提示：工资、社保、年终奖等账目数据只保存在本机，不上传云端，联网仅用于天气、检查更新和主动提交的许愿/反馈\n- 首次安装启动时弹出使用说明：本应用不涉及云端、完全免费，如遇收费/付费请及时申请退款（仅首次安装弹出一次）\n- 设置面板新增「❤️ 赞助支持」按钮：点击弹出「当前还是为爱发电哦～暂时还没开通赞助入口，心意先收下啦！」\n- 密码锁支持关闭/跳过：首次启动设置密码页新增「暂不设置密码，直接使用」；已设置密码的用户可在「🔒 隐私设置」里一键关闭打开 App 的密码，也可重新设置\n- 公开仓库开启 GitHub Issues 反馈，设置面板「🐞 反馈 Bug」与 README 补充 GitHub Issues 链接",
   "apkUrls": [
-    "https://wf6604.github.io/salary-web/app/Salary-1.0.13.apk",
-    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.13.apk",
-    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.13.apk"
+    "https://wf6604.github.io/salary-web/app/Salary-1.0.14.apk",
+    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.14.apk",
+    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.14.apk"
   ]
 }
