@@ -1,13 +1,13 @@
 {
-  "versionCode": 109,
-  "versionName": "1.0.9",
-  "publishedAt": "2026-12-30T12:32:23Z",
-  "size": 2045224,
-  "sha256": "5111025a32e644ca426f583e582032a525b39e1d2d74436cdf815405c6ae3752",
-  "notes": "- 修复「检查更新」后下载到的还是旧版本：更新清单不再从 jsDelivr 分支缓存读取（它对 @main 有 12 小时强缓存，发新版后几小时内可能仍返回旧清单），改为 GitHub Pages（加时间戳穿透缓存）+ GitHub API + raw 三个源取最高版本\n- 下载 APK 时自动附带按安装包内容生成的版本参数，避免同名安装包命中旧缓存；发布脚本同时主动清理 jsDelivr 上的清单与安装包缓存",
+  "versionCode": 110,
+  "versionName": "1.0.10",
+  "publishedAt": "2026-12-30T13:14:03Z",
+  "size": 2047239,
+  "sha256": "821495235acdf1b3ecd4506cd31d9337c604eee9b1423a9140c1a4bbd1126cfe",
+  "notes": "- 新增「🐞 反馈 Bug」按钮（设置面板，App 和网页版都有）：填写遇到的问题（可留联系方式），点「发送邮件」自动打开邮件应用并填好收件人 867569623@qq.com 与正文（自动附带版本、系统信息）；没有邮件应用时可点「复制内容」手动发送，草稿会自动保存\n- 重写 GitHub 上的使用说明（README）：覆盖安卓 App 与网页版的安装、主要功能、数据备份、更新与反馈方式",
   "apkUrls": [
-    "https://wf6604.github.io/salary-web/app/Salary-1.0.9.apk",
-    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.9.apk",
-    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.9.apk"
+    "https://wf6604.github.io/salary-web/app/Salary-1.0.10.apk",
+    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.10.apk",
+    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.10.apk"
   ]
 }
