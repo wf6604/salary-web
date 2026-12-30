@@ -719,6 +719,8 @@ html[data-theme="dark"] .rc-verdict.rc-bad{background:#331d1d;color:#ff9b9b;}
 .wish-actions button:disabled{opacity:.55;cursor:default;}
 .wish-actions .wish-link{flex:0 0 auto;min-width:0;padding:0 12px;font-size:12.5px;color:var(--muted);background:transparent;border-style:dashed;}
 html[data-theme="dark"] .wish-opt{background:var(--soft);}
+.bug-env{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:9px;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;background:var(--soft);word-break:break-all;}
+.bug-email{color:var(--primary);font-weight:600;}
 
 /* ===== 天气城市切换 ===== */
 .weather-city{font-size:12px;opacity:.92;margin-bottom:3px;letter-spacing:.4px;display:inline-flex;align-items:center;gap:5px;background:transparent;border:none;padding:0;color:inherit;font-family:inherit;cursor:pointer;max-width:100%;}
@@ -1025,6 +1027,11 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
     <div class="hint" style="margin-bottom:10px;">有想加的功能？点下面按钮告诉我们，勾选候选或自己写都行，提交后开发者会看到。</div>
     <button class="btn-csv" id="btnWishOpen" type="button">💡 我想加功能</button>
   </details>
+  <details class="social-params" id="bugBox">
+    <summary>🐞 反馈 Bug<span class="hint" style="margin-left:auto;">遇到问题告诉我们</span></summary>
+    <div class="hint" style="margin-bottom:10px;">用着不对劲或发现了 Bug？描述一下问题，点下面按钮发邮件给开发者，开发者会通过邮件回复你。</div>
+    <button class="btn-csv" id="btnBugOpen" type="button">🐞 反馈 Bug</button>
+  </details>
   <details class="social-params" id="aboutBox">
     <summary>🔄 关于与更新<span class="hint" style="margin-left:auto;" id="updVersion">当前版本</span></summary>
     <div class="grid">
@@ -1130,6 +1137,25 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
       <button type="button" id="wishLater">关闭</button>
       <button type="button" id="wishCopy" class="wish-link">复制内容</button>
       <button type="button" id="wishSubmit" class="wish-primary">提交给开发者</button>
+    </div>
+  </div>
+</div>
+
+<div class="upd-overlay" id="bugModal" role="dialog" aria-modal="true" aria-labelledby="bugTitle">
+  <div class="upd-box">
+    <div class="upd-head"><span>🐞</span><h3 id="bugTitle">反馈 Bug</h3></div>
+    <div class="upd-body">
+      <div class="wish-tip">描述一下遇到了什么问题。点「发送邮件」会自动打开邮件应用，并把收件人 <span class="bug-email">867569623@qq.com</span>、你的描述和版本信息填好；没有邮件应用时可以点「复制内容」再手动发送。</div>
+      <label class="wish-field-label" for="bugText">问题描述（必填）</label>
+      <textarea class="wish-text" id="bugText" maxlength="500" placeholder="例如：点「工资条对账」没反应；或者某一步算出来的数字不对，期望是多少、实际是多少……"></textarea>
+      <input class="wish-name" id="bugContact" maxlength="60" placeholder="联系方式（选填，邮箱 / 微信 / QQ，方便回访）">
+      <div class="bug-env" id="bugEnv"></div>
+    </div>
+    <div class="upd-status" id="bugStatus"></div>
+    <div class="wish-actions">
+      <button type="button" id="bugLater">关闭</button>
+      <button type="button" id="bugCopy" class="wish-link">复制内容</button>
+      <button type="button" id="bugSend" class="wish-primary">发送邮件</button>
     </div>
   </div>
 </div>
@@ -3280,7 +3306,7 @@ if(savedYM){currentMonth=savedYM;}
 else{var v6YM=AppStore.getSync(LEGACY_V6_CUR);if(v6YM)currentMonth=v6YM;}
 if(!readMonthData(currentMonth)){var v6Raw=AppStore.getSync(LEGACY_V6_KEY+currentMonth);if(v6Raw){try{var d6=JSON.parse(v6Raw);if(d6&&typeof d6==='object')AppStore.set(storageKey(currentMonth),JSON.stringify(d6));}catch(e){logErr('迁移 v6 数据',e,false);}}}
 }catch(e){logErr('初始化当前月份',e,false);}
-initAppearance();loadSocialParams();loadPayPlans();syncPayStdUI();loadFundCompany();loadMonth(currentMonth);syncSliderLabels();updateInsuranceDisabled();updateMonthUI();calc();saveCurrentMonth();bindEvents();bindSocialParams();bindPayStd();bindPrivacy();renderPolicyInfo();bindBackupExtra();initReconcile();initShortcuts();initWish();initWeatherCity();checkBackupReminder();
+initAppearance();loadSocialParams();loadPayPlans();syncPayStdUI();loadFundCompany();loadMonth(currentMonth);syncSliderLabels();updateInsuranceDisabled();updateMonthUI();calc();saveCurrentMonth();bindEvents();bindSocialParams();bindPayStd();bindPrivacy();renderPolicyInfo();bindBackupExtra();initReconcile();initShortcuts();initWish();initBugReport();initWeatherCity();checkBackupReminder();
 ['btnCalcMeal','btnCalcPerf'].forEach(function(id){var b=$(id);if(b)b.addEventListener('click',function(){fillMealPerf(id==='btnCalcPerf'?'perf':'meal');});});renderGrid();renderBanner();updateDetailForSelected();setTimeout(function(){setCalendarMonth(currentMonth);},50);initLock();loadWeather(false);
 }
 
@@ -4418,6 +4444,200 @@ function initWish(){
     }
   });
   setTimeout(loadWishConfig,2500);
+}
+/* ===== 反馈 Bug（App + 网页版共用）=====
+ * 设置里的「🐞 反馈 Bug」按钮弹出弹窗：填写问题描述（可选联系方式），
+ * 点「发送邮件」用系统邮件应用打开 mailto:867569623@qq.com，并把描述、
+ * 版本、系统信息自动填进邮件正文；点「复制内容」则把同样的文字复制到剪贴板，
+ * 方便在没有邮件应用的设备上手动发邮件给开发者。
+ * 草稿保存在本机（salary_calc_bug_draft_v1），误关弹窗后内容还在。 */
+var BUG_EMAIL='867569623@qq.com';
+var BUG_DRAFT_KEY='salary_calc_bug_draft_v1';
+var BUG_VER='';
+var BUG_DRAFT_TIMER=null;
+
+function bugIsNative(){
+  try{return !!(typeof AppBridge!=='undefined'&&AppBridge&&typeof AppBridge.isNative==='function'&&AppBridge.isNative());}catch(e){return false;}
+}
+
+function bugVersionLabel(){
+  var ver=BUG_VER;
+  if(!ver){
+    try{
+      var el=$('updVersion');
+      if(el){var t=(el.textContent||'').trim();if(t&&t.indexOf('当前版本')<0)ver=t;}
+    }catch(e){}
+  }
+  return (bugIsNative()?'安卓 App':'网页版')+(ver?' '+ver:'');
+}
+
+function formatBugTime(d){
+  function p(n){return (n<10?'0':'')+n;}
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+
+function bugEnvText(){
+  return bugVersionLabel()+'｜'+(navigator.userAgent||'未知');
+}
+
+function syncBugEnv(){
+  var el=$('bugEnv');
+  if(el)el.textContent='自动附带：'+bugEnvText();
+}
+
+function refreshBugVersion(){
+  try{
+    if(typeof AppUpdater!=='undefined'&&AppUpdater&&typeof AppUpdater.getVersion==='function'){
+      AppUpdater.getVersion().then(function(v){
+        if(v&&v.versionName){
+          BUG_VER='v'+v.versionName+' ('+v.versionCode+')';
+          syncBugEnv();
+        }
+      }).catch(function(){});
+    }
+  }catch(e){}
+}
+
+function loadBugDraft(){
+  try{
+    var raw=(typeof AppStore!=='undefined'&&AppStore)?AppStore.getSync(BUG_DRAFT_KEY):null;
+    if(!raw)return;
+    var o=JSON.parse(raw);
+    if(o&&typeof o.d==='string'){
+      var t=$('bugText');if(t&&!t.value)t.value=o.d.slice(0,500);
+    }
+    if(o&&typeof o.c==='string'){
+      var c=$('bugContact');if(c&&!c.value)c.value=o.c.slice(0,60);
+    }
+  }catch(e){}
+}
+
+function saveBugDraft(){
+  try{
+    if(typeof AppStore==='undefined'||!AppStore)return;
+    var d=$('bugText')?($('bugText').value||''):'';
+    var c=$('bugContact')?($('bugContact').value||''):'';
+    AppStore.set(BUG_DRAFT_KEY,JSON.stringify({d:d.slice(0,500),c:c.slice(0,60)}));
+  }catch(e){}
+}
+
+function scheduleBugDraftSave(){
+  if(BUG_DRAFT_TIMER)clearTimeout(BUG_DRAFT_TIMER);
+  BUG_DRAFT_TIMER=setTimeout(function(){BUG_DRAFT_TIMER=null;saveBugDraft();},350);
+}
+
+function buildBugReport(){
+  var desc=$('bugText')?(($('bugText').value||'').trim()):'';
+  var contact=$('bugContact')?(($('bugContact').value||'').trim()):'';
+  var lines=['【Bug 反馈】','问题描述：'+(desc||'（未填写）')];
+  if(contact)lines.push('联系方式：'+contact);
+  lines.push('','—— 以下为自动附带信息 ——');
+  lines.push('版本：'+bugVersionLabel());
+  lines.push('系统/浏览器：'+(navigator.userAgent||'未知'));
+  lines.push('时间：'+formatBugTime(new Date()));
+  try{
+    var href=String(location.href||'');
+    if(href&&href.indexOf('localhost')<0&&/^https?:/i.test(href))lines.push('页面：'+href);
+  }catch(e){}
+  return {desc:desc,contact:contact,text:lines.join('\n')};
+}
+
+function setBugStatus(text,warn){
+  var st=$('bugStatus');
+  if(!st)return;
+  st.textContent=text||'';
+  st.classList.toggle('warn',!!warn);
+}
+
+function sendBugMail(){
+  var info=buildBugReport();
+  if(!info.desc){
+    setBugStatus('请先写几句问题描述，再点「发送邮件」',true);
+    var t=$('bugText');if(t){try{t.focus();}catch(e){}}
+    return;
+  }
+  saveBugDraft();
+  var first=info.desc.split(/\r?\n/)[0].slice(0,30);
+  var subject='[薪资计算器 Bug] '+first+'（'+bugVersionLabel()+'）';
+  var body=info.text.replace(/\r?\n/g,'\r\n');
+  var href='mailto:'+BUG_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  try{
+    var a=document.createElement('a');
+    a.href=href;a.style.display='none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setBugStatus('已打开邮件应用并填好内容，点「发送」即可；如果没弹出邮件应用，请点「复制内容」发到 '+BUG_EMAIL,false);
+    try{showToast('✉️ 已打开邮件应用');}catch(e){}
+  }catch(e){
+    setBugStatus('没能打开邮件应用，请点「复制内容」发到 '+BUG_EMAIL,true);
+  }
+}
+
+function copyBugText(){
+  var info=buildBugReport();
+  if(!info.desc){setBugStatus('请先写几句问题描述，再复制',true);return;}
+  var text=info.text;
+  function ok(){
+    setBugStatus('已复制到剪贴板，粘贴到邮件里发到 '+BUG_EMAIL+' 即可',false);
+    try{showToast('✓ 已复制');}catch(e){}
+  }
+  function fallback(){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.left='-9999px';ta.style.top='0';
+      document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+      var yes=document.execCommand('copy');
+      document.body.removeChild(ta);
+      if(yes)ok();else setBugStatus('复制失败，请长按文本框手动复制，发到 '+BUG_EMAIL,true);
+    }catch(e){setBugStatus('复制失败，请长按文本框手动复制，发到 '+BUG_EMAIL,true);}
+  }
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok).catch(fallback);
+    }else fallback();
+  }catch(e){fallback();}
+}
+
+function openBugModal(){
+  loadBugDraft();
+  syncBugEnv();
+  setBugStatus('');
+  refreshBugVersion();
+  var m=$('bugModal');
+  if(m)m.classList.add('show');
+}
+
+function closeBugModal(){
+  saveBugDraft();
+  var m=$('bugModal');
+  if(m)m.classList.remove('show');
+  setBugStatus('');
+}
+
+function initBugReport(){
+  var open=$('btnBugOpen');
+  if(open)open.addEventListener('click',openBugModal);
+  var later=$('bugLater');
+  if(later)later.addEventListener('click',closeBugModal);
+  var send=$('bugSend');
+  if(send)send.addEventListener('click',sendBugMail);
+  var copy=$('bugCopy');
+  if(copy)copy.addEventListener('click',copyBugText);
+  var modal=$('bugModal');
+  if(modal)modal.addEventListener('click',function(e){if(e.target===this)closeBugModal();});
+  var text=$('bugText');
+  if(text)text.addEventListener('input',scheduleBugDraftSave);
+  var contact=$('bugContact');
+  if(contact)contact.addEventListener('input',scheduleBugDraftSave);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      var m=$('bugModal');
+      if(m&&m.classList.contains('show'))closeBugModal();
+    }
+  });
+  loadBugDraft();
+  syncBugEnv();
 }
 
 (async function(){
