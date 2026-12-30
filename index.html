@@ -720,6 +720,28 @@ html[data-theme="dark"] .rc-verdict.rc-bad{background:#331d1d;color:#ff9b9b;}
 .wish-actions .wish-link{flex:0 0 auto;min-width:0;padding:0 12px;font-size:12.5px;color:var(--muted);background:transparent;border-style:dashed;}
 html[data-theme="dark"] .wish-opt{background:var(--soft);}
 
+/* ===== 天气城市切换 ===== */
+.weather-city{font-size:12px;opacity:.92;margin-bottom:3px;letter-spacing:.4px;display:inline-flex;align-items:center;gap:5px;background:transparent;border:none;padding:0;color:inherit;font-family:inherit;cursor:pointer;max-width:100%;}
+.weather-city:active{opacity:.7;}
+.weather-city .pin{font-size:11px;}
+.weather-city .city-tag{font-size:10px;line-height:1;border:1px solid rgba(255,255,255,.55);border-radius:6px;padding:2px 4px;opacity:.9;}
+.weather-city .city-tag:empty{display:none;}
+.weather-city .city-caret{font-size:10px;opacity:.75;}
+.city-auto-btn{width:100%;height:42px;border-radius:10px;border:1px solid var(--primary);background:var(--chip);color:var(--primary);font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;}
+.city-auto-btn:active{opacity:.75;}
+.city-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:4px;}
+.city-chip{border:1px solid var(--line);background:var(--soft);color:var(--text);font-size:12.5px;font-family:inherit;border-radius:16px;padding:6px 11px;cursor:pointer;line-height:1.2;}
+.city-chip.active{border-color:var(--primary);color:var(--primary);background:var(--chip);font-weight:700;}
+.city-results{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+.city-result{display:flex;align-items:baseline;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:9px 11px;font-family:inherit;font-size:13px;cursor:pointer;text-align:left;width:100%;}
+.city-result:active{background:var(--chip);}
+.city-result .cr-name{font-weight:600;}
+.city-result .cr-sub{font-size:11.5px;color:var(--muted);}
+.city-hint{font-size:12px;color:var(--muted);padding:4px 0;line-height:1.6;}
+.slider-row .city-search-input{flex:1;min-width:0;height:38px;border:1px solid var(--line);border-radius:10px;padding:0 11px;font-size:13px;font-family:inherit;background:var(--card);color:var(--text);box-sizing:border-box;margin-top:0;}
+.slider-row .city-search-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(47,111,237,.12);}
+.slider-row .city-search-btn{flex-shrink:0;height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--primary);background:var(--primary);color:#fff;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;}
+
 /* ===== 网页版更新提示条：Service Worker 发现新版本时从顶部滑出 ===== */
 .sw-upd-bar{position:fixed;top:0;left:0;right:0;z-index:10002;display:none;align-items:center;justify-content:center;gap:6px;padding:calc(9px + env(safe-area-inset-top,0px)) 12px 9px;background:#2f6fed;color:#fff;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(47,111,237,.35);letter-spacing:.2px;}
 .sw-upd-bar.show{display:flex;}
@@ -752,7 +774,7 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
   <div class="weather-top">
     <div class="weather-icon" id="weatherIcon">⏳</div>
     <div class="weather-main">
-      <div class="weather-city"><span class="pin">📍</span>深圳</div>
+      <button type="button" class="weather-city" id="weatherCity" aria-label="更换天气城市"><span class="pin">📍</span><span id="weatherCityName">深圳</span><span class="city-tag" id="weatherCityTag"></span><span class="city-caret">▾</span></button>
       <div class="weather-temp" id="weatherTemp">加载中…</div>
       <div class="weather-meta" id="weatherMeta"></div>
       <div class="weather-tip" id="weatherTip"></div>
@@ -1108,6 +1130,27 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
       <button type="button" id="wishLater">关闭</button>
       <button type="button" id="wishCopy" class="wish-link">复制内容</button>
       <button type="button" id="wishSubmit" class="wish-primary">提交给开发者</button>
+    </div>
+  </div>
+</div>
+
+<div class="upd-overlay" id="cityModal" role="dialog" aria-modal="true" aria-labelledby="cityTitle">
+  <div class="upd-box">
+    <div class="upd-head"><span>📍</span><h3 id="cityTitle">选择天气城市</h3></div>
+    <div class="upd-body">
+      <button type="button" class="city-auto-btn" id="cityUseAuto">📍 使用当前位置（自动定位）</button>
+      <div class="city-hint" id="cityAutoHint" style="margin:6px 0 12px;"></div>
+      <div class="wish-field-label">常用城市</div>
+      <div class="city-chips" id="cityQuick"></div>
+      <div class="wish-field-label" style="margin-top:12px;">搜索其他城市</div>
+      <div class="slider-row" style="gap:8px;">
+        <input class="city-search-input" id="citySearchInput" type="text" maxlength="24" placeholder="输入城市名，如：苏州" autocomplete="off">
+        <button type="button" class="city-search-btn" id="citySearchBtn">搜索</button>
+      </div>
+      <div class="city-results" id="cityResults"></div>
+    </div>
+    <div class="upd-actions">
+      <button type="button" id="cityLater">关闭</button>
     </div>
   </div>
 </div>
@@ -2589,32 +2632,318 @@ function getColdIndex(t,td,h,hr){var s=0;if(t<5)s+=3;else if(t<10)s+=2;else if(t
 function getUVIndexInfo(u){if(u===undefined||u===null)return{level:'weak',text:'--'};if(u<=2)return{level:'weak',text:'最弱'};if(u<=4)return{level:'weak',text:'弱'};if(u<=6)return{level:'mid',text:'中等'};if(u<=9)return{level:'strong',text:'强'};return{level:'strong',text:'很强'};}
 function getAllergyIndex(w,h,hr,m){var s=0;if(m>=3&&m<=5)s+=2;else if(m>=8&&m<=10)s+=1;if(w>=25)s+=2;else if(w>=15)s+=1;if(h<40)s+=1;if(hr)s-=1;if(s>=4)return{level:'high',text:'易发',tip:'花粉季，外出戴口罩'};if(s>=2)return{level:'mid',text:'较易发',tip:'敏感人群注意防护'};return{level:'low',text:'不易发',tip:'空气较好，放心出门'};}
 function getClothingInfo(t,at){var x=(at!==undefined&&at!==null)?at:t;if(x>=30)return{text:'炎热',tip:'短袖短裤，注意防暑'};if(x>=26)return{text:'热',tip:'短袖薄衫'};if(x>=22)return{text:'舒适',tip:'短袖或薄长袖'};if(x>=18)return{text:'较舒适',tip:'薄外套'};if(x>=14)return{text:'较凉',tip:'长袖加外套'};if(x>=10)return{text:'凉',tip:'厚外套或风衣'};if(x>=5)return{text:'冷',tip:'毛衣加厚外套'};if(x>=0)return{text:'寒冷',tip:'棉衣羽绒服'};return{text:'严寒',tip:'厚羽绒服，注意保暖'};}
-function renderWeather(d){var card=$('weatherCard');card.classList.remove('loading','error');var info=getWeatherInfo(d.code),temp=Math.round(d.temp),hum=d.humidity,wind=Math.round(d.wind);$('weatherIcon').textContent=info.icon;$('weatherTemp').innerHTML=temp+'°C <span class="desc">'+info.text+'</span>';$('weatherMeta').textContent='湿度 '+hum+'% · 风速 '+wind+' km/h';$('weatherTip').textContent=getWeatherTip(d.code,temp,wind);var hr=(d.code>=51&&d.code<=67)||(d.code>=80&&d.code<=82)||(d.code>=95&&d.code<=99);var td=(d.tempMax!==undefined&&d.tempMin!==undefined)?(d.tempMax-d.tempMin):0;var month=new Date().getMonth()+1;var cold=getColdIndex(temp,td,hum,hr),uv=getUVIndexInfo(d.uv),allergy=getAllergyIndex(wind,hum,hr,month),cloth=getClothingInfo(temp,d.apparentTemp);var cc=cold.level==='high'?'cold-high':cold.level==='mid'?'cold-mid':'cold-low',uc=uv.level==='strong'?'uv-strong':uv.level==='mid'?'uv-mid':'uv-weak',ac=allergy.level==='high'?'cold-high':allergy.level==='mid'?'cold-mid':'cold-low';var cd='当前感冒风险：'+cold.text+'。'+cold.tip+'。'+(td>0?'今日温差 '+Math.round(td)+'℃，':'')+'湿度 '+hum+'%。';var ud='紫外线指数 '+(d.uv||0).toFixed(1)+'（'+uv.text+'）。'+(uv.level==='strong'?'建议涂抹 SPF30+ 防晒霜、戴帽子墨镜，避免正午外出。':uv.level==='mid'?'外出建议涂防晒霜，戴帽子更稳妥。':'紫外线较弱，正常外出无需特别防护。');var ad='过敏风险：'+allergy.text+'。'+allergy.tip+'。'+(allergy.level==='high'?'建议外出戴口罩，回家后洗手洗脸。':'');var at=(d.apparentTemp!==undefined&&d.apparentTemp!==null)?Math.round(d.apparentTemp):temp;var cld='体感温度约 '+at+'℃，穿衣建议：'+cloth.text+'。'+cloth.tip+'。'+(d.tempMin!==undefined&&d.tempMax!==undefined?'（今日 '+Math.round(d.tempMin)+'~'+Math.round(d.tempMax)+'℃）':'');var h='';h+='<span class="health-tag '+cc+'" data-key="cold" data-title="😷 感冒指数" data-tip="'+cd+'"><span class="hk">😷 感冒</span><span class="hv">'+cold.text+'</span></span>';h+='<span class="health-tag '+uc+'" data-key="uv" data-title="🧴 防晒指数" data-tip="'+ud+'"><span class="hk">🧴 防晒</span><span class="hv">'+uv.text+'</span></span>';h+='<span class="health-tag '+ac+'" data-key="allergy" data-title="🌿 过敏指数" data-tip="'+ad+'"><span class="hk">🌿 过敏</span><span class="hv">'+allergy.text+'</span></span>';h+='<span class="health-tag" data-key="clothing" data-title="👕 穿衣建议" data-tip="'+cld+'"><span class="hk">👕 穿衣</span><span class="hv">'+cloth.text+'</span></span>';$('weatherHealth').innerHTML=h;var pa=window.__lastHealthKey||null;if(pa){var tag=$('weatherHealth').querySelector('.health-tag[data-key="'+pa+'"]');if(tag){tag.classList.add('active');var panel=$('healthTipPanel');panel.innerHTML='<div class="tip-title">'+tag.getAttribute('data-title')+'</div><div class="tip-text">'+tag.getAttribute('data-tip')+'</div>';panel.classList.add('show');}}}
-function renderWeatherError(msg){var card=$('weatherCard');card.classList.remove('loading');card.classList.add('error');$('weatherIcon').textContent='🌐';$('weatherTemp').innerHTML='<span style="font-size:15px;font-weight:500;">天气加载失败</span> <button type="button" id="weatherRetry" class="weather-retry">重试</button>';$('weatherMeta').textContent=msg||'网络异常，请稍后再试';$('weatherTip').textContent='';$('weatherHealth').innerHTML='';$('healthTipPanel').classList.remove('show');var rb=document.getElementById('weatherRetry');if(rb)rb.addEventListener('click',function(ev){ev.stopPropagation();loadWeather(true);});}
-var weatherCtl=null;
-function loadWeather(force){
-  if(weatherCtl){try{weatherCtl.abort();}catch(e){}weatherCtl=null;}
-  if(!force){try{var raw=AppStore.getSync(WEATHER_CACHE_KEY);if(raw){var cached=JSON.parse(raw);var age=(Date.now()-cached.ts)/60000;if(age<WEATHER_CACHE_MINUTES&&cached.data){renderWeather(cached.data);return;}}}catch(e){}}
-  var card=$('weatherCard');card.classList.remove('error');card.classList.add('loading');$('weatherIcon').textContent='⏳';$('weatherTemp').textContent='加载中…';$('weatherMeta').textContent='';$('weatherTip').textContent='';$('weatherHealth').innerHTML='';$('healthTipPanel').classList.remove('show');
-  var url='https://api.open-meteo.com/v1/forecast?latitude=22.5431&longitude=114.0579&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,precipitation&daily=temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=1';
+function renderWeather(d){var card=$('weatherCard');card.classList.remove('loading','error');updateWeatherCityLabel({city:d.city||'深圳',mode:d.posMode||((readWeatherPos()||{}).mode)||'manual'},false);var info=getWeatherInfo(d.code),temp=Math.round(d.temp),hum=d.humidity,wind=Math.round(d.wind);$('weatherIcon').textContent=info.icon;$('weatherTemp').innerHTML=temp+'°C <span class="desc">'+info.text+'</span>';$('weatherMeta').textContent='湿度 '+hum+'% · 风速 '+wind+' km/h';$('weatherTip').textContent=getWeatherTip(d.code,temp,wind);var hr=(d.code>=51&&d.code<=67)||(d.code>=80&&d.code<=82)||(d.code>=95&&d.code<=99);var td=(d.tempMax!==undefined&&d.tempMin!==undefined)?(d.tempMax-d.tempMin):0;var month=new Date().getMonth()+1;var cold=getColdIndex(temp,td,hum,hr),uv=getUVIndexInfo(d.uv),allergy=getAllergyIndex(wind,hum,hr,month),cloth=getClothingInfo(temp,d.apparentTemp);var cc=cold.level==='high'?'cold-high':cold.level==='mid'?'cold-mid':'cold-low',uc=uv.level==='strong'?'uv-strong':uv.level==='mid'?'uv-mid':'uv-weak',ac=allergy.level==='high'?'cold-high':allergy.level==='mid'?'cold-mid':'cold-low';var cd='当前感冒风险：'+cold.text+'。'+cold.tip+'。'+(td>0?'今日温差 '+Math.round(td)+'℃，':'')+'湿度 '+hum+'%。';var ud='紫外线指数 '+(d.uv||0).toFixed(1)+'（'+uv.text+'）。'+(uv.level==='strong'?'建议涂抹 SPF30+ 防晒霜、戴帽子墨镜，避免正午外出。':uv.level==='mid'?'外出建议涂防晒霜，戴帽子更稳妥。':'紫外线较弱，正常外出无需特别防护。');var ad='过敏风险：'+allergy.text+'。'+allergy.tip+'。'+(allergy.level==='high'?'建议外出戴口罩，回家后洗手洗脸。':'');var at=(d.apparentTemp!==undefined&&d.apparentTemp!==null)?Math.round(d.apparentTemp):temp;var cld='体感温度约 '+at+'℃，穿衣建议：'+cloth.text+'。'+cloth.tip+'。'+(d.tempMin!==undefined&&d.tempMax!==undefined?'（今日 '+Math.round(d.tempMin)+'~'+Math.round(d.tempMax)+'℃）':'');var h='';h+='<span class="health-tag '+cc+'" data-key="cold" data-title="😷 感冒指数" data-tip="'+cd+'"><span class="hk">😷 感冒</span><span class="hv">'+cold.text+'</span></span>';h+='<span class="health-tag '+uc+'" data-key="uv" data-title="🧴 防晒指数" data-tip="'+ud+'"><span class="hk">🧴 防晒</span><span class="hv">'+uv.text+'</span></span>';h+='<span class="health-tag '+ac+'" data-key="allergy" data-title="🌿 过敏指数" data-tip="'+ad+'"><span class="hk">🌿 过敏</span><span class="hv">'+allergy.text+'</span></span>';h+='<span class="health-tag" data-key="clothing" data-title="👕 穿衣建议" data-tip="'+cld+'"><span class="hk">👕 穿衣</span><span class="hv">'+cloth.text+'</span></span>';$('weatherHealth').innerHTML=h;var pa=window.__lastHealthKey||null;if(pa){var tag=$('weatherHealth').querySelector('.health-tag[data-key="'+pa+'"]');if(tag){tag.classList.add('active');var panel=$('healthTipPanel');panel.innerHTML='<div class="tip-title">'+tag.getAttribute('data-title')+'</div><div class="tip-text">'+tag.getAttribute('data-tip')+'</div>';panel.classList.add('show');}}}function renderWeatherError(msg){var card=$('weatherCard');card.classList.remove('loading');card.classList.add('error');$('weatherIcon').textContent='🌐';$('weatherTemp').innerHTML='<span style="font-size:15px;font-weight:500;">天气加载失败</span> <button type="button" id="weatherRetry" class="weather-retry">重试</button>';$('weatherMeta').textContent=msg||'网络异常，请稍后再试';$('weatherTip').textContent='';$('weatherHealth').innerHTML='';$('healthTipPanel').classList.remove('show');var rb=document.getElementById('weatherRetry');if(rb)rb.addEventListener('click',function(ev){ev.stopPropagation();loadWeather(true);});}
+
+/* ===== 天气位置：自动定位 + 手动城市 =====
+ * 位置存 AppStore（WEATHER_POS_KEY）：
+ *   {mode:'auto'|'manual', city:'深圳', lat, lon, ts}
+ * - auto：定位成功后反向解析城市名，缓存 6 小时；缓存过期 / 点刷新 ↻ 时才重新定位。
+ * - manual：用户手动选的城市，刷新只重拉天气、不覆盖城市。
+ * - 首次没有记录时尝试自动定位；被拒绝 / 失败则退回手动（默认深圳），并提示可点城市名更换。
+ * App 端优先走原生 GeoLocator 插件（LocationManager，不依赖 Google 服务），
+ * 旧壳或网页版（含 iOS PWA）回落浏览器 navigator.geolocation。 */
+var WEATHER_POS_KEY='salary_calc_weather_pos_v1';
+var WEATHER_POS_TTL_MIN=360;
+var WEATHER_CITIES=[
+  {name:'深圳',lat:22.5431,lon:114.0579},
+  {name:'广州',lat:23.1291,lon:113.2644},
+  {name:'北京',lat:39.9042,lon:116.4074},
+  {name:'上海',lat:31.2304,lon:121.4737},
+  {name:'杭州',lat:30.2741,lon:120.1551},
+  {name:'成都',lat:30.5728,lon:104.0668},
+  {name:'武汉',lat:30.5928,lon:114.3055},
+  {name:'西安',lat:34.3416,lon:108.9398},
+  {name:'重庆',lat:29.5630,lon:106.5516},
+  {name:'南京',lat:32.0603,lon:118.7969},
+  {name:'东莞',lat:23.0207,lon:113.7518},
+  {name:'佛山',lat:23.0219,lon:113.1213},
+  {name:'天津',lat:39.3434,lon:117.3616},
+  {name:'长沙',lat:28.2282,lon:112.9388},
+  {name:'厦门',lat:24.4798,lon:118.0894},
+  {name:'青岛',lat:36.0671,lon:120.3826},
+  {name:'香港',lat:22.3193,lon:114.1694}
+];
+function weatherDefaultPos(){return {mode:'manual',city:'深圳',lat:22.5431,lon:114.0579,ts:0};}
+function readWeatherPos(){
+  try{
+    var raw=AppStore.getSync(WEATHER_POS_KEY);
+    if(raw){var o=JSON.parse(raw);if(o&&typeof o.lat==='number'&&typeof o.lon==='number'&&isFinite(o.lat)&&isFinite(o.lon)&&o.city){
+      return {mode:o.mode==='auto'?'auto':'manual',city:String(o.city).slice(0,20),lat:o.lat,lon:o.lon,ts:Number(o.ts)||0};
+    }}
+  }catch(e){}
+  return null;
+}
+function saveWeatherPos(p){try{AppStore.set(WEATHER_POS_KEY,JSON.stringify(p));}catch(e){logErr('保存天气位置',e,false);}}
+function weatherPosKey(p){return (p.mode||'manual')+':'+Number(p.lat).toFixed(2)+','+Number(p.lon).toFixed(2);}
+function updateWeatherCityLabel(pos,locating){
+  var el=$('weatherCityName');
+  if(el)el.textContent=locating?'定位中…':((pos&&pos.city)||'深圳');
+  var tag=$('weatherCityTag');
+  if(tag)tag.textContent=locating?'':((pos&&pos.mode==='auto')?'定位':'手动');
+}
+
+/* 设备定位：原生插件优先，浏览器定位兜底。resolve {lat,lon}；reject {code} */
+function locateDevice(timeoutMs){
+  return new Promise(function(resolve,reject){
+    var settled=false;
+    function ok(lat,lon){if(settled)return;settled=true;resolve({lat:lat,lon:lon});}
+    function bad(code,detail){if(settled)return;settled=true;reject({code:code||'unavailable',detail:detail||''});}
+    try{
+      var cap=window.Capacitor, plugin=cap&&cap.Plugins&&cap.Plugins.GeoLocator;
+      if(plugin&&typeof plugin.getCurrentPosition==='function'){
+        plugin.getCurrentPosition({timeout:timeoutMs}).then(function(r){
+          if(r&&typeof r.latitude==='number'&&typeof r.longitude==='number')ok(r.latitude,r.longitude);
+          else bad('unavailable');
+        }).catch(function(e){
+          var m=String((e&&(e.message||e.errorMessage||e.error))||'');
+          if(/permission|denied|拒绝/i.test(m))bad('permission-denied',m);
+          else if(/disabled|未开启|关闭/i.test(m))bad('location-disabled',m);
+          else bad('unavailable',m);
+        });
+        return;
+      }
+    }catch(e){}
+    try{
+      if(navigator.geolocation&&typeof navigator.geolocation.getCurrentPosition==='function'){
+        navigator.geolocation.getCurrentPosition(function(p){
+          ok(p.coords.latitude,p.coords.longitude);
+        },function(err){
+          var c=err&&err.code;
+          if(c===1)bad('permission-denied');
+          else if(c===3)bad('timeout');
+          else bad('unavailable');
+        },{enableHighAccuracy:false,timeout:timeoutMs,maximumAge:5*60*1000});
+        return;
+      }
+    }catch(e){}
+    bad('unsupported');
+  });
+}
+
+/* 经纬度 → 城市名（BigDataCloud 免费接口，无需 key；失败返回空串，界面显示「当前位置」） */
+function reverseGeocode(lat,lon){
+  return new Promise(function(resolve){
+    var done=false;
+    function fin(v){if(done)return;done=true;resolve(v||'');}
+    var timer=setTimeout(function(){fin('');},6000);
+    try{
+      fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&localityLanguage=zh',{cache:'no-store'})
+        .then(function(r){return r.ok?r.json():null;})
+        .then(function(j){
+          clearTimeout(timer);
+          if(!j){fin('');return;}
+          var name=String(j.city||j.locality||j.principalSubdivision||'').trim();
+          name=name.replace(/市$/,'');
+          fin(name);
+        }).catch(function(){clearTimeout(timer);fin('');});
+    }catch(e){clearTimeout(timer);fin('');}
+  });
+}
+
+function weatherShowLoading(msg){
+  var card=$('weatherCard');card.classList.remove('error');card.classList.add('loading');
+  $('weatherIcon').textContent='⏳';
+  $('weatherTemp').textContent=msg||'加载中…';
+  $('weatherMeta').textContent='';
+  $('weatherTip').textContent='';
+  $('weatherHealth').innerHTML='';
+  $('healthTipPanel').classList.remove('show');
+}
+
+var weatherCtl=null,weatherSeq=0;
+function weatherCacheHit(pos){
+  try{
+    var raw=AppStore.getSync(WEATHER_CACHE_KEY);
+    if(!raw)return null;
+    var cached=JSON.parse(raw);
+    if(!cached||!cached.data)return null;
+    if(cached.posKey!==weatherPosKey(pos))return null;
+    if((Date.now()-cached.ts)/60000>=WEATHER_CACHE_MINUTES)return null;
+    var d=cached.data;d.city=pos.city;d.posMode=pos.mode;
+    return d;
+  }catch(e){return null;}
+}
+
+/* 解析当前应该用哪个位置：手动直接用；自动在有效期内直接用缓存；过期/首次/强制时重新定位 */
+function resolveWeatherPos(force,saved){
+  if(saved&&saved.mode==='manual')return Promise.resolve(saved);
+  if(saved&&saved.mode==='auto'&&!force&&(Date.now()-saved.ts)/60000<WEATHER_POS_TTL_MIN)return Promise.resolve(saved);
+  return locateDevice(12000).then(function(r){
+    return reverseGeocode(r.lat,r.lon).then(function(city){
+      var pos={mode:'auto',city:city||'当前位置',lat:r.lat,lon:r.lon,ts:Date.now()};
+      saveWeatherPos(pos);
+      return pos;
+    });
+  }).catch(function(err){
+    var code=err&&err.code;
+    if(saved&&saved.mode==='auto'&&saved.lat&&!force&&code!=='permission-denied'){return saved;}
+    var fb=(saved&&saved.mode==='manual')?saved:weatherDefaultPos();
+    saveWeatherPos(fb);
+    if(code==='permission-denied')showToast('未开启定位权限，已使用手动城市（点城市名可更换）','warn',2800);
+    else if(code==='location-disabled')showToast('系统定位服务未开启，已使用手动城市（点城市名可更换）','warn',2800);
+    else showToast('定位失败，已使用手动城市（点城市名可更换）','warn',2600);
+    return fb;
+  });
+}
+
+function fetchWeatherFor(pos,force,seq){
+  if(seq!==weatherSeq)return;
+  weatherShowLoading('加载中…');
+  updateWeatherCityLabel(pos,false);
+  var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(Number(pos.lat).toFixed(4))+'&longitude='+encodeURIComponent(Number(pos.lon).toFixed(4))+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,precipitation&daily=temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max&timezone=auto&forecast_days=1';
   var ctl=null,tid=null,done=false;
   try{ctl=new AbortController();weatherCtl=ctl;}catch(e){ctl=null;}
   function finish(){if(!done){done=true;if(tid){clearTimeout(tid);tid=null;}if(weatherCtl===ctl)weatherCtl=null;}}
   tid=setTimeout(function(){if(done)return;if(ctl){try{ctl.abort();}catch(e){}}renderWeatherError('请求超时（8 秒），请检查网络后重试');finish();},8000);
   var opt=ctl?{signal:ctl.signal}:undefined;
   fetch(url,opt).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(j){
-    if(done)return;
+    if(done||seq!==weatherSeq)return;
     if(!j||!j.current)throw new Error('数据异常');
     var cur=j.current,day=j.daily||{};
-    var data={temp:cur.temperature_2m,humidity:cur.relative_humidity_2m,apparentTemp:cur.apparent_temperature,code:cur.weather_code,wind:cur.wind_speed_10m,precipitation:cur.precipitation,tempMax:day.temperature_2m_max?day.temperature_2m_max[0]:undefined,tempMin:day.temperature_2m_min?day.temperature_2m_min[0]:undefined,uv:day.uv_index_max?day.uv_index_max[0]:0,precipProb:day.precipitation_probability_max?day.precipitation_probability_max[0]:0};
-    try{AppStore.set(WEATHER_CACHE_KEY,JSON.stringify({ts:Date.now(),data:data}));}catch(e){logErr('缓存天气',e,false);}
+    var data={temp:cur.temperature_2m,humidity:cur.relative_humidity_2m,apparentTemp:cur.apparent_temperature,code:cur.weather_code,wind:cur.wind_speed_10m,precipitation:cur.precipitation,tempMax:day.temperature_2m_max?day.temperature_2m_max[0]:undefined,tempMin:day.temperature_2m_min?day.temperature_2m_min[0]:undefined,uv:day.uv_index_max?day.uv_index_max[0]:0,precipProb:day.precipitation_probability_max?day.precipitation_probability_max[0]:0,city:pos.city,posMode:pos.mode};
+    try{AppStore.set(WEATHER_CACHE_KEY,JSON.stringify({ts:Date.now(),posKey:weatherPosKey(pos),data:data}));}catch(e){logErr('缓存天气',e,false);}
     finish();renderWeather(data);
   }).catch(function(err){
     if(done)return;
     finish();
     if(err&&err.name==='AbortError')return;
-    try{var raw=AppStore.getSync(WEATHER_CACHE_KEY);if(raw){var cached=JSON.parse(raw);if(cached.data){renderWeather(cached.data);$('weatherMeta').textContent+='　（缓存）';return;}}}catch(e){}
+    try{var raw=AppStore.getSync(WEATHER_CACHE_KEY);if(raw){var cached=JSON.parse(raw);if(cached&&cached.data){var d=cached.data;d.city=pos.city;d.posMode=pos.mode;renderWeather(d);$('weatherMeta').textContent+='　（缓存）';return;}}}catch(e){}
     renderWeatherError();
+  });
+}
+
+function loadWeather(force){
+  var seq=++weatherSeq;
+  if(weatherCtl){try{weatherCtl.abort();}catch(e){}weatherCtl=null;}
+  var saved=readWeatherPos();
+  var needLocate=!saved||(saved.mode==='auto'&&(force||(Date.now()-saved.ts)/60000>=WEATHER_POS_TTL_MIN));
+  if(!needLocate){
+    if(!force){
+      var hit=weatherCacheHit(saved);
+      if(hit){renderWeather(hit);return;}
+    }
+    fetchWeatherFor(saved,force,seq);
+    return;
+  }
+  weatherShowLoading('正在获取位置…');
+  updateWeatherCityLabel(saved||weatherDefaultPos(),true);
+  resolveWeatherPos(force,saved).then(function(pos){
+    if(seq!==weatherSeq)return;
+    if(!force){
+      var hit=weatherCacheHit(pos);
+      if(hit){renderWeather(hit);return;}
+    }
+    fetchWeatherFor(pos,force,seq);
+  });
+}
+
+/* ===== 天气城市选择弹窗 ===== */
+function renderCityQuick(){
+  var box=$('cityQuick');
+  if(!box)return;
+  var cur=readWeatherPos()||weatherDefaultPos();
+  box.innerHTML='';
+  WEATHER_CITIES.forEach(function(c){
+    var b=document.createElement('button');
+    b.type='button';b.className='city-chip';
+    if(cur.mode==='manual'&&cur.city===c.name)b.className+=' active';
+    b.textContent=c.name;
+    b.addEventListener('click',function(){selectManualCity({name:c.name,lat:c.lat,lon:c.lon});});
+    box.appendChild(b);
+  });
+}
+function openCityModal(){
+  var m=$('cityModal');
+  if(!m)return;
+  renderCityQuick();
+  var res=$('cityResults');if(res)res.innerHTML='';
+  var inp=$('citySearchInput');if(inp)inp.value='';
+  var hint=$('cityAutoHint');
+  if(hint){
+    var cur=readWeatherPos()||weatherDefaultPos();
+    hint.textContent=cur.mode==='auto'?('当前：自动定位 · '+cur.city+'（缓存 6 小时，点 ↻ 重新定位）'):'当前：手动 · '+cur.city+'。自动定位会请求系统的位置权限。';
+  }
+  m.classList.add('show');
+}
+function closeCityModal(){var m=$('cityModal');if(m)m.classList.remove('show');}
+function selectManualCity(c){
+  if(!c||!c.name||typeof c.lat!=='number'||typeof c.lon!=='number')return;
+  var pos={mode:'manual',city:String(c.name).slice(0,20),lat:c.lat,lon:c.lon,ts:Date.now()};
+  saveWeatherPos(pos);
+  closeCityModal();
+  showToast('天气城市已切换：'+pos.city);
+  loadWeather(true);
+}
+function useAutoLocationFromModal(){
+  closeCityModal();
+  var before=readWeatherPos()||weatherDefaultPos();
+  weatherShowLoading('正在获取位置…');
+  updateWeatherCityLabel(null,true);
+  var seq=++weatherSeq;
+  locateDevice(12000).then(function(r){
+    return reverseGeocode(r.lat,r.lon).then(function(city){
+      var pos={mode:'auto',city:city||'当前位置',lat:r.lat,lon:r.lon,ts:Date.now()};
+      saveWeatherPos(pos);
+      if(seq!==weatherSeq)return;
+      showToast('已定位到 '+pos.city);
+      loadWeather(false);
+    });
+  }).catch(function(err){
+    if(seq!==weatherSeq)return;
+    var code=err&&err.code;
+    var msg=code==='permission-denied'?'定位权限被拒绝，继续使用手动城市':(code==='location-disabled'?'系统定位服务未开启，继续使用手动城市':'定位失败，继续使用手动城市（可手动选城市）');
+    showToast(msg,'warn',2800);
+    updateWeatherCityLabel(before,false);
+    loadWeather(false);
+  });
+}
+function wEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function searchWeatherCity(){
+  var inp=$('citySearchInput'),box=$('cityResults');
+  if(!inp||!box)return;
+  var q=(inp.value||'').trim();
+  if(!q){showToast('请输入城市名','warn');return;}
+  box.innerHTML='<div class="city-hint">搜索中…</div>';
+  var done=false;
+  function show(html){if(done)return;done=true;box.innerHTML=html;}
+  var timer=setTimeout(function(){show('<div class="city-hint">搜索超时，可直接从上面常用城市里选</div>');},8000);
+  try{
+    fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=6&language=zh&format=json',{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(j){
+        clearTimeout(timer);
+        if(done)return;
+        var list=(j&&j.results)||[];
+        if(!list.length){show('<div class="city-hint">没找到「'+wEsc(q)+'」，换个城市名试试</div>');return;}
+        done=true;box.innerHTML='';
+        list.forEach(function(r){
+          if(typeof r.latitude!=='number'||typeof r.longitude!=='number')return;
+          var b=document.createElement('button');
+          b.type='button';b.className='city-result';
+          var sub=[r.admin1,r.country].filter(Boolean).join(' · ');
+          b.innerHTML='<span class="cr-name">'+wEsc(r.name)+'</span>'+(sub?'<span class="cr-sub">'+wEsc(sub)+'</span>':'');
+          b.addEventListener('click',function(){selectManualCity({name:r.name,lat:r.latitude,lon:r.longitude});});
+          box.appendChild(b);
+        });
+        if(!box.children.length)box.innerHTML='<div class="city-hint">没找到可用结果</div>';
+      }).catch(function(){clearTimeout(timer);show('<div class="city-hint">搜索失败，请检查网络或从上面常用城市里选</div>');});
+  }catch(e){clearTimeout(timer);show('<div class="city-hint">搜索失败，请从上面常用城市里选</div>');}
+}
+function initWeatherCity(){
+  var cityBtn=$('weatherCity');
+  if(cityBtn)cityBtn.addEventListener('click',openCityModal);
+  var later=$('cityLater');
+  if(later)later.addEventListener('click',closeCityModal);
+  var modal=$('cityModal');
+  if(modal)modal.addEventListener('click',function(e){if(e.target===this)closeCityModal();});
+  var auto=$('cityUseAuto');
+  if(auto)auto.addEventListener('click',useAutoLocationFromModal);
+  var sb=$('citySearchBtn');
+  if(sb)sb.addEventListener('click',searchWeatherCity);
+  var inp=$('citySearchInput');
+  if(inp)inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();searchWeatherCity();}});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){var m=$('cityModal');if(m&&m.classList.contains('show'))closeCityModal();}
   });
 }
 
@@ -2951,7 +3280,7 @@ if(savedYM){currentMonth=savedYM;}
 else{var v6YM=AppStore.getSync(LEGACY_V6_CUR);if(v6YM)currentMonth=v6YM;}
 if(!readMonthData(currentMonth)){var v6Raw=AppStore.getSync(LEGACY_V6_KEY+currentMonth);if(v6Raw){try{var d6=JSON.parse(v6Raw);if(d6&&typeof d6==='object')AppStore.set(storageKey(currentMonth),JSON.stringify(d6));}catch(e){logErr('迁移 v6 数据',e,false);}}}
 }catch(e){logErr('初始化当前月份',e,false);}
-initAppearance();loadSocialParams();loadPayPlans();syncPayStdUI();loadFundCompany();loadMonth(currentMonth);syncSliderLabels();updateInsuranceDisabled();updateMonthUI();calc();saveCurrentMonth();bindEvents();bindSocialParams();bindPayStd();bindPrivacy();renderPolicyInfo();bindBackupExtra();initReconcile();initShortcuts();initWish();checkBackupReminder();
+initAppearance();loadSocialParams();loadPayPlans();syncPayStdUI();loadFundCompany();loadMonth(currentMonth);syncSliderLabels();updateInsuranceDisabled();updateMonthUI();calc();saveCurrentMonth();bindEvents();bindSocialParams();bindPayStd();bindPrivacy();renderPolicyInfo();bindBackupExtra();initReconcile();initShortcuts();initWish();initWeatherCity();checkBackupReminder();
 ['btnCalcMeal','btnCalcPerf'].forEach(function(id){var b=$(id);if(b)b.addEventListener('click',function(){fillMealPerf(id==='btnCalcPerf'?'perf':'meal');});});renderGrid();renderBanner();updateDetailForSelected();setTimeout(function(){setCalendarMonth(currentMonth);},50);initLock();loadWeather(false);
 }
 
