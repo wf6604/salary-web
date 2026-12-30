@@ -79,7 +79,9 @@
 
 ## 五、反馈 Bug 与功能许愿
 
-都在 App 和 iOS 版的**设置面板最下方**：
+也可以在 GitHub Issues 公开反馈：<https://github.com/wf6604/salary-web/issues>（需要 GitHub 账号；公开可见，请勿粘贴工资明细等隐私信息）。
+
+App 和 iOS 版**设置面板最下方**还有更快的入口：
 
 ### 🐞 反馈 Bug
 
