@@ -1,13 +1,13 @@
 {
-  "versionCode": 108,
-  "versionName": "1.0.8",
-  "publishedAt": "2026-12-30T12:12:45Z",
-  "size": 2045019,
-  "sha256": "792a80e9752cf0d5f9589e4afc6a09717b493f77895277a481be816e429166e3",
-  "notes": "- 天气改为按手机定位获取：首次打开会请求位置权限，自动定位并显示所在城市（定位缓存 6 小时，点天气卡片右上角 ↻ 重新定位）\n- 点天气卡片的城市名可随时切换：使用当前位置，或从常用城市 / 搜索城市里手动选择；拒绝定位或定位失败时继续使用手动城市\n- 新增原生定位插件（Android 系统定位，不依赖 Google 服务）；网页版使用浏览器定位",
+  "versionCode": 109,
+  "versionName": "1.0.9",
+  "publishedAt": "2026-12-30T12:32:23Z",
+  "size": 2045224,
+  "sha256": "5111025a32e644ca426f583e582032a525b39e1d2d74436cdf815405c6ae3752",
+  "notes": "- 修复「检查更新」后下载到的还是旧版本：更新清单不再从 jsDelivr 分支缓存读取（它对 @main 有 12 小时强缓存，发新版后几小时内可能仍返回旧清单），改为 GitHub Pages（加时间戳穿透缓存）+ GitHub API + raw 三个源取最高版本\n- 下载 APK 时自动附带按安装包内容生成的版本参数，避免同名安装包命中旧缓存；发布脚本同时主动清理 jsDelivr 上的清单与安装包缓存",
   "apkUrls": [
-    "https://wf6604.github.io/salary-web/app/Salary-1.0.8.apk",
-    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.8.apk",
-    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.8.apk"
+    "https://wf6604.github.io/salary-web/app/Salary-1.0.9.apk",
+    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.9.apk",
+    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.9.apk"
   ]
 }
