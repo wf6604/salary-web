@@ -765,16 +765,46 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
     <input type="password" id="lockInput" maxlength="12" inputmode="numeric" placeholder="设置一个密码">
     <input type="password" id="lockInput2" maxlength="12" inputmode="numeric" placeholder="确认密码" style="display:none;margin-top:8px;">
     <button id="lockBtn" type="button">设置并进入</button>
+    <button id="lockSkip" type="button" style="display:none;background:var(--card);color:var(--muted);border:1px solid var(--line);">暂不设置密码，直接使用</button>
     <button id="lockBio" type="button" style="display:none;background:#fff;color:var(--primary);border:1px solid var(--line);">🔓 使用指纹/面容解锁</button>
     <div class="lock-error" id="lockError">密码错误，请重试</div>
     <div class="lock-hint" id="lockHint">密码只保存在本机，忘了可清空浏览器数据重新设置</div>
   </div>
 </div>
 
+<div class="upd-overlay" id="firstNoticeModal" role="dialog" aria-modal="true" aria-labelledby="firstNoticeTitle" style="z-index:10050;">
+  <div class="upd-box">
+    <div class="upd-head"><span>📢</span><h3 id="firstNoticeTitle">使用前请知晓</h3></div>
+    <div class="upd-body">
+      <ul class="upd-notes">
+        <li>本应用<strong>不涉及任何云端</strong>：工资、社保、年终奖等账目数据只保存在你的设备本地，不会上传。</li>
+        <li>本应用<strong>完全免费</strong>，无广告、无内购，也不需要注册或登录。</li>
+        <li>如遇任何渠道收费或诱导付费，请勿付款，并<strong>及时申请退款</strong>。</li>
+      </ul>
+    </div>
+    <div class="upd-actions">
+      <button type="button" id="firstNoticeOk" class="upd-primary">我知道了</button>
+    </div>
+  </div>
+</div>
+
+<div class="upd-overlay" id="sponsorModal" role="dialog" aria-modal="true" aria-labelledby="sponsorTitle">
+  <div class="upd-box">
+    <div class="upd-head"><span>❤️</span><h3 id="sponsorTitle">感谢你的支持</h3></div>
+    <div class="upd-body">
+      <p style="margin:0 0 8px;">当前还是为爱发电哦～暂时还没开通赞助入口，心意先收下啦！</p>
+      <p style="margin:0;color:var(--muted);font-size:12.5px;">觉得好用的话，推荐给朋友或提交功能许愿，就是最好的支持。</p>
+    </div>
+    <div class="upd-actions">
+      <button type="button" id="sponsorClose" class="upd-primary">好的</button>
+    </div>
+  </div>
+</div>
+
 <div class="wrap">
 <header>
   <h1>薪资计算器</h1>
-  <p>深圳 · 社保 · 累计个税 · 年终奖 · 按月独立记录</p>
+  <p><span id="subTitleCity">深圳</span> · 社保 · 累计个税 · 年终奖 · 按月独立记录</p>
 </header>
 
 <div class="sim-banner" id="simBanner"><span class="ic">🧪</span><span>模拟模式已开启，修改不会保存。点击顶部「模拟」按钮退出。</span></div>
@@ -985,6 +1015,15 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
     <summary>🔒 隐私设置<span class="hint" style="margin-left:auto;">开关立即生效</span></summary>
     <div class="grid">
       <div class="field full span2">
+        <label>打开 App 密码锁
+          <span class="hint" style="margin-left:auto;" id="lockSettingStatus">检测中…</span>
+        </label>
+        <div class="slider-row" style="justify-content:space-between;">
+          <span class="hint" id="lockSettingHint" style="flex:1;text-align:left;">开启后每次打开 App 需要输入密码（可选指纹/面容解锁）。</span>
+          <button class="btn-csv" id="btnLockSetting" type="button" style="flex-shrink:0;">关闭密码</button>
+        </div>
+      </div>
+      <div class="field full span2">
         <label>防截图 / 防录屏
           <span class="hint" style="margin-left:auto;">默认开启</span>
         </label>
@@ -1056,6 +1095,12 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
     <summary>🐞 反馈 Bug<span class="hint" style="margin-left:auto;">遇到问题告诉我们</span></summary>
     <div class="hint" style="margin-bottom:10px;">用着不对劲或发现了 Bug？描述一下问题，点下面按钮发邮件给开发者，开发者会通过邮件回复你。</div>
     <button class="btn-csv" id="btnBugOpen" type="button">🐞 反馈 Bug</button>
+    <div class="hint" style="margin-top:10px;">也可以到 GitHub Issues 公开反馈（需要 GitHub 账号，请勿粘贴工资明细等隐私信息）：<br><a href="https://github.com/wf6604/salary-web/issues" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">github.com/wf6604/salary-web/issues</a></div>
+  </details>
+  <details class="social-params" id="sponsorBox">
+    <summary>❤️ 赞助支持<span class="hint" style="margin-left:auto;">为爱发电</span></summary>
+    <div class="hint" style="margin-bottom:10px;">如果这个小工具帮到了你，欢迎请开发者喝杯咖啡；暂时没有付费功能，全凭自愿。</div>
+    <button class="btn-csv" id="btnSponsor" type="button">❤️ 赞助支持</button>
   </details>
   <details class="social-params" id="aboutBox">
     <summary>🔄 关于与更新<span class="hint" style="margin-left:auto;" id="updVersion">当前版本</span></summary>
@@ -1066,6 +1111,10 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
           <span class="hint" style="flex:1;text-align:left;">启动时会自动检查新版本；也可以点右边手动检查。下载后按系统提示覆盖安装，数据不会丢。</span>
           <button class="btn-csv" id="btnCheckUpdate" type="button" style="flex-shrink:0;">检查更新</button>
         </div>
+      </div>
+      <div class="field full span2">
+        <label>隐私说明</label>
+        <div class="hint" style="line-height:1.8;">工资、社保、年终奖等账目数据只保存在本机，不需要注册登录，也不会上传云端；卸载 App 或清理浏览器数据会清空，请记得定期备份。联网仅用于天气、检查更新，以及你主动提交的许愿/反馈，不会包含账目数据。</div>
       </div>
       <div class="field full span2">
         <label>政策日历</label>
@@ -1261,6 +1310,9 @@ var LEGACY_V6_CUR='salary_calc_sz_current_ym_v6';
 var WORK_STATUS_KEY='salary_calc_sz_work_status_v1';
 var OT_DATA_KEY='salary_calc_sz_ot_v1';
 var LOCK_KEY='salary_calc_lock_pwd_v1';
+var LOCK_INIT_KEY='salary_calc_lock_init_v1';
+var LOCK_DISABLED_KEY='salary_calc_lock_disabled_v1';
+var FIRST_NOTICE_KEY='salary_calc_first_notice_v1';
 // ===== 社保参数（可在「五险一金 → 参数设置」里改，存在本机）=====
 var SOCIAL_KEY='salary_calc_sz_social_params_v1';
 /* 公积金「单位」缴存比例：它不参与任何金额计算，只用于明细行展示，
@@ -2902,6 +2954,8 @@ function updateWeatherCityLabel(pos,locating){
   if(el)el.textContent=locating?'定位中…':((pos&&pos.city)||'深圳');
   var tag=$('weatherCityTag');
   if(tag)tag.textContent=locating?'':((pos&&pos.mode==='auto')?'定位':'手动');
+  var sub=$('subTitleCity');
+  if(sub&&pos&&pos.city)sub.textContent=pos.city;
 }
 
 /* 设备定位：原生插件优先，浏览器定位兜底。resolve {lat,lon}；reject {code} */
@@ -3437,6 +3491,15 @@ downloadFile(csv,filename,'text/csv;charset=utf-8');
 showToast('✓ 已下载 '+filename+'（'+filled.length+' 个月）');
 }
 
+function syncLockSettingUI(){
+  var st=$('lockSettingStatus'),btn=$('btnLockSetting'),hint=$('lockSettingHint');
+  if(!st||!btn)return;
+  var on=false;
+  try{on=!!AppStore.getSync(LOCK_KEY);}catch(e){}
+  st.textContent=on?'已开启':'已关闭';
+  btn.textContent=on?'关闭密码':'设置密码';
+  if(hint)hint.textContent=on?'已开启：每次打开 App 需要输入密码解锁；关闭后打开 App 不再询问密码。':'已关闭：打开 App 不需要密码；点右边可以从头设置一个。';
+}
 function bindEvents(){
 Object.keys(FIELDS).forEach(function(id){if(id==='insuranceEnabled')return;var el=$(id);if(!el)return;el.addEventListener('input',function(){if(id==='fundRate')$('fundRateVal').textContent=this.value+'%';if(id==='fundRateCompany'){applyFundCompany(this.value,true);calc();return;}calc();saveDataDebounced();});el.addEventListener('change',function(){if(id==='fundRate')$('fundRateVal').textContent=this.value+'%';if(id==='fundRateCompany'){applyFundCompany(this.value,true);calc();updateMonthUI();return;}if(id==='annualBonus'){var b=parseFloat($('annualBonus').value)||0;if(b>0){var trap=getBonusTrap(b);if(trap)showToast('⚠️ 年终奖落在多发少得区间','danger');else showToast('💰 本月含年终奖 '+fmtInt(b),'gold');}}if(id==='fundBalance'){var fb=parseFloat($('fundBalance').value)||0;if(fb>0)showToast('🏦 公积金余额已更新','gold');}calc();saveCurrentMonth();updateMonthUI();});});
 $('insuranceEnabled').addEventListener('change',function(){updateInsuranceDisabled();calc();saveCurrentMonth();updateMonthUI();showToast(this.checked?'✓ 本月已缴纳五险一金':'本月未缴五险一金');if(navigator.vibrate){try{navigator.vibrate(10);}catch(e){}}});
@@ -3489,6 +3552,23 @@ document.addEventListener('click',function(e){if(Date.now()<dblLockUntil)return;
 window.addEventListener('resize',function(){hideMenu();if(window.innerWidth!==lastWinWidth){hideOTPanel();}lastWinWidth=window.innerWidth;});
 window.addEventListener('scroll',function(){hideMenu();},true);
 Array.prototype.forEach.call(document.querySelectorAll('input[type=number]'),function(el){el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur();}});});
+var sBtn=$('btnSponsor');if(sBtn)sBtn.addEventListener('click',function(){$('sponsorModal').classList.add('show');});
+var sClose=$('sponsorClose');if(sClose)sClose.addEventListener('click',function(){$('sponsorModal').classList.remove('show');});
+var sModal=$('sponsorModal');if(sModal)sModal.addEventListener('click',function(e){if(e.target===this)this.classList.remove('show');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('sponsorModal').classList.contains('show'))$('sponsorModal').classList.remove('show');});
+syncLockSettingUI();
+var lBtn=$('btnLockSetting');if(lBtn)lBtn.addEventListener('click',function(){
+  var on=false;try{on=!!AppStore.getSync(LOCK_KEY);}catch(e){}
+  if(on){
+    if(!window.confirm('确定关闭打开 App 的密码吗？关闭后打开 App 不再需要输入密码，本机数据仍会保留。'))return;
+    try{if(window.Lock&&typeof Lock.disable==='function')Lock.disable();else{AppStore.remove(LOCK_KEY);AppStore.remove(LOCK_INIT_KEY);AppStore.set(LOCK_DISABLED_KEY,'1',{immediate:true});}}catch(e){}
+    showToast('已关闭打开 App 密码');
+    syncLockSettingUI();
+  }else{
+    try{if(window.Lock&&typeof Lock.showSetup==='function')Lock.showSetup();}catch(e){}
+  }
+});
+document.addEventListener('salary-lock-changed',syncLockSettingUI);
 }
 
 /* Lock-screen UI is implemented in src/lock.ts and exposed as window.Lock. */
@@ -3511,7 +3591,7 @@ initAppearance();loadSocialParams();loadPayPlans();syncPayStdUI();loadFundCompan
 if(typeof AppStore==='undefined'){ window.AppStore={ preload:function(){return Promise.resolve();}, getSync:function(){return null;}, get:function(){return Promise.resolve(null);}, set:function(){}, setNow:function(){return Promise.resolve();}, remove:function(){}, keys:function(){return [];}, flushNow:function(){return Promise.resolve();} }; }
 if(typeof AppBridge==='undefined'){ window.AppBridge={ isNative:function(){return false;}, initStatusBar:function(){}, initKeyboard:function(){}, hideSplash:function(){}, shareBackupFile:function(c,f,m){ var b=new Blob([c],{type:m||'application/json'}); var u=URL.createObjectURL(b); var a=document.createElement('a'); a.href=u; a.download=f; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){URL.revokeObjectURL(u);},1500); return Promise.resolve({ok:true,channel:'web',shared:true}); }, authenticateBiometric:function(){return Promise.resolve(false);}, onResume:function(){} }; }
 if(typeof Backup==='undefined'){ window.Backup={ exportData:function(){return Promise.resolve(null);}, applyData:function(){return {ok:false,monthCount:0,otCount:0,wsCount:0};} }; }
-if(typeof Lock==='undefined'){ window.Lock={ init:function(){}, relock:function(){} }; }
+if(typeof Lock==='undefined'){ window.Lock={ init:function(){}, relock:function(){}, showSetup:function(){}, disable:function(){}, isEnabled:function(){return false;} }; }
 if(typeof Lifecycle==='undefined'){ window.Lifecycle={ init:function(){} }; }
 if(typeof Finance==='undefined'){ window.Finance=null; }
 
@@ -5017,12 +5097,28 @@ function initBugReport(){
   syncBugEnv();
 }
 
+/* 首次安装使用说明：只弹一次；已安装过的老用户（已设置过锁屏密码）升级后不重复弹 */
+function initFirstNotice(){
+  var m=$('firstNoticeModal'),b=$('firstNoticeOk');
+  if(!m||!b)return;
+  var seen=false,existing=false;
+  try{seen=AppStore.getSync(FIRST_NOTICE_KEY)==='1';existing=AppStore.getSync(LOCK_INIT_KEY)==='1';}catch(e){}
+  if(seen)return;
+  if(existing){try{AppStore.set(FIRST_NOTICE_KEY,'1',{immediate:true});}catch(e){}return;}
+  m.classList.add('show');
+  b.addEventListener('click',function(){
+    try{AppStore.set(FIRST_NOTICE_KEY,'1',{immediate:true});}catch(e){}
+    m.classList.remove('show');
+  });
+}
+
 (async function(){
   function start(){
     (async function(){
       try{ await AppStore.preload(); }catch(e){logErr('加载本地存储',e,true);}
       try{ if(typeof AppBridge!=='undefined' && AppBridge){ AppBridge.initStatusBar(); AppBridge.initKeyboard(); } }catch(e){logErr('初始化状态栏/键盘',e,false);}
       try{ init(); }catch(e){logErr('初始化界面',e,true);}
+      try{ initFirstNotice(); }catch(e){logErr('首次使用说明',e,false);}
       try{ if(typeof AppUpdater!=='undefined' && AppUpdater && typeof AppUpdater.init==='function') AppUpdater.init(); }catch(e){logErr('启动更新检查',e,false);}
       try{ if(typeof AppBridge!=='undefined' && AppBridge) AppBridge.hideSplash(); }catch(e){logErr('收起启动图',e,false);}
       try{ if(typeof Lifecycle!=='undefined' && Lifecycle) Lifecycle.init(); }catch(e){logErr('启动生命周期回调',e,false);}

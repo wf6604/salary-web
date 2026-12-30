@@ -1376,6 +1376,7 @@
     LAST_BACKUP_KEY: () => LAST_BACKUP_KEY,
     LEGACY_V6_CUR: () => LEGACY_V6_CUR,
     LEGACY_V6_KEY: () => LEGACY_V6_KEY,
+    LOCK_DISABLED_KEY: () => LOCK_DISABLED_KEY,
     LOCK_FAIL_KEY: () => LOCK_FAIL_KEY,
     LOCK_INIT_KEY: () => LOCK_INIT_KEY,
     LOCK_KEY: () => LOCK_KEY,
@@ -1401,6 +1402,7 @@
   var LOCK_KEY = "salary_calc_lock_pwd_v1";
   var LOCK_FAIL_KEY = "salary_calc_lock_fail_v1";
   var LOCK_INIT_KEY = "salary_calc_lock_init_v1";
+  var LOCK_DISABLED_KEY = "salary_calc_lock_disabled_v1";
   var SOCIAL_PARAMS_KEY = "salary_calc_sz_social_params_v1";
   var EMPLOYMENT_KEY = "salary_calc_sz_employment_v1";
   var EXTRA_DEDUCT_KEY = "salary_calc_sz_extra_deduct_v1";
@@ -2648,7 +2650,11 @@
 
   // src/lock.ts
   var $ = (id) => document.getElementById(id);
-  var bound = false;
+  var currentIsSetup = false;
+  var actionHandler = null;
+  var skipHandler = null;
+  var uiBound = false;
+  var forceSetup = false;
   var unlocked = false;
   var unlockedAt = 0;
   var UNLOCK_GRACE_MS = 1500;
@@ -2690,9 +2696,12 @@
     const mins = Math.ceil(secs / 60);
     return `\u5BC6\u7801\u9519\u8BEF\u6B21\u6570\u8FC7\u591A\uFF0C\u8BF7 ${mins} \u5206\u949F\u540E\u518D\u8BD5`;
   }
-  function resolveMode(storedPwd, initMarked) {
+  function resolveMode(storedPwd, initMarked, disabled) {
     if (storedPwd) {
       return "unlock";
+    }
+    if (disabled) {
+      return "off";
     }
     return initMarked ? "lost" : "setup";
   }
@@ -2704,7 +2713,12 @@
         return false;
       }
       await AppStore.setNow(LOCK_INIT_KEY, "1");
+      try {
+        AppStore.remove(LOCK_DISABLED_KEY);
+      } catch (e) {
+      }
       writeFailState({ n: 0, until: 0 });
+      notifyLockChanged();
       return true;
     } catch (e) {
       return false;
@@ -2717,6 +2731,12 @@
     }
     AppStore.set(LOCK_KEY, makeVerifier(stored), { immediate: true });
   }
+  function notifyLockChanged() {
+    try {
+      document.dispatchEvent(new CustomEvent("salary-lock-changed"));
+    } catch (e) {
+    }
+  }
   function dismissLockScreen() {
     const ls = $("lockScreen");
     const le = $("lockError");
@@ -2724,6 +2744,44 @@
     if (le) le.style.display = "none";
     unlocked = true;
     unlockedAt = Date.now();
+  }
+  function bindUiOnce() {
+    if (uiBound) {
+      return;
+    }
+    const lb = $("lockBtn");
+    const li = $("lockInput");
+    const li2 = $("lockInput2");
+    const bio = $("lockBio");
+    const skip = $("lockSkip");
+    if (!lb || !li || !li2) {
+      return;
+    }
+    uiBound = true;
+    lb.addEventListener("click", () => {
+      if (actionHandler) actionHandler();
+    });
+    li.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (currentIsSetup) li2.focus();
+        else if (actionHandler) actionHandler();
+      }
+    });
+    li2.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (actionHandler) actionHandler();
+      }
+    });
+    if (bio) {
+      bio.addEventListener("click", doBiometricUnlock);
+    }
+    if (skip) {
+      skip.addEventListener("click", () => {
+        if (skipHandler) skipHandler();
+      });
+    }
   }
   function doBiometricUnlock() {
     const le = $("lockError");
@@ -2799,8 +2857,22 @@
       migrateLegacyPlaintext();
       const storedPwd = AppStore.getSync(LOCK_KEY);
       const initMarked = AppStore.getSync(LOCK_INIT_KEY) === "1";
-      const mode = resolveMode(storedPwd, initMarked);
+      const disabled = AppStore.getSync(LOCK_DISABLED_KEY) === "1";
+      let mode = resolveMode(storedPwd, initMarked, disabled);
+      if (forceSetup) {
+        mode = "setup";
+        forceSetup = false;
+      }
+      if (mode === "off") {
+        if (ls) ls.style.display = "none";
+        unlocked = true;
+        return;
+      }
+      if (ls) ls.style.display = "flex";
       const isSetup = mode === "setup" || mode === "lost";
+      currentIsSetup = isSetup;
+      const skip = $("lockSkip");
+      if (skip) skip.style.display = isSetup ? "block" : "none";
       if (mode === "setup") {
         lic.textContent = "\u{1F510}";
         lt.textContent = "\u8BBE\u7F6E\u5BC6\u7801";
@@ -2869,6 +2941,7 @@
               return;
             }
             dismissLockScreen();
+            notifyLockChanged();
             AppBridge.isBiometricAvailable().then((available) => {
               if (!available) {
                 return;
@@ -2927,26 +3000,19 @@
           li.focus();
         }
       }
-      if (!bound) {
-        bound = true;
-        lb.addEventListener("click", tryAction);
-        li.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            if (isSetup) li2.focus();
-            else tryAction();
-          }
-        });
-        li2.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            tryAction();
-          }
-        });
-        if (bio) {
-          bio.addEventListener("click", doBiometricUnlock);
+      actionHandler = tryAction;
+      skipHandler = () => {
+        try {
+          AppStore.remove(LOCK_KEY);
+          AppStore.remove(LOCK_INIT_KEY);
+          AppStore.remove(LOCK_FAIL_KEY);
+          AppStore.set(LOCK_DISABLED_KEY, "1", { immediate: true });
+        } catch (e) {
         }
-      }
+        dismissLockScreen();
+        notifyLockChanged();
+      };
+      bindUiOnce();
       setTimeout(() => {
         if (!li || unlocked) {
           return;
@@ -2956,6 +3022,27 @@
         }
         li.focus();
       }, 300);
+    },
+    /** Open the lock setup screen (used from settings when password lock is off). */
+    showSetup() {
+      forceSetup = true;
+      this.init();
+    },
+    /** Turn off the password lock and remember the choice for future launches. */
+    disable() {
+      try {
+        AppStore.remove(LOCK_KEY);
+        AppStore.remove(LOCK_INIT_KEY);
+        AppStore.remove(LOCK_FAIL_KEY);
+        AppStore.set(LOCK_DISABLED_KEY, "1", { immediate: true });
+      } catch (e) {
+      }
+      dismissLockScreen();
+      notifyLockChanged();
+    },
+    /** Whether a password is currently configured. */
+    isEnabled() {
+      return !!AppStore.getSync(LOCK_KEY);
     },
     /**
      * Re-display the lock screen (e.g. when the app resumes).

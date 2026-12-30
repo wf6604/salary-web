@@ -1,5 +1,5 @@
 /* iOS 版离线缓存：页面 + 桥接脚本 + 图标。改动页面后把 CACHE 版本号 +1。 */
-const CACHE = 'salary-friend-v11';
+const CACHE = 'salary-friend-v12';
 const ASSETS = [
   './',
   './index.html',
