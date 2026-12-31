@@ -348,6 +348,13 @@ footer{text-align:center;font-size:11px;color:#9aa3b8;margin-top:20px;line-heigh
 .row-btns{display:flex;gap:8px;}
 .row-btns .mini-btn{margin-left:0;flex:1;justify-content:center;font-size:12px;padding:8px 6px;}
 .mini-btn.danger{background:#fdecec;border-color:#f5b5b5;color:#c62828;}
+.oi-list{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+.oi-row{display:flex;gap:6px;align-items:center;}
+.oi-row input{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:13px;font-family:inherit;background:var(--card);color:var(--text);min-width:0;box-sizing:border-box;}
+.oi-row .oi-name{flex:1.25;}
+.oi-row .oi-amount{flex:1;text-align:right;}
+.oi-row .oi-del{flex-shrink:0;margin-left:0;padding:9px 9px;font-size:11px;}
+.oi-empty{font-size:12px;color:var(--muted);padding:6px 0;line-height:1.6;}
 .social-params{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;}
 .social-params>summary{font-size:12.5px;color:var(--muted);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding:4px 0;user-select:none;}
 .social-params>summary::-webkit-details-marker{display:none;}
@@ -879,6 +886,12 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
       <span class="hint" id="bonusPolicyHint" style="display:block;"></span>
     </div>
   </div>
+  <details class="more-income" id="otherIncomeBox">
+    <summary>其他收入（兼职 / 副业等，税后到手）<span class="hint" id="otherIncomeTotal" style="margin-left:auto;">¥0</span></summary>
+    <div class="oi-list" id="otherIncomeList"></div>
+    <div class="row-btns" style="margin-top:8px;"><button type="button" class="mini-btn" id="otherIncomeAdd">＋ 添加一份收入</button></div>
+    <div class="hint" style="margin-top:7px;line-height:1.6;">只计入「可支配总额」，不参与工资累计预扣和个税计算；适合已经扣完税的兼职 / 副业等收入。</div>
+  </details>
   <div class="bonus-note" id="bonusNote" style="display:none;"><span class="icon">💰</span><div>本月年终奖 <b id="bonusAmount">¥0</b>，单独计税，不影响工资累计预扣。年终奖个税 <b id="bonusTaxDisplay">¥0</b>。</div></div>
   <div class="bonus-trap" id="bonusTrap" style="display:none;"><span class="icon">⚠️</span><div>年终奖 <b id="trapAmount">¥0</b> 落在「多发少得」区间。建议降至 <b id="trapSuggest">¥0</b>，可多到手 <b id="trapSave">¥0</b>。</div></div>
   <div class="bonus-compare" id="bonusCompare" style="display:none;"></div>
@@ -1058,6 +1071,12 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
     <button class="btn-csv" id="btnSimulate" type="button">🧪 开始模拟</button>
   </details>
 
+  <details class="social-params" id="savingGoalBox">
+    <summary>🎯 存钱目标<span class="hint" style="margin-left:auto;" id="savingGoalHint">未设置</span></summary>
+    <div class="grid">
+      <div class="field full span2"><label>每月存钱目标（元）</label><input type="number" id="savingGoalInput" min="0" max="10000000" step="100" inputmode="decimal" placeholder="例如 3000"><span class="hint">按每月「可支配总额」统计完成进度；不设目标留空即可</span></div>
+    </div>
+  </details>
   <details class="social-params" id="reconcileBox">
     <summary>🧾 工资条对账<span class="hint" style="margin-left:auto;">录入工资条自动比对</span></summary>
     <div class="grid">
@@ -1150,6 +1169,7 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
   <div class="net-box">
     <div class="net-row"><span class="lbl">工资卡实发</span><span class="val" id="netPay">¥0</span></div>
     <div class="net-row"><span class="lbl">公积金提取</span><span class="val pos" id="withdrawDisplay">+¥0</span></div>
+    <div class="net-row" id="otherIncomeSummaryRow" style="display:none;"><span class="lbl">其他收入（税后）</span><span class="val pos" id="otherIncomeDisplay">+¥0</span></div>
     <div class="net-row divider"><span class="lbl">可支配总额</span><span class="val" id="disposable">¥0</span></div>
     <div class="net-row" id="fundBalanceSummaryRow" style="display:none;"><span class="lbl">🏦 公积金账户余额</span><span class="val gold" id="fundBalanceSummary">¥0</span></div>
   </div>
@@ -2444,7 +2464,7 @@ function computeYearData(year,curYM){
   for(var m=1;m<=12;m++){
     var ym=year+'-'+pad2(m),d=(ym===curYM)?cd:readMonthData(ym),hd=!!d;
     if(!d)d={};
-    var inc=dataIncome(d),bon=dataBonus(d),ins=dataInsurance(d, ym),ded=dataDeductions(d),wd=dataWithdraw(d),bal=dataFundBalance(d);
+    var inc=dataIncome(d),bon=dataBonus(d),ins=dataInsurance(d, ym),ded=dataDeductions(d),wd=dataWithdraw(d),bal=dataFundBalance(d),oi=(typeof getOtherIncomeTotal==='function')?getOtherIncomeTotal(ym):0;
     var st=0;
     if(m<=tm&&hd&&!(jm>0&&m<jm)){
       mc++;ci+=inc;cin+=ins;
@@ -2456,12 +2476,12 @@ function computeYearData(year,curYM){
       var av=parseFloat(adjMap[ym]);
       if(isFinite(av)){st+=av;if(st<0)st=0;}
     }
-    var bt=(hd&&sep)?calcBonusTax(bon):0,tt=st+bt,ti=inc+bon,net=ti-ins-ded-tt,disp=net+wd;
-    res.push({month:m,ym:ym,hasData:hd,income:inc,bonus:bon,totalIncome:ti,insurance:ins,insurancePaid:isInsuranceEnabled(d),deductions:ded,salaryTax:st,bonusTax:bt,tax:tt,withdraw:wd,net:net,disposable:disp,fundBalance:bal});
+    var bt=(hd&&sep)?calcBonusTax(bon):0,tt=st+bt,ti=inc+bon,net=ti-ins-ded-tt,disp=net+wd+oi;
+    res.push({month:m,ym:ym,hasData:hd,income:inc,bonus:bon,totalIncome:ti,insurance:ins,insurancePaid:isInsuranceEnabled(d),deductions:ded,salaryTax:st,bonusTax:bt,tax:tt,withdraw:wd,other:oi,net:net,disposable:disp,fundBalance:bal});
   }
   return{months:res,finalCumIncome:ci,finalCumInsurance:cin,finalSalaryTax:cstp,monthsCount:mc,bonusMerged:!sep};
 }
-function calcCompareWithPrev(){var p=addMonths(currentMonth,-1),pd=readMonthData(p);if(!pd)return null;var pt=calcMonthTaxFor(p),pi=dataIncome(pd)+dataBonus(pd),pin=dataInsurance(pd, p),pde=dataDeductions(pd),pwd=dataWithdraw(pd),pn=pi-pin-pde-pt.totalTax,pd2=pn+pwd;return{ym:p,disposable:pd2};}
+function calcCompareWithPrev(){var p=addMonths(currentMonth,-1),pd=readMonthData(p);if(!pd)return null;var pt=calcMonthTaxFor(p),pi=dataIncome(pd)+dataBonus(pd),pin=dataInsurance(pd, p),pde=dataDeductions(pd),pwd=dataWithdraw(pd),pn=pi-pin-pde-pt.totalTax,poi=(typeof getOtherIncomeTotal==='function')?getOtherIncomeTotal(p):0,pd2=pn+pwd+poi;return{ym:p,disposable:pd2};}
 var tipTimer=null;
 /* 错误日志：静默 catch 会让「数据没存上」看起来像「一切正常」。
    这里只做两件事 —— 记进环形缓冲区（出问题时在控制台敲 __errLog() 就能看），
@@ -2733,6 +2753,7 @@ function clearWidgetState(force){
 /* 这个月是否没有任何实际金额（没存档 / 全 0）。空月份不该推 0 上去。 */
 function isMonthBlank(d){
   if(!d)return true;
+  if(typeof getOtherIncomeTotal==='function'&&getOtherIncomeTotal(currentMonth)>0)return false;
   return !(dataIncome(d)>0||dataBonus(d)>0||dataWithdraw(d)>0);
 }
 function syncWidget(disp,earn,tax){
@@ -2764,13 +2785,13 @@ var sbi=fin(d.socialBase),fbi=fin(d.fundBase),fr=(fin(d.fundRate)||5)/100,frc=FU
 var slims=socialLimitsFor(currentMonth);
 var pmin=slims.pensionMin,pmax=slims.pensionMax,mmin=slims.medicalMin,mmax=slims.medicalMax,umin=slims.unemployMin,umax=slims.unemployMax;
 var pen=0,med=0,une=0,fun=0,fco=0,ti=0;if(io){pen=clamp(sbi,pmin,pmax)*RATE_PENSION;med=clamp(sbi,mmin,mmax)*RATE_MEDICAL;une=clamp(sbi,umin,umax)*RATE_UNEMPLOY;fun=fbi*fr;fco=fbi*frc;ti=pen+med+une+fun;}
-var txi=calcMonthTaxFor(currentMonth),tax=txi.totalTax,wd=dataWithdraw(d),net=te-ti-tdd-tax,disp=net+wd;
+var txi=calcMonthTaxFor(currentMonth),tax=txi.totalTax,wd=dataWithdraw(d),oi=(typeof getOtherIncomeTotal==='function')?getOtherIncomeTotal(currentMonth):0,net=te-ti-tdd-tax,disp=net+wd+oi;
 $('totalEarn').textContent=fmt(te);$('earnSub').textContent=bon>0?'含年终奖 '+fmtInt(bon):'';
 $('totalInsurance').textContent='-'+fmt(ti);$('insuranceSub').textContent=io?'':'本月未缴纳';
 $('totalDeduct').textContent='-'+fmt(tdd);
 $('totalTax').textContent='-'+fmt(tax);
 if(txi.monthsCount>0){if(txi.bonusAmount>0){$('taxSub').textContent='工资税 '+fmtInt(txi.salaryTax)+' + 年终奖税 '+fmtInt(txi.bonusTax);}else{$('taxSub').textContent='累计已缴 '+fmtInt(txi.cumTaxPaid);}}else{$('taxSub').textContent='';}
-$('netPay').textContent=fmt(net);$('withdrawDisplay').textContent='+'+fmt(wd);$('disposable').textContent=fmt(disp);$('mobileNet').textContent=fmt(disp);
+$('netPay').textContent=fmt(net);$('withdrawDisplay').textContent='+'+fmt(wd);var oir=$('otherIncomeSummaryRow');if(oir){oir.style.display=oi>0?'flex':'none';if(oi>0)$('otherIncomeDisplay').textContent='+'+fmt(oi);} $('disposable').textContent=fmt(disp);$('mobileNet').textContent=fmt(disp);
 var cmp=calcCompareWithPrev(),cr=$('compareRow');
 if(cmp){var df=disp-cmp.disposable,ve=$('compareVal');$('compareLabel').textContent='较 '+formatYM(cmp.ym);if(Math.abs(df)<0.01){ve.textContent='持平';ve.className='val same';}else if(df>0){ve.textContent='▲ '+fmt(df);ve.className='val up';}else{ve.textContent='▼ '+fmt(Math.abs(df));ve.className='val down';}cr.style.display='flex';}else{cr.style.display='none';}
 var h='';
@@ -2848,6 +2869,7 @@ var existed=!!readMonthData(ym),extend=ym>latest&&latest!=='';
 var nowYM2=getYM(new Date()),isFuture=ym>nowYM2;
 currentMonth=ym;
 var br=loadMonth(ym);
+if(typeof renderOtherIncome==='function')renderOtherIncome();
 syncSliderLabels();updateInsuranceDisabled();updateMonthUI();
 /* 折算标准面板里写着「本月应出勤 X + 法定 Y = 计薪 Z」，换月必须跟着重算，
    否则会一直停在初始化那个月的数字。 */
@@ -2909,9 +2931,9 @@ function resetSelectedForView(){var today=new Date();if(calState.viewY===today.g
 function setCalendarMonth(ym){var p=parseYM(ym);if(calState.viewY===p.y&&calState.viewM===p.m){syncOTFromCalendar();return;}calState.viewY=p.y;calState.viewM=p.m;resetSelectedForView();renderGrid();renderBanner();updateDetailForSelected();syncOTFromCalendar();}
 function isMonthEnd(){var now=new Date(),y=now.getFullYear(),m=now.getMonth(),ld=new Date(y,m+1,0).getDate(),d=now.getDate();if(d>=ld-2)return true;if(d>=ld-6){var dw=now.getDay();if(dw===0||dw===6)return true;}return false;}
 function buildVerdict(wd,rd,ld,ot,net){var t=wd+rd+ld,rr=t>0?rd/t:0;var ol;if(ot===0)ol=0;else if(ot<=20)ol=1;else if(ot<=40)ol=2;else if(ot<=60)ol=3;else if(ot<=80)ol=4;else ol=5;var rl;if(rr>=0.30)rl=0;else if(rr>=0.25)rl=1;else if(rr>=0.18)rl=2;else if(rr>=0.10)rl=3;else rl=4;var il;if(net>=20000)il=0;else if(net>=15000)il=1;else if(net>=10000)il=2;else if(net>=6000)il=3;else il=4;var sc=ol+rl+il,lv,em;if(sc<=2){lv='level-1';em='🌿';}else if(sc<=5){lv='level-2';em='🍃';}else if(sc<=8){lv='level-3';em='☕';}else if(sc<=11){lv='level-4';em='💪';}else{lv='level-5';em='❤️';}var od;if(ot===0)od='一次班都没加，摸鱼技术已出神入化';else if(ot<=20)od='加班 '+ot+' 小时，属于「意思一下」级别';else if(ot<=40)od='加班 '+ot+' 小时，中规中矩的打工人';else if(ot<=60)od='加班 '+ot+' 小时，开始有点上头了';else if(ot<=80)od='加班 '+ot+' 小时，快把公司当家了';else od='加班 '+ot+' 小时，人已经住在工位上了';var rd2;if(rr>=0.30)rd2='休息时间管够，羡慕';else if(rr>=0.25)rd2='休息还算体面';else if(rr>=0.18)rd2='休息被压缩了不少';else if(rr>=0.10)rd2='休息≈传说，听说过没见过';else rd2='休息是什么？能吃吗';var id;if(net>=20000)id='到手 '+fmtInt(net)+'，这工资我酸了';else if(net>=15000)id='到手 '+fmtInt(net)+'，日子过得挺滋润';else if(net>=10000)id='到手 '+fmtInt(net)+'，稳稳的幸福';else if(net>=6000)id='到手 '+fmtInt(net)+'，勉强够活得有尊严';else id='到手 '+fmtInt(net)+'，钱包在哭';var op='本月上班 <b>'+wd+' 天</b>、休息 <b>'+rd+' 天</b>';if(ld>0)op+='、请假 <b>'+ld+' 天</b>';op+='，'+od+'，'+rd2+'，'+id+'。';var cl;if(sc<=2)cl='这个月的你，<b>钱多事少觉管够</b>虽然没全占，但已经赢了大半个职场，继续躺赢～';else if(sc<=5)cl='整体混得不错，<b>收入和付出基本对得起彼此</b>，保持这个节奏，别飘。';else if(sc<=8)cl='中规中矩的一个月，<b>别把自己熬成加班机器</b>，记得给自己放个假。';else if(sc<=11)cl='<b>这个月属实辛苦了</b>，钱是赚到了，但头发和身体别搭进去，下个月对自己好点。';else cl='<b>钱少事多还累，这班上得属实憋屈</b>，认真想想是不是该换个活法，别一棵树上吊死。';if(ot>60&&net<8000)cl+='<br>加班一堆到手没几个钱，<b>算算时薪你可能不如去楼下摆摊</b>，真不是开玩笑。';else if(ot===0&&net>=15000)cl+='<br>不加班还能拿这么多，<b>这份工作堪称「钱多事少」的典范</b>，请务必珍惜（别声张）。';else if(ot<=20&&net>=10000&&rr>=0.25)cl+='<br>活不多、钱不少、休息够，<b>你这不是上班，是带薪养生</b>。';if(ld>=3)cl+='<br>请假 <b>'+ld+' 天</b>，看来是攒够假期了——好好歇，别急着回来当劳模。';else if(ld>0)cl+='<br>请了 '+ld+' 天假，劳逸结合是对的，别有负罪感。';return{level:lv,emoji:em,text:op+cl};}
-function renderMonthSummary(){var msBody=$('msBody');if(!msBody)return;var data=readMonthData(currentMonth)||{},p=parseYM(currentMonth);$('msMonthBadge').textContent=p.m+'月';var hd=data&&(parseFloat(data.baseSalary)>0||parseFloat(data.performance)>0||parseFloat(data.housingAllow)>0||parseFloat(data.mealAllow)>0||parseFloat(data.annualBonus)>0);if(!hd){msBody.innerHTML='<div class="ms-empty">本月还没有录入收入数据<br><span style="font-size:11px;">切换到对应月份填写后，这里会自动汇总</span></div>';return;}var dim=new Date(p.y,p.m,0).getDate(),nf=new Date(),ic=(currentMonth===getYM(nf)),dc=ic?Math.min(nf.getDate(),dim):dim;var wd=0,rd=0,ld=0,ow=0,oe=0,oh=0;var wm={},om={};try{wm=JSON.parse(AppStore.getSync(WORK_STATUS_KEY)||'{}');}catch(e){logErr('读取日历标记',e,false);}try{om=JSON.parse(AppStore.getSync(OT_DATA_KEY)||'{}');}catch(e){logErr('读取加班记录',e,false);}for(var d=1;d<=dc;d++){var date=new Date(p.y,p.m-1,d),k=date.getFullYear()+'-'+pad2(date.getMonth()+1)+'-'+pad2(date.getDate()),rate=getRateInfoForSummary(date).rate,ws;if(wm[k]==='work'||wm[k]==='rest'||wm[k]==='personal'||wm[k]==='sick'||wm[k]==='annual')ws=wm[k];else ws=(rate===1.5)?'work':'rest';if(ws==='work')wd++;else if(ws==='rest')rd++;else ld++;var h=fin(om[k]);if(h>0){if(rate===1.5)ow+=h;else if(rate===2)oe+=h;else if(rate===3)oh+=h;}}ow=Math.round(ow*10)/10;oe=Math.round(oe*10)/10;oh=Math.round(oh*10)/10;var ot=Math.round((ow+oe+oh)*10)/10;
+function renderMonthSummary(){var msBody=$('msBody');if(!msBody)return;var data=readMonthData(currentMonth)||{},p=parseYM(currentMonth);$('msMonthBadge').textContent=p.m+'月';var hd=(data&&(parseFloat(data.baseSalary)>0||parseFloat(data.performance)>0||parseFloat(data.housingAllow)>0||parseFloat(data.mealAllow)>0||parseFloat(data.annualBonus)>0))||(typeof getOtherIncomeTotal==='function'&&getOtherIncomeTotal(currentMonth)>0);if(!hd){msBody.innerHTML='<div class="ms-empty">本月还没有录入收入数据<br><span style="font-size:11px;">切换到对应月份填写后，这里会自动汇总</span></div>';return;}var dim=new Date(p.y,p.m,0).getDate(),nf=new Date(),ic=(currentMonth===getYM(nf)),dc=ic?Math.min(nf.getDate(),dim):dim;var wd=0,rd=0,ld=0,ow=0,oe=0,oh=0;var wm={},om={};try{wm=JSON.parse(AppStore.getSync(WORK_STATUS_KEY)||'{}');}catch(e){logErr('读取日历标记',e,false);}try{om=JSON.parse(AppStore.getSync(OT_DATA_KEY)||'{}');}catch(e){logErr('读取加班记录',e,false);}for(var d=1;d<=dc;d++){var date=new Date(p.y,p.m-1,d),k=date.getFullYear()+'-'+pad2(date.getMonth()+1)+'-'+pad2(date.getDate()),rate=getRateInfoForSummary(date).rate,ws;if(wm[k]==='work'||wm[k]==='rest'||wm[k]==='personal'||wm[k]==='sick'||wm[k]==='annual')ws=wm[k];else ws=(rate===1.5)?'work':'rest';if(ws==='work')wd++;else if(ws==='rest')rd++;else ld++;var h=fin(om[k]);if(h>0){if(rate===1.5)ow+=h;else if(rate===2)oe+=h;else if(rate===3)oh+=h;}}ow=Math.round(ow*10)/10;oe=Math.round(oe*10)/10;oh=Math.round(oh*10)/10;var ot=Math.round((ow+oe+oh)*10)/10;
 // ===== 修改点：传入 currentMonth =====
-var inc=dataIncome(data),ins=dataInsurance(data, currentMonth),ded=dataDeductions(data),wd2=dataWithdraw(data),txi=calcMonthTaxFor(currentMonth),tax=txi.totalTax,net=inc-ins-ded-tax,disp=net+wd2,bon=dataBonus(data);var pym=addMonths(currentMonth,-1),pd=readMonthData(pym),ch='';if(pd){var pt=calcMonthTaxFor(pym),pi=dataIncome(pd)+dataBonus(pd),pin=dataInsurance(pd, pym),pde=dataDeductions(pd),pwd=dataWithdraw(pd),pn=pi-pin-pde-pt.totalTax,pdp=pn+pwd,df=disp-pdp,dc2,ds,dt;if(Math.abs(df)<0.01){dc2='same';ds='';dt='持平';}else if(df>0){dc2='up';ds='↑';dt='+'+fmtInt(df);}else{dc2='down';ds='↓';dt='-'+fmtInt(Math.abs(df));}ch='<div class="ms-section"><div class="ms-section-title"><span class="ic">📊</span>与上月对比</div><div class="ms-compare"><span class="lbl">可支配总额</span><span class="val '+dc2+'">'+ds+' '+dt+'</span><span class="sub">上月 '+fmtInt(pdp)+'</span></div></div>';}var v=buildVerdict(wd,rd,ld,ot,net),lv=v.level,em=v.emoji,vt=v.text;var h='';h+='<div class="ms-section"><div class="ms-section-title"><span class="ic">📅</span>本月出勤'+(ic?'（截至今日）':'')+'</div><div class="ms-grid"><div class="ms-item"><div class="lbl">上班</div><div class="num blue">'+wd+'<span class="unit">天</span></div></div><div class="ms-item"><div class="lbl">休息</div><div class="num green">'+rd+'<span class="unit">天</span></div></div><div class="ms-item"><div class="lbl">请假</div><div class="num gold">'+ld+'<span class="unit">天</span></div></div></div></div>';h+='<div class="ms-section"><div class="ms-section-title"><span class="ic">⏰</span>加班统计</div><div class="ms-grid"><div class="ms-item"><div class="lbl">平时 1.5×</div><div class="num">'+ow+'<span class="unit">h</span></div></div><div class="ms-item"><div class="lbl">周末 2×</div><div class="num">'+oe+'<span class="unit">h</span></div></div><div class="ms-item"><div class="lbl">法定 3×</div><div class="num">'+oh+'<span class="unit">h</span></div></div></div></div>';h+='<div class="ms-section"><div class="ms-section-title"><span class="ic">💰</span>薪资汇总</div><div class="ms-pay-list"><div class="ms-pay-row"><span class="k">应发总额'+(bon>0?'（含年终奖 '+fmtInt(bon)+'）':'')+'</span><span class="v">'+fmt(inc)+'</span></div><div class="ms-pay-row"><span class="k">五险一金（个人）</span><span class="v neg">-'+fmt(ins)+'</span></div><div class="ms-pay-row"><span class="k">其他扣款</span><span class="v neg">-'+fmt(ded)+'</span></div><div class="ms-pay-row"><span class="k">个税'+(txi.bonusAmount>0?'（含年终奖税 '+fmtInt(txi.bonusTax)+'）':'')+'</span><span class="v neg">-'+fmt(tax)+'</span></div><div class="ms-pay-row highlight"><span class="k">实发到手</span><span class="v">'+fmt(net)+'</span></div>'+(wd2>0?'<div class="ms-pay-row"><span class="k">＋ 公积金提取</span><span class="v pos">+'+fmt(wd2)+'</span></div><div class="ms-pay-row highlight"><span class="k">可支配总额</span><span class="v">'+fmt(disp)+'</span></div>':'')+'</div></div>';h+=ch;h+='<div class="ms-section"><div class="ms-section-title"><span class="ic">💬</span>综合评语</div><div class="ms-verdict '+lv+'"><span class="emoji">'+em+'</span><div class="text">'+vt+'</div></div></div>';msBody.innerHTML=h;}
+var inc=dataIncome(data),ins=dataInsurance(data, currentMonth),ded=dataDeductions(data),wd2=dataWithdraw(data),oi2=(typeof getOtherIncomeTotal==='function')?getOtherIncomeTotal(currentMonth):0,txi=calcMonthTaxFor(currentMonth),tax=txi.totalTax,net=inc-ins-ded-tax,disp=net+wd2+oi2,bon=dataBonus(data);var pym=addMonths(currentMonth,-1),pd=readMonthData(pym),ch='';if(pd){var pt=calcMonthTaxFor(pym),pi=dataIncome(pd)+dataBonus(pd),pin=dataInsurance(pd, pym),pde=dataDeductions(pd),pwd=dataWithdraw(pd),pn=pi-pin-pde-pt.totalTax,pdp=pn+pwd,df=disp-pdp,dc2,ds,dt;if(Math.abs(df)<0.01){dc2='same';ds='';dt='持平';}else if(df>0){dc2='up';ds='↑';dt='+'+fmtInt(df);}else{dc2='down';ds='↓';dt='-'+fmtInt(Math.abs(df));}ch='<div class="ms-section"><div class="ms-section-title"><span class="ic">📊</span>与上月对比</div><div class="ms-compare"><span class="lbl">可支配总额</span><span class="val '+dc2+'">'+ds+' '+dt+'</span><span class="sub">上月 '+fmtInt(pdp)+'</span></div></div>';}var v=buildVerdict(wd,rd,ld,ot,net),lv=v.level,em=v.emoji,vt=v.text;var h='';h+='<div class="ms-section"><div class="ms-section-title"><span class="ic">📅</span>本月出勤'+(ic?'（截至今日）':'')+'</div><div class="ms-grid"><div class="ms-item"><div class="lbl">上班</div><div class="num blue">'+wd+'<span class="unit">天</span></div></div><div class="ms-item"><div class="lbl">休息</div><div class="num green">'+rd+'<span class="unit">天</span></div></div><div class="ms-item"><div class="lbl">请假</div><div class="num gold">'+ld+'<span class="unit">天</span></div></div></div></div>';h+='<div class="ms-section"><div class="ms-section-title"><span class="ic">⏰</span>加班统计</div><div class="ms-grid"><div class="ms-item"><div class="lbl">平时 1.5×</div><div class="num">'+ow+'<span class="unit">h</span></div></div><div class="ms-item"><div class="lbl">周末 2×</div><div class="num">'+oe+'<span class="unit">h</span></div></div><div class="ms-item"><div class="lbl">法定 3×</div><div class="num">'+oh+'<span class="unit">h</span></div></div></div></div>';h+='<div class="ms-section"><div class="ms-section-title"><span class="ic">💰</span>薪资汇总</div><div class="ms-pay-list"><div class="ms-pay-row"><span class="k">应发总额'+(bon>0?'（含年终奖 '+fmtInt(bon)+'）':'')+'</span><span class="v">'+fmt(inc)+'</span></div><div class="ms-pay-row"><span class="k">五险一金（个人）</span><span class="v neg">-'+fmt(ins)+'</span></div><div class="ms-pay-row"><span class="k">其他扣款</span><span class="v neg">-'+fmt(ded)+'</span></div><div class="ms-pay-row"><span class="k">个税'+(txi.bonusAmount>0?'（含年终奖税 '+fmtInt(txi.bonusTax)+'）':'')+'</span><span class="v neg">-'+fmt(tax)+'</span></div><div class="ms-pay-row highlight"><span class="k">实发到手</span><span class="v">'+fmt(net)+'</span></div>'+(wd2>0?'<div class="ms-pay-row"><span class="k">＋ 公积金提取</span><span class="v pos">+'+fmt(wd2)+'</span></div>':'')+(oi2>0?'<div class="ms-pay-row"><span class="k">＋ 其他收入（税后）</span><span class="v pos">+'+fmt(oi2)+'</span></div>':'')+((wd2>0||oi2>0)?'<div class="ms-pay-row highlight"><span class="k">可支配总额</span><span class="v">'+fmt(disp)+'</span></div>':'')+'</div></div>';h+=(typeof savingGoalSectionHTML==='function'?savingGoalSectionHTML(disp):'');h+=ch;h+='<div class="ms-section"><div class="ms-section-title"><span class="ic">💬</span>综合评语</div><div class="ms-verdict '+lv+'"><span class="emoji">'+em+'</span><div class="text">'+vt+'</div></div></div>';msBody.innerHTML=h;}
 function toggleSummary(){$('monthSummary').classList.toggle('open');if($('monthSummary').classList.contains('open')){$('msNewDot').style.display='none';$('monthSummary').classList.remove('active');try{AppStore.set('salary_calc_ms_read_'+currentMonth,'1');}catch(e){}}}
 function updateMonthSummary(){renderMonthSummary();var now=new Date(),nowYM=getYM(now),me=isMonthEnd(),ic=(currentMonth===nowYM),rk='salary_calc_ms_read_'+currentMonth,hr=false;try{hr=AppStore.getSync(rk)==='1';}catch(e){}if(ic&&me&&!hr){$('msNewDot').style.display='inline-block';$('monthSummary').classList.add('active');if(!$('monthSummary').classList.contains('open'))$('monthSummary').classList.add('open');}else{$('msNewDot').style.display='none';$('monthSummary').classList.remove('active');}}
 var WEATHER_CACHE_KEY='salary_calc_sz_weather_v2',WEATHER_CACHE_MINUTES=20;
@@ -3505,8 +3527,10 @@ function applyBackupObject(backup){
     try{ if(typeof loadSocialParams==='function')loadSocialParams(); }catch(e){logErr('重载社保参数',e,false);}
     try{ if(typeof syncSocialParamsUI==='function')syncSocialParamsUI(); }catch(e){logErr('刷新社保参数界面',e,false);}
     try{ if(typeof loadFundCompany==='function')loadFundCompany(); }catch(e){logErr('重载单位公积金比例',e,false);}
+    try{ if(typeof syncSavingGoalUI==='function')syncSavingGoalUI(); }catch(e){logErr('刷新存钱目标界面',e,false);}
   }
   loadMonth(currentMonth);
+  if(typeof renderOtherIncome==='function')renderOtherIncome();
   syncSliderLabels(); updateInsuranceDisabled(); updateMonthUI(); calc(); saveCurrentMonth();
   if(typeof renderGrid==='function'){ renderGrid(); renderBanner(); updateDetailForSelected(); }
   if(typeof syncOTFromCalendar==='function'){ syncOTFromCalendar(); }
@@ -3558,15 +3582,15 @@ var months=yearData.months;
 var filled=months.filter(function(m){ return m.hasData; });
 if(filled.length===0){ showToast('本年度还没有数据','warn'); return; }
 var lines=[];
-lines.push(['月份','应发工资','年终奖','五险一金','其他扣款','工资个税','年终奖个税','个税合计','工资卡实发','公积金提取','可支配总额','公积金账户余额'].join(','));
-var totals={income:0,bonus:0,insurance:0,deductions:0,salaryTax:0,bonusTax:0,tax:0,net:0,withdraw:0,disposable:0};
+lines.push(['月份','应发工资','年终奖','五险一金','其他扣款','工资个税','年终奖个税','个税合计','工资卡实发','公积金提取','其他收入（税后）','可支配总额','公积金账户余额'].join(','));
+var totals={income:0,bonus:0,insurance:0,deductions:0,salaryTax:0,bonusTax:0,tax:0,net:0,withdraw:0,other:0,disposable:0};
 filled.forEach(function(mo){
-lines.push([pad2(mo.month)+'月',mo.income.toFixed(2),mo.bonus.toFixed(2),mo.insurance.toFixed(2),mo.deductions.toFixed(2),mo.salaryTax.toFixed(2),mo.bonusTax.toFixed(2),mo.tax.toFixed(2),mo.net.toFixed(2),mo.withdraw.toFixed(2),mo.disposable.toFixed(2),mo.fundBalance.toFixed(2)].join(','));
+lines.push([pad2(mo.month)+'月',mo.income.toFixed(2),mo.bonus.toFixed(2),mo.insurance.toFixed(2),mo.deductions.toFixed(2),mo.salaryTax.toFixed(2),mo.bonusTax.toFixed(2),mo.tax.toFixed(2),mo.net.toFixed(2),mo.withdraw.toFixed(2),(mo.other||0).toFixed(2),mo.disposable.toFixed(2),mo.fundBalance.toFixed(2)].join(','));
 totals.income+=mo.income; totals.bonus+=mo.bonus; totals.insurance+=mo.insurance;
 totals.deductions+=mo.deductions; totals.salaryTax+=mo.salaryTax; totals.bonusTax+=mo.bonusTax;
-totals.tax+=mo.tax; totals.net+=mo.net; totals.withdraw+=mo.withdraw; totals.disposable+=mo.disposable;
+totals.tax+=mo.tax; totals.net+=mo.net; totals.withdraw+=mo.withdraw; totals.other+=(mo.other||0); totals.disposable+=mo.disposable;
 });
-lines.push(['合计',totals.income.toFixed(2),totals.bonus.toFixed(2),totals.insurance.toFixed(2),totals.deductions.toFixed(2),totals.salaryTax.toFixed(2),totals.bonusTax.toFixed(2),totals.tax.toFixed(2),totals.net.toFixed(2),totals.withdraw.toFixed(2),totals.disposable.toFixed(2),''].join(','));
+lines.push(['合计',totals.income.toFixed(2),totals.bonus.toFixed(2),totals.insurance.toFixed(2),totals.deductions.toFixed(2),totals.salaryTax.toFixed(2),totals.bonusTax.toFixed(2),totals.tax.toFixed(2),totals.net.toFixed(2),totals.withdraw.toFixed(2),totals.other.toFixed(2),totals.disposable.toFixed(2),''].join(','));
 var csv='\uFEFF'+lines.join('\r\n');
 var filename='salary-'+year+'.csv';
 /* 以前这里直接调 downloadFile()（<a download>）。Android WebView 没装
@@ -3610,8 +3634,8 @@ $('unmarkedAsAbsent').addEventListener('change',function(){calc();saveCurrentMon
 $('prevMonth').addEventListener('click',function(){switchMonth(addMonths(currentMonth,-1));});
 $('nextMonth').addEventListener('click',function(){switchMonth(addMonths(currentMonth,1));});
 $('monthCenter').addEventListener('click',function(){var ny=getYM(new Date());if(currentMonth!==ny)switchMonth(ny);});
-$('btnReset').addEventListener('click',function(){applyDefaults();syncSliderLabels();updateInsuranceDisabled();saveCurrentMonth();updateMonthUI();calc();showToast('已重置为默认值');});
-$('btnCopyPrev').addEventListener('click',function(){var p=addMonths(currentMonth,-1),pd=readMonthData(p);if(!pd){showToast('上月（'+formatYM(p)+'）无数据','warn');return;}var c={};Object.keys(pd).forEach(function(k){c[k]=pd[k];});c.annualBonus=0;applyData(c);syncSliderLabels();updateInsuranceDisabled();saveCurrentMonth();updateMonthUI();calc();showToast('已复制 '+formatYM(p)+' 数据（年终奖已清零）','warn');});
+$('btnReset').addEventListener('click',function(){applyDefaults();if(typeof clearOtherIncomeForMonth==='function')clearOtherIncomeForMonth(currentMonth);if(typeof renderOtherIncome==='function')renderOtherIncome();syncSliderLabels();updateInsuranceDisabled();saveCurrentMonth();updateMonthUI();calc();showToast('已重置为默认值');});
+$('btnCopyPrev').addEventListener('click',function(){var p=addMonths(currentMonth,-1),pd=readMonthData(p);if(!pd){showToast('上月（'+formatYM(p)+'）无数据','warn');return;}var c={};Object.keys(pd).forEach(function(k){c[k]=pd[k];});c.annualBonus=0;applyData(c);if(typeof copyOtherIncomeMonth==='function')copyOtherIncomeMonth(p,currentMonth);if(typeof renderOtherIncome==='function')renderOtherIncome();syncSliderLabels();updateInsuranceDisabled();saveCurrentMonth();updateMonthUI();calc();showToast('已复制 '+formatYM(p)+' 数据（年终奖已清零）','warn');});
 $('btnBackup').addEventListener('click',exportBackup);
 $('btnImport').addEventListener('click',function(){$('importFileInput').click();});
 $('importFileInput').addEventListener('change',function(){var f=this.files&&this.files[0];if(f){importBackup(f);this.value='';}});
@@ -3622,6 +3646,7 @@ $('btnClear').addEventListener('click',function(){if(window.confirm('确定要�
    于是它直接 return —— 旧记录反而原封不动留在存储里，年度汇总照旧算上
    这个月。用户实测「清空 12 月后还是显示已录入 6/12」就是这么来的。 */
 try{AppStore.remove(storageKey(currentMonth));}catch(e){logErr('删除月份存档',e,true);}
+if(typeof clearOtherIncomeForMonth==='function')clearOtherIncomeForMonth(currentMonth);if(typeof renderOtherIncome==='function')renderOtherIncome();
 updateMonthUI();calc();/* 必须放在 calc() 之后：calc() 会在 1200ms 后推一次小组件，这里要先把它取消掉，
    再让小组件回到占位文案——清空之后还挂着原来的数字是纯粹的误导。 */clearWidgetState(true);showToast('已清空 '+formatYM(currentMonth));}});
 $('btnYear').addEventListener('click',function(){saveCurrentMonth();if(window.YearReport&&YearReport.render){try{YearReport.render();}catch(e){renderYearSummary();}}else{renderYearSummary();}$('yearModal').classList.add('show');document.body.style.overflow='hidden';});
@@ -3685,7 +3710,7 @@ if(savedYM){currentMonth=savedYM;}
 else{var v6YM=AppStore.getSync(LEGACY_V6_CUR);if(v6YM)currentMonth=v6YM;}
 if(!readMonthData(currentMonth)){var v6Raw=AppStore.getSync(LEGACY_V6_KEY+currentMonth);if(v6Raw){try{var d6=JSON.parse(v6Raw);if(d6&&typeof d6==='object')AppStore.set(storageKey(currentMonth),JSON.stringify(d6));}catch(e){logErr('迁移 v6 数据',e,false);}}}
 }catch(e){logErr('初始化当前月份',e,false);}
-initAppearance();loadSocialParams();loadPayPlans();syncPayStdUI();loadFundCompany();loadMonth(currentMonth);syncSliderLabels();updateInsuranceDisabled();updateMonthUI();calc();saveCurrentMonth();bindEvents();bindSocialParams();bindPayStd();bindPrivacy();renderPolicyInfo();bindBackupExtra();initReconcile();initShortcuts();initWish();initBugReport();initWeatherCity();checkBackupReminder();
+initAppearance();loadSocialParams();loadPayPlans();syncPayStdUI();loadFundCompany();loadMonth(currentMonth);syncSliderLabels();updateInsuranceDisabled();updateMonthUI();calc();saveCurrentMonth();bindEvents();bindSocialParams();bindPayStd();bindPrivacy();renderPolicyInfo();bindBackupExtra();initReconcile();initSavingGoal();initOtherIncome();initShortcuts();initWish();initBugReport();initWeatherCity();checkBackupReminder();
 ['btnCalcMeal','btnCalcPerf'].forEach(function(id){var b=$(id);if(b)b.addEventListener('click',function(){fillMealPerf(id==='btnCalcPerf'?'perf':'meal');});});renderGrid();renderBanner();updateDetailForSelected();setTimeout(function(){setCalendarMonth(currentMonth);},50);initLock();loadWeather(false);
 }
 
@@ -3899,9 +3924,23 @@ function buildYear(year){
   var calibExtra=(typeof getTaxCalibExtra==='function')?getTaxCalibExtra():0;
   var calibAdj=(typeof getTaxAdjustMonthMap==='function')?getTaxAdjustMonthMap(year):null;
   var y=Finance.computeYear(year,inputs,p,calibExtra,financeSocialParams(),financePensionMinFor,calibAdj);
+  /* 其他收入（税后）只加进可支配，不参与工资累计预扣和年度汇算；
+     年度报表逐月展示和合计都要带上，否则汇总和首页对不上。 */
+  var otherIncomeTotal=0;
+  try{
+    if(typeof getOtherIncomeTotal==='function'&&y&&y.months){
+      y.months.forEach(function(mo){
+        var oi=getOtherIncomeTotal(year+'-'+p2(mo.month))||0;
+        mo.otherIncome=oi;
+        if(oi){mo.disposable=(mo.disposable||0)+oi;otherIncomeTotal+=oi;}
+      });
+      y.totalDisposable=(y.totalDisposable||0)+otherIncomeTotal;
+      y.otherIncomeTotal=otherIncomeTotal;
+    }
+  }catch(e){otherIncomeTotal=0;}
   var settleExtra=Math.max(extra,calibExtra);
   var s=Finance.settleYear(y,{extraDeduct:settleExtra,resetWithholding:p.resetWithholding,hasJobChange:p.enabled&&(p.joinMonth>0||p.leaveMonth>0),gapMonths:(p.enabled&&p.leaveMonth>0&&p.joinMonth>0)?Math.max(0,p.joinMonth-p.leaveMonth-1):0});
-  return {year:y,settle:s,profile:p,extra:extra,inputs:inputs};
+  return {year:y,settle:s,profile:p,extra:extra,inputs:inputs,otherIncomeTotal:otherIncomeTotal};
 }
 
 /* ---------- SVG 趋势图（分组柱 + 到手折线） ---------- */
@@ -4078,7 +4117,7 @@ function render(){
   var r=buildYear(year);
   if(!r){body.innerHTML='<div class="ys-empty">计算模块未加载</div>';return;}
   var y=r.year;
-  if(y.monthsCount===0){
+  if(y.monthsCount===0&&!(r.otherIncomeTotal>0)){
     body.innerHTML='<div class="ys-empty">本年度还没有任何月份的数据<br><span style="font-size:12px;">切换到对应月份填写后，这里会自动汇总</span></div>';
     return;
   }
@@ -4089,11 +4128,14 @@ function render(){
   var h='';
   /* 1. 关键指标卡 */
   h+='<div class="ys-legend" style="margin-top:0;">';
-  h+='<b>已录入 '+y.monthsCount+' / 12 个月</b>';
+  var shownMonths=y.monthsCount;y.months.forEach(function(mo){if(!mo.hasData&&(mo.otherIncome||0)>0)shownMonths++;});
+  h+='<b>已录入 '+shownMonths+' / 12 个月</b>';
   var noIns=0;y.months.forEach(function(mo){if(mo.hasData&&!mo.insurancePaid)noIns++;});
   if(noIns>0)h+='　·　<b style="color:var(--red);">'+noIns+' 个月未缴五险一金</b>';
   h+='<br>全年应发 <b>'+money(y.totalIncome+y.totalBonus)+'</b>　·　五险一金 <b>'+money(y.totalInsurance)+'</b>　·　个税 <b>'+money(y.totalTax)+'</b>';
-  h+='<br>全年到手 <b>'+money(y.totalNet)+'</b>　+　公积金提取 <b>'+money(y.totalWithdraw)+'</b>　=　<b style="color:var(--green);">可支配 '+money(y.totalDisposable)+'</b>';
+  h+='<br>全年到手 <b>'+money(y.totalNet)+'</b>　+　公积金提取 <b>'+money(y.totalWithdraw)+'</b>'
+    +(r.otherIncomeTotal>0?'　+　其他收入（税后）<b>'+money(r.otherIncomeTotal)+'</b>':'')
+    +'　=　<b style="color:var(--green);">可支配 '+money(y.totalDisposable)+'</b>';
   if(peak)h+='<br>💡 可支配最高的月份：<b>'+peak.month+'月</b>（'+money(peak.disposable)+'）';
   h+='</div>';
 
@@ -4113,26 +4155,32 @@ function render(){
 
   /* 4. 月度明细表（保留原有表格，数据来源统一为 Finance） */
   h+='<div style="margin-top:18px;font-size:13px;font-weight:700;color:var(--text);padding:0 2px 8px;">📑 月度明细</div>';
-  h+='<div class="ys-scroll"><table class="ys-table"><thead><tr><th>月份</th><th>应发</th><th>年终奖</th><th>五险一金</th><th>个税</th><th>实发</th><th>可支配</th></tr></thead><tbody>';
+  h+='<div class="ys-scroll"><table class="ys-table"><thead><tr><th>月份</th><th>应发</th><th>年终奖</th><th>五险一金</th><th>个税</th><th>其他收入</th><th>实发</th><th>可支配</th></tr></thead><tbody>';
   y.months.forEach(function(mo){
     var cl='';
     if(!mo.hasData)cl='empty';else if(mo.ym===currentMonth)cl='current';
     h+='<tr class="'+cl+'"><td>'+p2(mo.month)+'月'+(mo.gap?' <span style="color:var(--orange);font-size:10px;">断缴</span>':'')+'</td>';
-    if(mo.hasData){
-      h+='<td>'+money(mo.income)+'</td>';
-      h+=mo.bonus>0?'<td class="bonus">+'+money(mo.bonus)+'</td>':'<td style="color:#c8cedc;">—</td>';
-      h+=mo.insurancePaid?'<td class="neg">-'+money(mo.insurance)+'</td>':'<td class="neg" style="color:var(--muted);font-weight:500;">未缴</td>';
-      h+='<td class="neg">-'+money(mo.totalTax)+'</td>';
-      h+='<td>'+money(mo.net)+'</td>';
+    if(mo.hasData||(mo.otherIncome||0)>0){
+      if(mo.hasData){
+        h+='<td>'+money(mo.income)+'</td>';
+        h+=mo.bonus>0?'<td class="bonus">+'+money(mo.bonus)+'</td>':'<td style="color:#c8cedc;">—</td>';
+        h+=mo.insurancePaid?'<td class="neg">-'+money(mo.insurance)+'</td>':'<td class="neg" style="color:var(--muted);font-weight:500;">未缴</td>';
+        h+='<td class="neg">-'+money(mo.totalTax)+'</td>';
+      }else{
+        h+='<td style="color:#c8cedc;">—</td><td style="color:#c8cedc;">—</td><td style="color:#c8cedc;">—</td><td style="color:#c8cedc;">—</td>';
+      }
+      h+='<td>'+((mo.otherIncome||0)>0?'<span class="pos">+'+money(mo.otherIncome)+'</span>':'<span style="color:#c8cedc;">—</span>')+'</td>';
+      h+=mo.hasData?'<td>'+money(mo.net)+'</td>':'<td style="color:#c8cedc;">—</td>';
       h+='<td class="pos">'+money(mo.disposable)+'</td>';
     }else{
-      h+='<td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>';
+      h+='<td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>';
     }
     h+='</tr>';
   });
   h+='<tr class="total"><td>合计</td><td>'+money(y.totalIncome)+'</td>'
     +(y.totalBonus>0?'<td class="bonus">+'+money(y.totalBonus)+'</td>':'<td>—</td>')
     +'<td class="neg">-'+money(y.totalInsurance)+'</td><td class="neg">-'+money(y.totalTax)+'</td>'
+    +'<td>'+((r.otherIncomeTotal||0)>0?'<span class="pos">+'+money(r.otherIncomeTotal)+'</span>':'—')+'</td>'
     +'<td>'+money(y.totalNet)+'</td><td class="pos">'+money(y.totalDisposable)+'</td></tr>';
   h+='</tbody></table></div>';
 
@@ -5199,6 +5247,225 @@ function initBugReport(){
   loadBugDraft();
   syncBugEnv();
 }
+/* ===== 存钱目标 =====
+ * 全局设置：每月想存下多少钱（按「可支配总额」对比完成进度）。
+ * 只存一个数字，不进入工资/个税计算；在「本月总结」里展示进度，不占首页空间。 */
+var SAVING_GOAL_KEY='salary_calc_saving_goal_v1';
+function getSavingGoal(){
+  try{
+    var raw=(typeof AppStore!=='undefined'&&AppStore)?AppStore.getSync(SAVING_GOAL_KEY):null;
+    if(raw){
+      var o=JSON.parse(raw),v=parseFloat(o&&o.monthly);
+      if(isFinite(v)&&v>0)return Math.min(v,10000000);
+    }
+  }catch(e){logErr('读取存钱目标',e,false);}
+  return 0;
+}
+function setSavingGoal(v){
+  var n=parseFloat(v);
+  if(!isFinite(n)||n<0)n=0;
+  n=Math.min(n,10000000);
+  n=Math.round(n*100)/100;
+  try{if(typeof AppStore!=='undefined'&&AppStore)AppStore.set(SAVING_GOAL_KEY,JSON.stringify({monthly:n}));}catch(e){logErr('保存存钱目标',e,true);}
+  syncSavingGoalUI();
+}
+function updateSavingGoalStatus(){
+  var h=$('savingGoalHint');
+  if(!h)return;
+  var g=getSavingGoal();
+  h.textContent=g>0?('每月 '+fmtInt(g)):'未设置';
+}
+function syncSavingGoalUI(){
+  var el=$('savingGoalInput');
+  var g=getSavingGoal();
+  if(el&&document.activeElement!==el)el.value=g>0?String(g):'';
+  updateSavingGoalStatus();
+}
+function savingGoalSectionHTML(disp){
+  var g=getSavingGoal();
+  if(!(g>0))return '';
+  var pct=Math.round(disp/g*100);
+  var shown=Math.max(0,Math.min(100,pct));
+  var diff=disp-g;
+  var stTxt=diff>=0?('已达成，多出 '+fmtInt(diff)):('还差 '+fmtInt(Math.abs(diff)));
+  var stCls=diff>=0?'pos':'neg';
+  var h='<div class="ms-section"><div class="ms-section-title"><span class="ic">🎯</span>存钱目标</div>';
+  h+='<div class="ms-pay-list">';
+  h+='<div class="ms-pay-row"><span class="k">本月可支配</span><span class="v">'+fmt(disp)+'</span></div>';
+  h+='<div class="ms-pay-row"><span class="k">每月目标</span><span class="v">'+fmt(g)+'</span></div>';
+  h+='<div class="ms-pay-row highlight"><span class="k">完成进度</span><span class="v '+stCls+'">'+pct+'%（'+stTxt+'）</span></div>';
+  h+='</div>';
+  h+='<div style="margin-top:8px;height:8px;border-radius:8px;background:var(--soft);overflow:hidden;"><div style="height:100%;width:'+shown+'%;border-radius:8px;background:linear-gradient(90deg,#2f6fed,#0f9d58);"></div></div>';
+  h+='</div>';
+  return h;
+}
+function initSavingGoal(){
+  syncSavingGoalUI();
+  var el=$('savingGoalInput');
+  if(!el)return;
+  var timer=null;
+  el.addEventListener('input',function(){
+    if(timer)clearTimeout(timer);
+    timer=setTimeout(function(){
+      setSavingGoal(el.value);
+      if(typeof updateMonthSummary==='function')updateMonthSummary();
+    },400);
+  });
+  el.addEventListener('change',function(){
+    if(timer){clearTimeout(timer);timer=null;}
+    setSavingGoal(el.value);
+    if(typeof updateMonthSummary==='function')updateMonthSummary();
+  });
+}
+
+/* ===== 多份其他收入（兼职 / 副业等，税后到手）=====
+ * 按月存：{ 'YYYY-MM': [{name, amount}] }，单独一个 key，不进入工资累计预扣/个税计算；
+ * 只加到「可支配总额」里。备份、CSV、年度报告都带上它。 */
+var OTHER_INCOME_KEY='salary_calc_other_income_v1';
+function oiEscape(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function normalizeOtherIncomeList(arr){
+  var out=[];
+  if(Object.prototype.toString.call(arr)!=='[object Array]')return out;
+  for(var i=0;i<arr.length&&out.length<20;i++){
+    var it=arr[i];
+    if(!it||typeof it!=='object')continue;
+    var name=String(it.name==null?'':it.name).trim().slice(0,20);
+    var amt=parseFloat(it.amount);
+    if(!isFinite(amt)||amt<0)amt=0;
+    if(amt>10000000)amt=10000000;
+    amt=Math.round(amt*100)/100;
+    if(!name&&amt<=0)continue;
+    out.push({name:name||'其他收入',amount:amt});
+  }
+  return out;
+}
+function readOtherIncomeMap(){
+  var map={};
+  try{
+    var raw=(typeof AppStore!=='undefined'&&AppStore)?AppStore.getSync(OTHER_INCOME_KEY):null;
+    if(raw){
+      var o=JSON.parse(raw);
+      if(o&&typeof o==='object'&&Object.prototype.toString.call(o)!=='[object Array]'){
+        for(var k in o){
+          if(!Object.prototype.hasOwnProperty.call(o,k))continue;
+          if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(k))continue;
+          var list=normalizeOtherIncomeList(o[k]);
+          if(list.length)map[k]=list;
+        }
+      }
+    }
+  }catch(e){logErr('读取其他收入',e,false);}
+  return map;
+}
+function writeOtherIncomeMap(map){
+  try{
+    if(typeof AppStore==='undefined'||!AppStore)return;
+    var has=false;
+    for(var k in map){if(Object.prototype.hasOwnProperty.call(map,k)&&map[k]&&map[k].length){has=true;break;}}
+    if(has)AppStore.set(OTHER_INCOME_KEY,JSON.stringify(map));
+    else AppStore.remove(OTHER_INCOME_KEY);
+  }catch(e){logErr('保存其他收入',e,true);}
+}
+function getOtherIncomeList(ym){
+  var map=readOtherIncomeMap(),list=map[ym||currentMonth];
+  return list?list.map(function(it){return {name:it.name,amount:it.amount};}):[];
+}
+function getOtherIncomeTotal(ym){
+  var list=getOtherIncomeList(ym||currentMonth),sum=0;
+  for(var i=0;i<list.length;i++)sum+=list[i].amount;
+  return Math.round(sum*100)/100;
+}
+function saveOtherIncomeList(ym,list){
+  var map=readOtherIncomeMap();
+  var clean=normalizeOtherIncomeList(list);
+  if(clean.length)map[ym]=clean;else delete map[ym];
+  writeOtherIncomeMap(map);
+  return clean;
+}
+function clearOtherIncomeForMonth(ym){
+  var map=readOtherIncomeMap();
+  if(Object.prototype.hasOwnProperty.call(map,ym)){delete map[ym];writeOtherIncomeMap(map);}
+}
+function copyOtherIncomeMonth(fromYM,toYM){
+  var list=getOtherIncomeList(fromYM);
+  if(list.length)saveOtherIncomeList(toYM,list);
+  else clearOtherIncomeForMonth(toYM);
+}
+function syncOtherIncomeTotalLabel(){
+  var el=$('otherIncomeTotal');
+  if(el){
+    var t=getOtherIncomeTotal(currentMonth);
+    el.textContent=t>0?('+'+fmt(t)):'¥0';
+  }
+}
+function otherIncomeRowHTML(it){
+  return '<div class="oi-row">'
+    +'<input type="text" class="oi-name" maxlength="20" placeholder="来源（如 副业）" value="'+oiEscape(it&&it.name?it.name:'')+'" autocomplete="off">'
+    +'<input type="number" class="oi-amount" min="0" max="10000000" step="100" inputmode="decimal" placeholder="到手金额" value="'+(it&&it.amount>0?String(it.amount):'')+'">'
+    +'<button type="button" class="mini-btn oi-del" aria-label="删除这项收入">删除</button>'
+    +'</div>';
+}
+function renderOtherIncome(){
+  var box=$('otherIncomeList');
+  if(!box)return;
+  var list=getOtherIncomeList(currentMonth);
+  if(!list.length){
+    box.innerHTML='<div class="oi-empty">本月还没有其他收入；点下面按钮可以记兼职、副业等到手收入。</div>';
+  }else{
+    var h='';
+    list.forEach(function(it){h+=otherIncomeRowHTML(it);});
+    box.innerHTML=h;
+  }
+  syncOtherIncomeTotalLabel();
+}
+function collectOtherIncomeFromDOM(){
+  var box=$('otherIncomeList'),out=[];
+  if(!box)return out;
+  var rows=box.querySelectorAll('.oi-row');
+  for(var i=0;i<rows.length;i++){
+    var n=rows[i].querySelector('.oi-name'),a=rows[i].querySelector('.oi-amount');
+    out.push({name:n?String(n.value||'').trim().slice(0,20):'',amount:a?parseFloat(a.value)||0:0});
+  }
+  return out;
+}
+function addOtherIncomeRow(){
+  var box=$('otherIncomeList');
+  if(!box)return;
+  var empty=box.querySelector('.oi-empty');
+  if(empty)box.innerHTML='';
+  var wrap=document.createElement('div');
+  wrap.innerHTML=otherIncomeRowHTML({name:'',amount:0});
+  var row=wrap.firstChild;
+  box.appendChild(row);
+  var n=row.querySelector('.oi-name');
+  if(n)try{n.focus();}catch(e){}
+}
+function bindOtherIncome(){
+  var box=$('otherIncomeList');
+  if(box){
+    box.addEventListener('input',function(e){
+      var row=e.target.closest?e.target.closest('.oi-row'):null;
+      if(!row)return;
+      saveOtherIncomeList(currentMonth,collectOtherIncomeFromDOM());
+      syncOtherIncomeTotalLabel();
+      try{calc();}catch(err){logErr('其他收入重算',err,false);}
+    });
+    box.addEventListener('click',function(e){
+      var del=e.target.closest?e.target.closest('.oi-del'):null;
+      if(!del)return;
+      var row=del.closest('.oi-row');
+      if(row&&row.parentNode)row.parentNode.removeChild(row);
+      saveOtherIncomeList(currentMonth,collectOtherIncomeFromDOM());
+      if(!box.querySelector('.oi-row'))box.innerHTML='<div class="oi-empty">本月还没有其他收入；点下面按钮可以记兼职、副业等到手收入。</div>';
+      syncOtherIncomeTotalLabel();
+      try{calc();}catch(err){logErr('删除其他收入后重算',err,false);}
+    });
+  }
+  var add=$('otherIncomeAdd');
+  if(add)add.addEventListener('click',addOtherIncomeRow);
+  renderOtherIncome();
+}
+function initOtherIncome(){bindOtherIncome();}
 
 /* 首次安装使用说明：只弹一次；已安装过的老用户（已设置过锁屏密码）升级后不重复弹 */
 function initFirstNotice(){

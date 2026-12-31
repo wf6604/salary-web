@@ -1381,8 +1381,10 @@
     LOCK_INIT_KEY: () => LOCK_INIT_KEY,
     LOCK_KEY: () => LOCK_KEY,
     MIGRATION_KEY: () => MIGRATION_KEY,
+    OTHER_INCOME_KEY: () => OTHER_INCOME_KEY,
     OT_DATA_KEY: () => OT_DATA_KEY,
     RECONCILE_KEY: () => RECONCILE_KEY,
+    SAVING_GOAL_KEY: () => SAVING_GOAL_KEY,
     SOCIAL_PARAMS_KEY: () => SOCIAL_PARAMS_KEY,
     STORAGE_CURRENT: () => STORAGE_CURRENT,
     STORAGE_PREFIX: () => STORAGE_PREFIX,
@@ -1417,6 +1419,8 @@
   var UPDATE_SKIP_KEY = "salary_calc_update_skip_v1";
   var MIGRATION_KEY = "salary_calc_migrated_v1";
   var KEY_PREFIX = "salary_calc";
+  var SAVING_GOAL_KEY = "salary_calc_saving_goal_v1";
+  var OTHER_INCOME_KEY = "salary_calc_other_income_v1";
 
   // src/app-store.ts
   var MEMORY = {};
@@ -2165,7 +2169,7 @@
     const current = AppStore.getSync(STORAGE_CURRENT) || "";
     const backup = {
       app: "salarycalc",
-      version: 2,
+      version: 3,
       exportDate: (/* @__PURE__ */ new Date()).toISOString(),
       current,
       months: {},
@@ -2211,13 +2215,17 @@
       if (fundCompany) backup.fundCompany = fundCompany;
       const taxCalib = readObject(TAX_CALIB_KEY);
       if (taxCalib) backup.taxCalib = taxCalib;
+      const savingGoal = readObject(SAVING_GOAL_KEY);
+      if (savingGoal) backup.savingGoal = savingGoal;
+      const otherIncome = readObject(OTHER_INCOME_KEY);
+      if (otherIncome) backup.otherIncome = otherIncome;
     } catch (e) {
     }
     const json = JSON.stringify(backup, null, 2);
     const monthCount = Object.keys(backup.months).length;
     const otCount = Object.keys(backup.otData).length;
     const wsCount = Object.keys(backup.workStatus).length;
-    const settingsCount = (backup.socialParams ? 1 : 0) + (backup.employment ? 1 : 0) + (backup.extraDeduct ? 1 : 0) + (backup.fundCompany ? 1 : 0) + (backup.taxCalib ? 1 : 0);
+    const settingsCount = (backup.socialParams ? 1 : 0) + (backup.employment ? 1 : 0) + (backup.extraDeduct ? 1 : 0) + (backup.fundCompany ? 1 : 0) + (backup.taxCalib ? 1 : 0) + (backup.savingGoal ? 1 : 0) + (backup.otherIncome ? 1 : 0);
     const filename = "salary-backup-" + (current || "data") + ".json";
     return { json, monthCount, otCount, wsCount, settingsCount, filename };
   }
@@ -2231,7 +2239,7 @@
     }
     return { ...payload, share };
   }
-  var SUPPORTED_BACKUP_VERSION = 2;
+  var SUPPORTED_BACKUP_VERSION = 3;
   var YM_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
   function failResult(reason, version) {
     return {
@@ -2321,7 +2329,9 @@
       [EMPLOYMENT_KEY, backup.employment],
       [EXTRA_DEDUCT_KEY, backup.extraDeduct],
       [FUND_COMPANY_KEY, backup.fundCompany],
-      [TAX_CALIB_KEY, backup.taxCalib]
+      [TAX_CALIB_KEY, backup.taxCalib],
+      [SAVING_GOAL_KEY, backup.savingGoal],
+      [OTHER_INCOME_KEY, backup.otherIncome]
     ];
     for (let i = 0; i < settings.length; i++) {
       const [key, value] = settings[i];
