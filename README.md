@@ -3,6 +3,19 @@
 一个记录每月工资、算五险一金和个税、年终奖、加班请假的小工具。
 **数据只保存在你自己的设备里**，不需要注册、登录，也不会上传到任何服务器。
 
+## 效果图
+
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/home.png" width="260" alt="首页 · 工资与天气"><br>首页 · 工资与天气</td>
+    <td align="center"><img src="screenshots/month-summary.png" width="260" alt="本月总结 · 存钱目标"><br>本月总结 · 存钱目标</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/other-income.png" width="260" alt="多份其他收入"><br>多份其他收入</td>
+    <td align="center"><img src="screenshots/year-report.png" width="260" alt="年度报告 · 趋势与拆解"><br>年度报告 · 趋势与拆解</td>
+  </tr>
+</table>
+
 ## 隐私说明
 
 - **首次安装会弹出使用说明**：本应用不涉及云端、完全免费；如遇任何渠道收费或诱导付费，请勿付款并及时申请退款。
