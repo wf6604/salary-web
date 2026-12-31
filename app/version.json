@@ -1,13 +1,13 @@
 {
-  "versionCode": 115,
-  "versionName": "1.0.15",
-  "publishedAt": "2026-12-31T06:15:44Z",
-  "size": 2064565,
-  "sha256": "82b0120a1e94da95ed9c1a7c63f39a70ea5f2372496ed387fb91c508acca7c5a",
-  "notes": "- 手动天气城市搜索支持省名/地级市（如搜「广西」可看到南宁、崇左等城市），避免「广西」被错误匹配到江苏同名地点\n- 顶部「复制」按钮在手机端改名为「复制上月」，避免和备份混淆；安卓 App 内隐藏「备份兜底」入口（网页 / iOS 版保留）\n- 顶部「模拟」按钮收进设置（设置 → 模拟模式），顶部原位置改为「外观」按钮，点击弹窗调节深色模式 / 字号",
+  "versionCode": 116,
+  "versionName": "1.0.16",
+  "publishedAt": "2026-12-31T06:41:55Z",
+  "size": 2068371,
+  "sha256": "5db4a11c50d77e77082b80b2466c726757f1f2e26e47d80f1528ba441943ed48",
+  "notes": "- 新增「存钱目标」：设置里填写每月想存下的金额，本月总结展示可支配总额对比目标的完成进度与差额\n- 新增「多份其他收入」：收入项里可添加多份兼职 / 副业等税后到手收入并分别记录来源与金额；只计入可支配总额，不参与工资累计预扣和个税计算，兼容月度汇总、年度报告、CSV 导出和备份恢复\n- 备份格式升级到 v3，兼容旧版备份导入",
   "apkUrls": [
-    "https://wf6604.github.io/salary-web/app/Salary-1.0.15.apk",
-    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.15.apk",
-    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.15.apk"
+    "https://wf6604.github.io/salary-web/app/Salary-1.0.16.apk",
+    "https://cdn.jsdelivr.net/gh/wf6604/salary-web@main/app/Salary-1.0.16.apk",
+    "https://raw.githubusercontent.com/wf6604/salary-web/main/app/Salary-1.0.16.apk"
   ]
 }
