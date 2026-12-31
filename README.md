@@ -34,7 +34,7 @@
 
 ### 下载安装
 
-- 最新版安装包：[Salary-1.0.16.apk](https://wf6604.github.io/salary-web/app/Salary-1.0.16.apk)
+- 最新版安装包：[Salary-1.0.17.apk](https://wf6604.github.io/salary-web/app/Salary-1.0.17.apk)
 - 其他版本：<https://github.com/wf6604/salary-web/tree/main/app>（选版本号最新的 `Salary-版本.apk`）
 - 下载后点开安装；如果系统提示「允许安装未知应用」，按提示允许即可（仅首次需要）。
 - 首次打开可以设置锁屏密码和指纹/面容解锁；不想用密码可以点「暂不设置密码，直接使用」。之后可在「🔒 隐私设置」里随时关闭或重新设置密码。

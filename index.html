@@ -1127,7 +1127,7 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
   </details>
   <details class="social-params" id="bugBox">
     <summary>🐞 反馈 Bug<span class="hint" style="margin-left:auto;">遇到问题告诉我们</span></summary>
-    <div class="hint" style="margin-bottom:10px;">用着不对劲或发现了 Bug？描述一下问题，点下面按钮发邮件给开发者，开发者会通过邮件回复你。</div>
+    <div class="hint" style="margin-bottom:10px;">用着不对劲或发现了 Bug？点下面按钮写清楚问题，再复制到 GitHub Issues 提交（需要 GitHub 账号；请勿粘贴工资明细等隐私信息）。</div>
     <button class="btn-csv" id="btnBugOpen" type="button">🐞 反馈 Bug</button>
     <div class="hint" style="margin-top:10px;">也可以到 GitHub Issues 公开反馈（需要 GitHub 账号，请勿粘贴工资明细等隐私信息）：<br><a href="https://github.com/wf6604/salary-web/issues" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">github.com/wf6604/salary-web/issues</a></div>
   </details>
@@ -1255,7 +1255,7 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
   <div class="upd-box">
     <div class="upd-head"><span>🐞</span><h3 id="bugTitle">反馈 Bug</h3></div>
     <div class="upd-body">
-      <div class="wish-tip">描述一下遇到了什么问题。点「发送邮件」会自动打开邮件应用，并把收件人 <span class="bug-email">867569623@qq.com</span>、你的描述和版本信息填好；没有邮件应用时可以点「复制内容」再手动发送。</div>
+      <div class="wish-tip">描述一下遇到了什么问题。点「复制内容」会把你的描述、版本和环境信息复制下来，再到 GitHub Issues 粘贴提交；请勿粘贴工资明细等隐私信息。</div>
       <label class="wish-field-label" for="bugText">问题描述（必填）</label>
       <textarea class="wish-text" id="bugText" maxlength="500" placeholder="例如：点「工资条对账」没反应；或者某一步算出来的数字不对，期望是多少、实际是多少……"></textarea>
       <input class="wish-name" id="bugContact" maxlength="60" placeholder="联系方式（选填，邮箱 / 微信 / QQ，方便回访）">
@@ -1265,7 +1265,7 @@ html[data-theme="dark"] .wish-opt{background:var(--soft);}
     <div class="wish-actions">
       <button type="button" id="bugLater">关闭</button>
       <button type="button" id="bugCopy" class="wish-link">复制内容</button>
-      <button type="button" id="bugSend" class="wish-primary">发送邮件</button>
+      <button type="button" id="bugIssue" class="wish-primary">前往 GitHub Issues</button>
     </div>
   </div>
 </div>
@@ -5055,11 +5055,10 @@ function initWish(){
 }
 /* ===== 反馈 Bug（App + iOS 版共用）=====
  * 设置里的「🐞 反馈 Bug」按钮弹出弹窗：填写问题描述（可选联系方式），
- * 点「发送邮件」用系统邮件应用打开 mailto:867569623@qq.com，并把描述、
- * 版本、系统信息自动填进邮件正文；点「复制内容」则把同样的文字复制到剪贴板，
- * 方便在没有邮件应用的设备上手动发邮件给开发者。
+ * 点「复制内容」把描述、版本、系统信息复制到剪贴板，再到 GitHub Issues 粘贴提交；
+ * 「前往 GitHub Issues」按钮打开公开反馈页。不展示、不内置邮箱地址。
  * 草稿保存在本机（salary_calc_bug_draft_v1），误关弹窗后内容还在。 */
-var BUG_EMAIL='867569623@qq.com';
+var BUG_ISSUES_URL='https://github.com/wf6604/salary-web/issues';
 var BUG_DRAFT_KEY='salary_calc_bug_draft_v1';
 var BUG_VER='';
 var BUG_DRAFT_TIMER=null;
@@ -5157,37 +5156,12 @@ function setBugStatus(text,warn){
   st.classList.toggle('warn',!!warn);
 }
 
-function sendBugMail(){
-  var info=buildBugReport();
-  if(!info.desc){
-    setBugStatus('请先写几句问题描述，再点「发送邮件」',true);
-    var t=$('bugText');if(t){try{t.focus();}catch(e){}}
-    return;
-  }
-  saveBugDraft();
-  var first=info.desc.split(/\r?\n/)[0].slice(0,30);
-  var subject='[薪资计算器 Bug] '+first+'（'+bugVersionLabel()+'）';
-  var body=info.text.replace(/\r?\n/g,'\r\n');
-  var href='mailto:'+BUG_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-  try{
-    var a=document.createElement('a');
-    a.href=href;a.style.display='none';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setBugStatus('已打开邮件应用并填好内容，点「发送」即可；如果没弹出邮件应用，请点「复制内容」发到 '+BUG_EMAIL,false);
-    try{showToast('✉️ 已打开邮件应用');}catch(e){}
-  }catch(e){
-    setBugStatus('没能打开邮件应用，请点「复制内容」发到 '+BUG_EMAIL,true);
-  }
-}
-
 function copyBugText(){
   var info=buildBugReport();
   if(!info.desc){setBugStatus('请先写几句问题描述，再复制',true);return;}
   var text=info.text;
   function ok(){
-    setBugStatus('已复制到剪贴板，粘贴到邮件里发到 '+BUG_EMAIL+' 即可',false);
+    setBugStatus('已复制到剪贴板，粘贴到 GitHub Issues 提交即可',false);
     try{showToast('✓ 已复制');}catch(e){}
   }
   function fallback(){
@@ -5197,14 +5171,23 @@ function copyBugText(){
       document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
       var yes=document.execCommand('copy');
       document.body.removeChild(ta);
-      if(yes)ok();else setBugStatus('复制失败，请长按文本框手动复制，发到 '+BUG_EMAIL,true);
-    }catch(e){setBugStatus('复制失败，请长按文本框手动复制，发到 '+BUG_EMAIL,true);}
+      if(yes)ok();else setBugStatus('复制失败，请长按文本框手动复制，再到 GitHub Issues 提交',true);
+    }catch(e){setBugStatus('复制失败，请长按文本框手动复制，再到 GitHub Issues 提交',true);}
   }
   try{
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(ok).catch(fallback);
     }else fallback();
   }catch(e){fallback();}
+}
+
+function openBugIssues(){
+  try{
+    var w=window.open(BUG_ISSUES_URL,'_blank','noopener');
+    if(!w)setBugStatus('浏览器拦住了新窗口，请点设置面板里的 GitHub Issues 链接打开',true);
+  }catch(e){
+    setBugStatus('请点设置面板里的 GitHub Issues 链接打开',true);
+  }
 }
 
 function openBugModal(){
@@ -5228,10 +5211,10 @@ function initBugReport(){
   if(open)open.addEventListener('click',openBugModal);
   var later=$('bugLater');
   if(later)later.addEventListener('click',closeBugModal);
-  var send=$('bugSend');
-  if(send)send.addEventListener('click',sendBugMail);
   var copy=$('bugCopy');
   if(copy)copy.addEventListener('click',copyBugText);
+  var issue=$('bugIssue');
+  if(issue)issue.addEventListener('click',openBugIssues);
   var modal=$('bugModal');
   if(modal)modal.addEventListener('click',function(e){if(e.target===this)closeBugModal();});
   var text=$('bugText');
